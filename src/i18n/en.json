@@ -432,9 +432,15 @@
     },
     "notice": {
       "title": "Model estimates — not official Taiwan CDC figures",
-      "body": "The Taiwan antimicrobial use surveillance annual report (抗生素使用量監視年報) has not been added to this site yet. Every number on this page is a provisional model estimate shaped on published Taiwan CDC trends. Use it to explore the dashboard's views, not to cite consumption levels.",
-      "how": "To replace the model, add the official annual report PDF to",
+      "body": "The charts and their downloads below still show provisional estimates and should not be cited as observed consumption. The separate table above shows verified Taiwan CDC figures.",
       "cdcLink": "Taiwan CDC reports"
+    },
+    "official": {
+      "national": "Nationwide",
+      "title": "{year} inpatient {atc} use density | Official Taiwan CDC figures",
+      "scope": "Covers systemic antibacterials (J01) across all routes of administration. The national value is quoted from the report, not averaged across hospital tiers. The charts and filters below still use the provisional model.",
+      "unit": "DDD per 1,000 inpatient days",
+      "source": "Source: Taiwan CDC {year} annual report, p. {page} (text accompanying Figure {figure})"
     },
     "sectionDeeper": "Class mix and use vs resistance",
     "kpi": {
@@ -515,8 +521,7 @@
       "target": "The UN General Assembly (2024) and WHO's 13th General Programme of Work set a target that at least 70% of total antibiotic use should be Access antibiotics by 2030.",
       "atcTitle": "ATC classes on this page",
       "provTitle": "About these numbers",
-      "prov": "The dataset is a provisional model with plausible magnitudes and trends, generated so that the views work before the official report is transcribed. It is flagged provisional in its data envelope and on every chart.",
-      "provHow": "Add the official 抗生素使用量監視年報 PDF to the repository folder below and re-run the ingestion pipeline to replace the model:",
+      "prov": "The official table contains only verified figures printed in the narrative on page 47. The model chart dataset remains provisional and is not combined with the official figures.",
       "linksTitle": "References",
       "linkAware": "WHO AWaRe classification 2023",
       "linkAtc": "WHO ATC/DDD index",
@@ -1483,7 +1488,7 @@
       }
     },
     "prov": {
-      "lead": "The Antibiotic Use and Healthcare-associated Infection annual reports have not been supplied yet, so the datasets below are provisional estimates modelled on published trends, not official data:",
+      "lead": "Official antibiotic-use figures appear separately on the antibiotic-use page. The datasets below remain provisional estimates, not official data.",
       "why": "These sections show a “Provisional” chip and a notice. In the international comparison the other countries’ values are approximate, while the Taiwan values are computed from the real resistance data. The labels disappear automatically once the official reports are ingested.",
       "howTitle": "How to add the AMU / HAI report PDFs",
       "s1": "Put the PDF in the repository’s raw/ folder; the file name must contain the Gregorian year and 「使用量」 or 「感染」, e.g. 臺灣抗生素使用量監視年報(2024年).pdf.",
