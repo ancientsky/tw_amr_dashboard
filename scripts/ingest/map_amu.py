@@ -145,6 +145,12 @@ def run(quiet=False) -> dict:
     rows = []
     for f in files:
         rows += read_block(f, f.stem.split("_")[1], problems)
+    excl_path = CUR / "amu_exclusions.json"
+    excluded = {(e["reportYear"], e["figure"]) for e in json.loads(excl_path.read_text(encoding="utf-8"))["exclusions"]} \
+        if excl_path.exists() else set()
+    n_before = len(rows)
+    rows = [r for r in rows if (r["report_year"], r["figure"]) not in excluded]
+    n_excluded = n_before - len(rows)
 
     groups = defaultdict(list)
     for r in rows:
@@ -201,11 +207,13 @@ def run(quiet=False) -> dict:
     summary = {"rows": len(kept), "dataYears": sorted({r["year"] for r in kept}), "reportYears": sorted({r["report_year"] for r in kept}),
                "precisionSummary": {k: prec.get(k, 0) for k in ("text", "chart_estimate")},
                "duplicatesDropped": len(log), "duplicateDisagreements": len(disagreements),
-               "officialSnapshotMatches": snap_ok, "correlationFigures": len(corr or [])}
+               "officialSnapshotMatches": snap_ok, "correlationFigures": len(corr or []),
+               "excludedFigures": sorted(f for _y, f in excluded), "excludedRows": n_excluded}
     set_status_amu("ingested", **summary)
     if not quiet:
         print(f"[map_amu] antibiotic_use rows={len(kept)} text={prec['text']} chart={prec['chart_estimate']} "
-              f"dups={len(log)} disagree={len(disagreements)} snapshot={snap_ok}/4 correlations={len(corr or [])}")
+              f"dups={len(log)} disagree={len(disagreements)} snapshot={snap_ok}/4 correlations={len(corr or [])} "
+              f"excluded={n_excluded} rows from {sorted(f for _y, f in excluded)}")
     return summary
 
 

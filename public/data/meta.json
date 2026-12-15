@@ -1,7 +1,7 @@
 {
   "dataset": "meta",
   "version": "1.0.0",
-  "generatedAt": "2026-12-15T03:38:50Z",
+  "generatedAt": "2026-12-15T03:47:24Z",
   "provisional": false,
   "latestYear": 2024,
   "yearsAvailable": [
@@ -56,8 +56,8 @@
       }
     ]
   },
-  "lastBuild": "2026-12-15T03:38:50Z",
-  "contentDigest": "b5686bc09639ba29bd5f6aeb441601ce2b06497db0a55055e44de444892b84fb",
+  "lastBuild": "2026-12-15T03:47:24Z",
+  "contentDigest": "899634c313d3ddb5ce2eb3426ac29ce146906ae0c8c943667f3ae789d540215b",
   "sources": [
     {
       "id": "tw-cdc-amr-2022",
@@ -283,7 +283,7 @@
   "records": [
     {"dataset":"resistance","file":"data/resistance.json","records":6463,"provisional":false,"yearMin":2017,"yearMax":2024},
     {"dataset":"isolates","file":"data/isolates.json","records":2165,"provisional":false,"yearMin":2017,"yearMax":2024},
-    {"dataset":"antibiotic_use","file":"data/antibiotic_use.json","records":1080,"provisional":false,"yearMin":2015,"yearMax":2024},
+    {"dataset":"antibiotic_use","file":"data/antibiotic_use.json","records":3413,"provisional":false,"yearMin":2015,"yearMax":2024},
     {"dataset":"hai","file":"data/hai.json","records":2080,"provisional":true,"yearMin":2017,"yearMax":2024},
     {"dataset":"hai_pathogens","file":"data/hai_pathogens.json","records":960,"provisional":true,"yearMin":2017,"yearMax":2024},
     {"dataset":"glass","file":"data/glass.json","records":402,"provisional":true,"yearMin":2021,"yearMax":2024},

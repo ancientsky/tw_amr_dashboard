@@ -1,3 +1,211 @@
 {
- "correlations": []
+ "correlations": [
+  {
+   "figure": "2-5-1",
+   "pdfPage": 43,
+   "xSubject": "CARBAPENEMS",
+   "xUnit": "DDD_per_1000_patient_days",
+   "yPhenotype": "CRAB",
+   "reportYear": 2024,
+   "points": [
+    {
+     "year": 2016,
+     "x": 25.2,
+     "y": 55.8,
+     "precision": "text"
+    },
+    {
+     "year": 2017,
+     "x": 26.7,
+     "y": 55.8,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2018,
+     "x": 28.1,
+     "y": 56.9,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2019,
+     "x": 29.0,
+     "y": 59.4,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2020,
+     "x": 31.4,
+     "y": 61.5,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2021,
+     "x": 32.3,
+     "y": 65.0,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2022,
+     "x": 33.6,
+     "y": 66.7,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2023,
+     "x": 34.0,
+     "y": 65.6,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2024,
+     "x": 33.0,
+     "y": 61.9,
+     "precision": "text"
+    }
+   ],
+   "fit": {
+    "slope": 1.24,
+    "intercept": 23.3,
+    "r2": 0.8954
+   }
+  },
+  {
+   "figure": "2-5-2",
+   "pdfPage": 44,
+   "xSubject": "CARBAPENEMS",
+   "xUnit": "DDD_per_1000_patient_days",
+   "yPhenotype": "CRE",
+   "reportYear": 2024,
+   "points": [
+    {
+     "year": 2016,
+     "x": 25.2,
+     "y": 6.4,
+     "precision": "text"
+    },
+    {
+     "year": 2017,
+     "x": 26.7,
+     "y": 6.6,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2018,
+     "x": 28.1,
+     "y": 7.7,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2019,
+     "x": 29.0,
+     "y": 8.3,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2020,
+     "x": 31.4,
+     "y": 8.8,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2021,
+     "x": 32.3,
+     "y": 9.8,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2022,
+     "x": 33.6,
+     "y": 10.4,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2023,
+     "x": 34.0,
+     "y": 11.1,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2024,
+     "x": 33.0,
+     "y": 11.6,
+     "precision": "text"
+    }
+   ],
+   "fit": {
+    "slope": 0.5591,
+    "intercept": -8.0134,
+    "r2": 0.9208
+   }
+  },
+  {
+   "figure": "2-5-3",
+   "pdfPage": 45,
+   "xSubject": "GLYCOPEPTIDES",
+   "xUnit": "DDD_per_1000_patient_days",
+   "yPhenotype": "VRE",
+   "reportYear": 2024,
+   "points": [
+    {
+     "year": 2016,
+     "x": 22.8,
+     "y": 21.2,
+     "precision": "text"
+    },
+    {
+     "year": 2017,
+     "x": 24.7,
+     "y": 22.6,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2018,
+     "x": 26.3,
+     "y": 25.4,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2019,
+     "x": 27.7,
+     "y": 26.3,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2020,
+     "x": 29.8,
+     "y": 27.1,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2021,
+     "x": 31.2,
+     "y": 28.9,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2022,
+     "x": 31.9,
+     "y": 30.4,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2023,
+     "x": 33.9,
+     "y": 28.0,
+     "precision": "chart_estimate"
+    },
+    {
+     "year": 2024,
+     "x": 35.0,
+     "y": 26.5,
+     "precision": "text"
+    }
+   ],
+   "fit": {
+    "slope": 0.559,
+    "intercept": 9.9221,
+    "r2": 0.6443
+   }
+  }
+ ]
 }

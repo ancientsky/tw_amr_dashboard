@@ -1,7 +1,7 @@
 {
   "dataset": "antibiotic_use",
   "version": "1.0.0",
-  "generatedAt": "2026-12-15T03:38:50Z",
+  "generatedAt": "2026-12-15T03:47:24Z",
   "provisional": false,
   "sources": [
     {
@@ -41,18 +41,226 @@
         2023,
         2024
       ],
-      "figures": 27,
+      "figures": 71,
       "reportYears": [
         2024
       ]
     },
     "precisionSummary": {
-      "chart_estimate": 1020,
-      "text": 60
+      "chart_estimate": 3201,
+      "text": 212
     },
     "officialSnapshotMatches": 4,
-    "duplicatesDropped": 0,
-    "correlations": [],
+    "duplicatesDropped": 110,
+    "correlations": [
+      {
+        "figure": "2-5-1",
+        "pdfPage": 43,
+        "xSubject": "CARBAPENEMS",
+        "xUnit": "DDD_per_1000_patient_days",
+        "yPhenotype": "CRAB",
+        "reportYear": 2024,
+        "points": [
+          {
+            "year": 2016,
+            "x": 25.2,
+            "y": 55.8,
+            "precision": "text"
+          },
+          {
+            "year": 2017,
+            "x": 26.7,
+            "y": 55.8,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2018,
+            "x": 28.1,
+            "y": 56.9,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2019,
+            "x": 29.0,
+            "y": 59.4,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2020,
+            "x": 31.4,
+            "y": 61.5,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2021,
+            "x": 32.3,
+            "y": 65.0,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2022,
+            "x": 33.6,
+            "y": 66.7,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2023,
+            "x": 34.0,
+            "y": 65.6,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2024,
+            "x": 33.0,
+            "y": 61.9,
+            "precision": "text"
+          }
+        ],
+        "fit": {
+          "slope": 1.24,
+          "intercept": 23.3,
+          "r2": 0.8954
+        }
+      },
+      {
+        "figure": "2-5-2",
+        "pdfPage": 44,
+        "xSubject": "CARBAPENEMS",
+        "xUnit": "DDD_per_1000_patient_days",
+        "yPhenotype": "CRE",
+        "reportYear": 2024,
+        "points": [
+          {
+            "year": 2016,
+            "x": 25.2,
+            "y": 6.4,
+            "precision": "text"
+          },
+          {
+            "year": 2017,
+            "x": 26.7,
+            "y": 6.6,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2018,
+            "x": 28.1,
+            "y": 7.7,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2019,
+            "x": 29.0,
+            "y": 8.3,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2020,
+            "x": 31.4,
+            "y": 8.8,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2021,
+            "x": 32.3,
+            "y": 9.8,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2022,
+            "x": 33.6,
+            "y": 10.4,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2023,
+            "x": 34.0,
+            "y": 11.1,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2024,
+            "x": 33.0,
+            "y": 11.6,
+            "precision": "text"
+          }
+        ],
+        "fit": {
+          "slope": 0.5591,
+          "intercept": -8.0134,
+          "r2": 0.9208
+        }
+      },
+      {
+        "figure": "2-5-3",
+        "pdfPage": 45,
+        "xSubject": "GLYCOPEPTIDES",
+        "xUnit": "DDD_per_1000_patient_days",
+        "yPhenotype": "VRE",
+        "reportYear": 2024,
+        "points": [
+          {
+            "year": 2016,
+            "x": 22.8,
+            "y": 21.2,
+            "precision": "text"
+          },
+          {
+            "year": 2017,
+            "x": 24.7,
+            "y": 22.6,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2018,
+            "x": 26.3,
+            "y": 25.4,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2019,
+            "x": 27.7,
+            "y": 26.3,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2020,
+            "x": 29.8,
+            "y": 27.1,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2021,
+            "x": 31.2,
+            "y": 28.9,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2022,
+            "x": 31.9,
+            "y": 30.4,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2023,
+            "x": 33.9,
+            "y": 28.0,
+            "precision": "chart_estimate"
+          },
+          {
+            "year": 2024,
+            "x": 35.0,
+            "y": 26.5,
+            "precision": "text"
+          }
+        ],
+        "fit": {
+          "slope": 0.559,
+          "intercept": 9.9221,
+          "r2": 0.6443
+        }
+      }
+    ],
     "definitions": {
       "DDD_per_1000_patient_days": "Inpatient use density: DDD / inpatient patient-days x 1000 (report p.6).",
       "DDD_per_1000_inhabitants_day": "Population use density: DDD / (population x days) x 1000.",
@@ -62,6 +270,21 @@
   },
   "dims": {
     "subjects": [
+      {
+        "code": "ABX",
+        "name": {
+          "zh-TW": "抗生素（J01＋A07AA＋P01AB）",
+          "en": "Antibiotics (J01 + A07AA + P01AB)",
+          "ja": "抗菌薬（J01＋A07AA＋P01AB）"
+        },
+        "group": "atc_group",
+        "order": 1,
+        "meta": {
+          "kind": "atc_group",
+          "atc": "J01, A07AA, P01AB",
+          "family": "total"
+        }
+      },
       {
         "code": "J01",
         "name": {
@@ -183,6 +406,21 @@
         }
       },
       {
+        "code": "J01X",
+        "name": {
+          "zh-TW": "其他抗細菌藥物（J01X）",
+          "en": "Other antibacterials (J01X)",
+          "ja": "その他の抗菌薬（J01X）"
+        },
+        "group": "atc_group",
+        "order": 12,
+        "meta": {
+          "kind": "atc_group",
+          "atc": "J01X",
+          "family": "antibacterial"
+        }
+      },
+      {
         "code": "A07AA",
         "name": {
           "zh-TW": "腸道抗感染藥：抗生素（A07AA）",
@@ -213,6 +451,21 @@
         }
       },
       {
+        "code": "ANTIFUNGAL",
+        "name": {
+          "zh-TW": "抗真菌藥物（J02＋D01B）",
+          "en": "Antifungals (J02 + D01B)",
+          "ja": "抗真菌薬（J02＋D01B）"
+        },
+        "group": "atc_group",
+        "order": 17,
+        "meta": {
+          "kind": "atc_group",
+          "atc": "J02, D01B",
+          "family": "total_antifungal"
+        }
+      },
+      {
         "code": "J02",
         "name": {
           "zh-TW": "全身性抗真菌藥（J02）",
@@ -240,6 +493,206 @@
           "kind": "atc_group",
           "atc": "D01B",
           "family": "antifungal"
+        }
+      },
+      {
+        "code": "Access",
+        "name": {
+          "zh-TW": "可用類（Access）",
+          "en": "Access",
+          "ja": "Access（アクセス）"
+        },
+        "group": "aware",
+        "order": 20,
+        "meta": {
+          "kind": "aware"
+        }
+      },
+      {
+        "code": "Watch",
+        "name": {
+          "zh-TW": "管制類（Watch）",
+          "en": "Watch",
+          "ja": "Watch（ウォッチ）"
+        },
+        "group": "aware",
+        "order": 21,
+        "meta": {
+          "kind": "aware"
+        }
+      },
+      {
+        "code": "Reserve",
+        "name": {
+          "zh-TW": "保留類（Reserve）",
+          "en": "Reserve",
+          "ja": "Reserve（リザーブ）"
+        },
+        "group": "aware",
+        "order": 22,
+        "meta": {
+          "kind": "aware"
+        }
+      },
+      {
+        "code": "Other",
+        "name": {
+          "zh-TW": "其他（未列入 AWaRe）",
+          "en": "Other (not in AWaRe)",
+          "ja": "その他（AWaRe 対象外）"
+        },
+        "group": "aware",
+        "order": 23,
+        "meta": {
+          "kind": "aware"
+        }
+      },
+      {
+        "code": "Not recommended",
+        "name": {
+          "zh-TW": "不建議使用（Not recommended）",
+          "en": "Not recommended",
+          "ja": "非推奨（Not recommended）"
+        },
+        "group": "aware",
+        "order": 24,
+        "meta": {
+          "kind": "aware"
+        }
+      },
+      {
+        "code": "J01CA",
+        "name": {
+          "zh-TW": "廣效青黴素（J01CA）",
+          "en": "Penicillins with extended spectrum (J01CA)",
+          "ja": "広域ペニシリン（J01CA）"
+        },
+        "group": "subclass",
+        "order": 25,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01CA",
+          "family": "penicillins"
+        }
+      },
+      {
+        "code": "J01CE",
+        "name": {
+          "zh-TW": "β-內醯胺酶敏感青黴素（J01CE）",
+          "en": "β-lactamase sensitive penicillins (J01CE)",
+          "ja": "β-ラクタマーゼ感受性ペニシリン（J01CE）"
+        },
+        "group": "subclass",
+        "order": 26,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01CE",
+          "family": "penicillins"
+        }
+      },
+      {
+        "code": "J01CF",
+        "name": {
+          "zh-TW": "抗 β-內醯胺酶青黴素（J01CF）",
+          "en": "β-lactamase resistant penicillins (J01CF)",
+          "ja": "β-ラクタマーゼ抵抗性ペニシリン（J01CF）"
+        },
+        "group": "subclass",
+        "order": 27,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01CF",
+          "family": "penicillins"
+        }
+      },
+      {
+        "code": "J01CR",
+        "name": {
+          "zh-TW": "青黴素複方（含 β-內醯胺酶抑制劑，J01CR）",
+          "en": "Combinations of penicillins incl. β-lactamase inhibitors (J01CR)",
+          "ja": "ペニシリン配合剤（β-ラクタマーゼ阻害薬を含む，J01CR）"
+        },
+        "group": "subclass",
+        "order": 28,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01CR",
+          "family": "penicillins"
+        }
+      },
+      {
+        "code": "J01DB",
+        "name": {
+          "zh-TW": "第一代頭孢菌素（J01DB）",
+          "en": "First-generation cephalosporins (J01DB)",
+          "ja": "第一世代セファロスポリン（J01DB）"
+        },
+        "group": "subclass",
+        "order": 29,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01DB",
+          "family": "cephalosporins"
+        }
+      },
+      {
+        "code": "J01DC",
+        "name": {
+          "zh-TW": "第二代頭孢菌素（J01DC）",
+          "en": "Second-generation cephalosporins (J01DC)",
+          "ja": "第二世代セファロスポリン（J01DC）"
+        },
+        "group": "subclass",
+        "order": 30,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01DC",
+          "family": "cephalosporins"
+        }
+      },
+      {
+        "code": "J01DD",
+        "name": {
+          "zh-TW": "第三代頭孢菌素（J01DD）",
+          "en": "Third-generation cephalosporins (J01DD)",
+          "ja": "第三世代セファロスポリン（J01DD）"
+        },
+        "group": "subclass",
+        "order": 31,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01DD",
+          "family": "cephalosporins"
+        }
+      },
+      {
+        "code": "J01DE",
+        "name": {
+          "zh-TW": "第四代頭孢菌素（J01DE）",
+          "en": "Fourth-generation cephalosporins (J01DE)",
+          "ja": "第四世代セファロスポリン（J01DE）"
+        },
+        "group": "subclass",
+        "order": 32,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01DE",
+          "family": "cephalosporins"
+        }
+      },
+      {
+        "code": "J01DI",
+        "name": {
+          "zh-TW": "其他頭孢菌素及 penem 類（J01DI）",
+          "en": "Other cephalosporins and penems (J01DI)",
+          "ja": "その他のセファロスポリン・ペネム系（J01DI）"
+        },
+        "group": "subclass",
+        "order": 33,
+        "meta": {
+          "kind": "subclass",
+          "atc": "J01DI",
+          "family": "cephalosporins"
         }
       }
     ],
@@ -274,6 +727,15 @@
     ],
     "settings": [
       {
+        "code": "all",
+        "name": {
+          "zh-TW": "門住診",
+          "en": "All settings (outpatient + inpatient)",
+          "ja": "外来＋入院"
+        },
+        "order": 1
+      },
+      {
         "code": "inpatient",
         "name": {
           "zh-TW": "住院",
@@ -281,6 +743,42 @@
           "ja": "入院"
         },
         "order": 2
+      },
+      {
+        "code": "outpatient",
+        "name": {
+          "zh-TW": "門診",
+          "en": "Outpatient",
+          "ja": "外来"
+        },
+        "order": 3
+      },
+      {
+        "code": "hospital_outpatient",
+        "name": {
+          "zh-TW": "醫院門診",
+          "en": "Hospital outpatient",
+          "ja": "病院外来"
+        },
+        "order": 4
+      },
+      {
+        "code": "clinic",
+        "name": {
+          "zh-TW": "西醫診所",
+          "en": "Clinics (Western medicine)",
+          "ja": "診療所（西洋医学）"
+        },
+        "order": 5
+      },
+      {
+        "code": "dental_clinic",
+        "name": {
+          "zh-TW": "牙醫診所",
+          "en": "Dental clinics",
+          "ja": "歯科診療所"
+        },
+        "order": 6
       }
     ],
     "geoTypes": [
@@ -522,6 +1020,126 @@
     ]
   },
   "records": [
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":15.6,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.5,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.41,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":4.07,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.41,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.19,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.103,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.28,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.21,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.153,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.67,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.26,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.41,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":74.2,"precision":"chart_estimate","figure":"2-2-1","pdfPage":27,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Watch","unit":"percent","value":23.4,"precision":"chart_estimate","figure":"2-2-1","pdfPage":27,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Reserve","unit":"percent","value":0.3,"precision":"chart_estimate","figure":"2-2-1","pdfPage":27,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Other","unit":"percent","value":1.5,"precision":"chart_estimate","figure":"2-2-1","pdfPage":27,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Not recommended","unit":"percent","value":0.6,"precision":"chart_estimate","figure":"2-2-1","pdfPage":27,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CA","unit":"percent","value":63.3,"precision":"chart_estimate","figure":"2-3-1","pdfPage":31,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CF","unit":"percent","value":4.3,"precision":"chart_estimate","figure":"2-3-1","pdfPage":31,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CR","unit":"percent","value":32.3,"precision":"chart_estimate","figure":"2-3-1","pdfPage":31,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DB","unit":"percent","value":75.3,"precision":"chart_estimate","figure":"2-3-4","pdfPage":34,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DC","unit":"percent","value":14.6,"precision":"chart_estimate","figure":"2-3-4","pdfPage":34,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DD","unit":"percent","value":9.2,"precision":"chart_estimate","figure":"2-3-4","pdfPage":34,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DE","unit":"percent","value":0.9,"precision":"chart_estimate","figure":"2-3-4","pdfPage":34,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":13.9,"precision":"chart_estimate","figure":"2-1-5","pdfPage":22,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.64,"precision":"chart_estimate","figure":"2-1-9","pdfPage":26,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":1.74,"precision":"chart_estimate","figure":"2-1-5","pdfPage":22,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.04,"precision":"chart_estimate","figure":"2-1-9","pdfPage":26,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":2.18,"precision":"chart_estimate","figure":"2-1-4","pdfPage":21,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.12,"precision":"chart_estimate","figure":"2-1-8","pdfPage":25,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"medical_center","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":56.4,"precision":"chart_estimate","figure":"2-2-4","pdfPage":30,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"regional","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":2.87,"precision":"chart_estimate","figure":"2-1-4","pdfPage":21,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"regional","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.09,"precision":"chart_estimate","figure":"2-1-8","pdfPage":25,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"regional","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":62.1,"precision":"chart_estimate","figure":"2-2-4","pdfPage":30,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"district","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":1.42,"precision":"chart_estimate","figure":"2-1-4","pdfPage":21,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"district","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.05,"precision":"chart_estimate","figure":"2-1-8","pdfPage":25,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"district","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":68.6,"precision":"chart_estimate","figure":"2-2-4","pdfPage":30,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"clinic","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":9.21,"precision":"chart_estimate","figure":"2-1-4","pdfPage":21,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"clinic","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.41,"precision":"chart_estimate","figure":"2-1-8","pdfPage":25,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"tier","geo":"clinic","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":82.8,"precision":"chart_estimate","figure":"2-2-4","pdfPage":30,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":16.6,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.64,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.9,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":4.26,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.44,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.3,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.099,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.31,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.231,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.158,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.74,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.3,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.43,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":13.9,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.13,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.17,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":3.39,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.41,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.98,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.095,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.16,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.173,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.155,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.61,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.24,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.36,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":16.1,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.69,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.39,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":4.09,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.4,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.33,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.115,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.41,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.199,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.16,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.75,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.28,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.47,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":15.4,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.33,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.12,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":4.28,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.42,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.22,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.084,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.29,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.224,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.147,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.66,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.22,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.44,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":14.8,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.53,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.93,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":4.0,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.37,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.98,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.12,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.17,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.215,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.14,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.52,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.22,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.3,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":16.0,"precision":"chart_estimate","figure":"2-1-3","pdfPage":20,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.12,"precision":"chart_estimate","figure":"3-1","pdfPage":46,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.18,"precision":"chart_estimate","figure":"3-2","pdfPage":47,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":5.04,"precision":"chart_estimate","figure":"3-3","pdfPage":48,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.34,"precision":"chart_estimate","figure":"3-4","pdfPage":49,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.14,"precision":"chart_estimate","figure":"3-5","pdfPage":50,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_inhabitants_day","value":0.115,"precision":"chart_estimate","figure":"3-6","pdfPage":51,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.41,"precision":"chart_estimate","figure":"3-7","pdfPage":52,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.132,"precision":"chart_estimate","figure":"3-8","pdfPage":53,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.132,"precision":"chart_estimate","figure":"3-9","pdfPage":54,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.81,"precision":"chart_estimate","figure":"2-1-7","pdfPage":24,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.32,"precision":"chart_estimate","figure":"3-10","pdfPage":55,"reportYear":2024},
+    {"year":2016,"setting":"all","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.48,"precision":"chart_estimate","figure":"3-11","pdfPage":56,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":2.39,"precision":"chart_estimate","figure":"2-1-2","pdfPage":19,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01","unit":"DDD_per_1000_patient_days","value":648.9,"precision":"chart_estimate","figure":"4-1-1A","pdfPage":57,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":13.8,"precision":"chart_estimate","figure":"4-1-2A","pdfPage":58,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":164.9,"precision":"chart_estimate","figure":"4-1-3A","pdfPage":61,"reportYear":2024},
@@ -530,10 +1148,25 @@
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":26.0,"precision":"chart_estimate","figure":"4-1-6A","pdfPage":70,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":21.7,"precision":"chart_estimate","figure":"4-1-7A","pdfPage":73,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":79.8,"precision":"chart_estimate","figure":"4-1-8A","pdfPage":75,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01X","unit":"DDD_per_1000_patient_days","value":43.5,"precision":"chart_estimate","figure":"2-4-2","pdfPage":38,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_patient_days","value":8.8,"precision":"chart_estimate","figure":"4-1-9A","pdfPage":78,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_patient_days","value":4.7,"precision":"chart_estimate","figure":"4-1-10A","pdfPage":79,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.07,"precision":"chart_estimate","figure":"2-1-6","pdfPage":23,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":18.8,"precision":"chart_estimate","figure":"4-1-11A","pdfPage":80,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_patient_days","value":0.5,"precision":"chart_estimate","figure":"4-1-12A","pdfPage":83,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":47.7,"precision":"chart_estimate","figure":"2-2-2","pdfPage":28,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Watch","unit":"percent","value":48.6,"precision":"chart_estimate","figure":"2-2-2","pdfPage":28,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Reserve","unit":"percent","value":1.7,"precision":"chart_estimate","figure":"2-2-2","pdfPage":28,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Other","unit":"percent","value":1.2,"precision":"chart_estimate","figure":"2-2-2","pdfPage":28,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Not recommended","unit":"percent","value":0.8,"precision":"chart_estimate","figure":"2-2-2","pdfPage":28,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CA","unit":"percent","value":9.6,"precision":"chart_estimate","figure":"2-3-2","pdfPage":32,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CE","unit":"percent","value":0.2,"precision":"chart_estimate","figure":"2-3-2","pdfPage":32,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CF","unit":"percent","value":24.3,"precision":"chart_estimate","figure":"2-3-2","pdfPage":32,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CR","unit":"percent","value":65.9,"precision":"chart_estimate","figure":"2-3-2","pdfPage":32,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DB","unit":"percent","value":44.9,"precision":"chart_estimate","figure":"2-3-5","pdfPage":35,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DC","unit":"percent","value":26.0,"precision":"chart_estimate","figure":"2-3-5","pdfPage":35,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DD","unit":"percent","value":25.1,"precision":"chart_estimate","figure":"2-3-5","pdfPage":35,"reportYear":2024},
+    {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DE","unit":"percent","value":3.9,"precision":"chart_estimate","figure":"2-3-5","pdfPage":35,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":10.1,"precision":"chart_estimate","figure":"4-1-2B","pdfPage":59,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":56.1,"precision":"chart_estimate","figure":"4-1-3B","pdfPage":62,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":76.5,"precision":"chart_estimate","figure":"4-1-4B","pdfPage":65,"reportYear":2024},
@@ -629,6 +1262,102 @@
     {"year":2016,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":1.8,"precision":"chart_estimate","figure":"4-1-6C","pdfPage":72,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":24.4,"precision":"chart_estimate","figure":"4-1-7B","pdfPage":74,"reportYear":2024},
     {"year":2016,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":16.7,"precision":"chart_estimate","figure":"4-1-8C","pdfPage":77,"reportYear":2024},
-    {"year":2016,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":1.1,"precision":"chart_estimate","figure":"4-1-11C","pdfPage":82,"reportYear":2024}
+    {"year":2016,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":1.1,"precision":"chart_estimate","figure":"4-1-11C","pdfPage":82,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"ABX","unit":"DDD_per_1000_inhabitants_day","value":13.2,"precision":"chart_estimate","figure":"2-1-2","pdfPage":19,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.46,"precision":"chart_estimate","figure":"2-4-3","pdfPage":39,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.81,"precision":"chart_estimate","figure":"2-4-3","pdfPage":39,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":3.04,"precision":"chart_estimate","figure":"2-4-3","pdfPage":39,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.37,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.11,"precision":"chart_estimate","figure":"2-4-3","pdfPage":39,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.98,"precision":"chart_estimate","figure":"2-4-3","pdfPage":39,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.178,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.136,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"ANTIFUNGAL","unit":"DDD_per_1000_inhabitants_day","value":0.6,"precision":"chart_estimate","figure":"2-1-6","pdfPage":23,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.19,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.41,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Access","unit":"percent","value":78.9,"precision":"chart_estimate","figure":"2-2-3","pdfPage":29,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Watch","unit":"percent","value":18.8,"precision":"chart_estimate","figure":"2-2-3","pdfPage":29,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Other","unit":"percent","value":1.7,"precision":"chart_estimate","figure":"2-2-3","pdfPage":29,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"aware","subject":"Not recommended","unit":"percent","value":0.6,"precision":"chart_estimate","figure":"2-2-3","pdfPage":29,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CA","unit":"percent","value":69.9,"precision":"chart_estimate","figure":"2-3-3","pdfPage":33,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CF","unit":"percent","value":1.8,"precision":"chart_estimate","figure":"2-3-3","pdfPage":33,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01CR","unit":"percent","value":28.3,"precision":"chart_estimate","figure":"2-3-3","pdfPage":33,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DB","unit":"percent","value":84.6,"precision":"chart_estimate","figure":"2-3-6","pdfPage":36,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DC","unit":"percent","value":11.2,"precision":"chart_estimate","figure":"2-3-6","pdfPage":36,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"subclass","subject":"J01DD","unit":"percent","value":4.2,"precision":"chart_estimate","figure":"2-3-6","pdfPage":36,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.59,"precision":"chart_estimate","figure":"5-1","pdfPage":111,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":5.34,"precision":"chart_estimate","figure":"5-2","pdfPage":112,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":3.27,"precision":"chart_estimate","figure":"5-3","pdfPage":113,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.4,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.2,"precision":"chart_estimate","figure":"5-5","pdfPage":115,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.03,"precision":"chart_estimate","figure":"5-6","pdfPage":116,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.18,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.139,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.23,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"taipei","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.43,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.09,"precision":"chart_estimate","figure":"5-1","pdfPage":111,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.63,"precision":"chart_estimate","figure":"5-2","pdfPage":112,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":2.43,"precision":"chart_estimate","figure":"5-3","pdfPage":113,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.38,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.88,"precision":"chart_estimate","figure":"5-5","pdfPage":115,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.89,"precision":"chart_estimate","figure":"5-6","pdfPage":116,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.159,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.143,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.19,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"north","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.36,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.65,"precision":"chart_estimate","figure":"5-1","pdfPage":111,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.76,"precision":"chart_estimate","figure":"5-2","pdfPage":112,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":3.14,"precision":"chart_estimate","figure":"5-3","pdfPage":113,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.36,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.23,"precision":"chart_estimate","figure":"5-5","pdfPage":115,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":1.17,"precision":"chart_estimate","figure":"5-6","pdfPage":116,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.177,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.145,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.21,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"central","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.47,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.25,"precision":"chart_estimate","figure":"5-1","pdfPage":111,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.54,"precision":"chart_estimate","figure":"5-2","pdfPage":112,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":3.05,"precision":"chart_estimate","figure":"5-3","pdfPage":113,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.39,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.13,"precision":"chart_estimate","figure":"5-5","pdfPage":115,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.97,"precision":"chart_estimate","figure":"5-6","pdfPage":116,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.195,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.126,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.14,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"south","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.44,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.47,"precision":"chart_estimate","figure":"5-1","pdfPage":111,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.27,"precision":"chart_estimate","figure":"5-2","pdfPage":112,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":2.91,"precision":"chart_estimate","figure":"5-3","pdfPage":113,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.34,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.91,"precision":"chart_estimate","figure":"5-5","pdfPage":115,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.87,"precision":"chart_estimate","figure":"5-6","pdfPage":116,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.188,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.124,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.15,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"kaoping","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.3,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":2.04,"precision":"chart_estimate","figure":"5-1","pdfPage":111,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":4.3,"precision":"chart_estimate","figure":"5-2","pdfPage":112,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":3.75,"precision":"chart_estimate","figure":"5-3","pdfPage":113,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_inhabitants_day","value":0.29,"precision":"chart_estimate","figure":"5-4","pdfPage":114,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":1.04,"precision":"chart_estimate","figure":"5-5","pdfPage":115,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.88,"precision":"chart_estimate","figure":"5-6","pdfPage":116,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_inhabitants_day","value":0.1,"precision":"chart_estimate","figure":"5-7","pdfPage":117,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_inhabitants_day","value":0.109,"precision":"chart_estimate","figure":"5-8","pdfPage":118,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_inhabitants_day","value":0.24,"precision":"chart_estimate","figure":"5-9","pdfPage":119,"reportYear":2024},
+    {"year":2016,"setting":"outpatient","geoType":"region","geo":"east","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_inhabitants_day","value":0.46,"precision":"chart_estimate","figure":"5-10","pdfPage":120,"reportYear":2024},
+    {"year":2016,"setting":"hospital_outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":0.46,"precision":"chart_estimate","figure":"2-4-5","pdfPage":40,"reportYear":2024},
+    {"year":2016,"setting":"hospital_outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":1.3,"precision":"chart_estimate","figure":"2-4-5","pdfPage":40,"reportYear":2024},
+    {"year":2016,"setting":"hospital_outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":1.07,"precision":"chart_estimate","figure":"2-4-5","pdfPage":40,"reportYear":2024},
+    {"year":2016,"setting":"hospital_outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.42,"precision":"chart_estimate","figure":"2-4-5","pdfPage":40,"reportYear":2024},
+    {"year":2016,"setting":"hospital_outpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.46,"precision":"chart_estimate","figure":"2-4-5","pdfPage":40,"reportYear":2024},
+    {"year":2016,"setting":"clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":1.96,"precision":"chart_estimate","figure":"2-4-6","pdfPage":41,"reportYear":2024},
+    {"year":2016,"setting":"clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":2.34,"precision":"chart_estimate","figure":"2-4-6","pdfPage":41,"reportYear":2024},
+    {"year":2016,"setting":"clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":1.81,"precision":"chart_estimate","figure":"2-4-6","pdfPage":41,"reportYear":2024},
+    {"year":2016,"setting":"clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.65,"precision":"chart_estimate","figure":"2-4-6","pdfPage":41,"reportYear":2024},
+    {"year":2016,"setting":"clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_inhabitants_day","value":0.53,"precision":"chart_estimate","figure":"2-4-6","pdfPage":41,"reportYear":2024},
+    {"year":2016,"setting":"dental_clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_inhabitants_day","value":0.03,"precision":"chart_estimate","figure":"2-4-7","pdfPage":42,"reportYear":2024},
+    {"year":2016,"setting":"dental_clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_inhabitants_day","value":1.18,"precision":"chart_estimate","figure":"2-4-7","pdfPage":42,"reportYear":2024},
+    {"year":2016,"setting":"dental_clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_inhabitants_day","value":0.17,"precision":"chart_estimate","figure":"2-4-7","pdfPage":42,"reportYear":2024},
+    {"year":2016,"setting":"dental_clinic","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_inhabitants_day","value":0.03,"precision":"chart_estimate","figure":"2-4-7","pdfPage":42,"reportYear":2024}
   ]
 }

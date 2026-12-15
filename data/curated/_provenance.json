@@ -202,7 +202,7 @@
       "pdfs": [
         "臺灣抗生素使用量監視年報(2024年).pdf"
       ],
-      "rows": 1080,
+      "rows": 3413,
       "dataYears": [
         2015,
         2016,
@@ -219,13 +219,18 @@
         2024
       ],
       "precisionSummary": {
-        "text": 60,
-        "chart_estimate": 1020
+        "text": 212,
+        "chart_estimate": 3201
       },
-      "duplicatesDropped": 0,
+      "duplicatesDropped": 110,
       "duplicateDisagreements": 0,
       "officialSnapshotMatches": 4,
-      "correlationFigures": 0
+      "correlationFigures": 3,
+      "excludedFigures": [
+        "2-1-1",
+        "2-4-1"
+      ],
+      "excludedRows": 155
     }
   }
 }
