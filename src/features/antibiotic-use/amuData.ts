@@ -37,6 +37,7 @@ export const OTHER_J01 = 'OTHER_J01';
 export const AGGREGATES = new Set(['ABX', 'J01', 'ANTIFUNGAL', 'CARBAPENEMS', 'GLYCOPEPTIDES']);
 export const ANTIFUNGALS = new Set(['J02', 'D01B', 'ANTIFUNGAL']);
 
+export const RANK_SETTINGS: readonly AmuSetting[] = ['all', 'outpatient', 'inpatient', 'hospital_outpatient', 'clinic', 'dental_clinic'];
 export const AWARE_ORDER: readonly AwareCategory[] = ['Access', 'Watch', 'Reserve', 'Not recommended', 'Other'];
 export const WHO_ACCESS_TARGET = 70;
 export const PENICILLIN_SUBCLASSES = ['J01CA', 'J01CE', 'J01CF', 'J01CR'] as const;
@@ -172,6 +173,8 @@ export interface Composition {
   /** printed J01 total aligned to years (null when not printed) */
   total: (number | null)[];
   totalPoints: Point[];
+  /** J01 (inpatient) or ABX (population basis) */
+  totalSubject: string;
 }
 
 export interface GeoRef {
@@ -180,6 +183,13 @@ export interface GeoRef {
   geo: string;
   unit: AmuUnit;
 }
+
+export const populationGeo = (geo = 'all'): GeoRef => ({
+  setting: 'all',
+  geoType: geo === 'all' ? 'national' : 'region',
+  geo,
+  unit: POPULATION,
+});
 
 export const inpatientGeo = (geo: string): GeoRef => ({
   setting: 'inpatient',
@@ -199,19 +209,34 @@ export function otherJ01(total: number | null | undefined, parts: readonly (numb
   return Math.max(0, round1(total - sum));
 }
 
+/**
+ * Stack of J01 sub-groups + derived "other J01". Total = printed J01 when the ref has it
+ * (inpatient), else the printed ABX aggregate (population basis: ABX = J01 + A07AA + P01AB,
+ * so A07AA and P01AB join the stack).
+ */
 export function composition(records: readonly AmuRecord[], ref: GeoRef, years?: YearRange): Composition {
   const base = { setting: ref.setting, geoType: ref.geoType, geo: ref.geo, unit: ref.unit, route: 'all' as AmuRoute };
-  const groupPts = J01_CHARTED.map((g) => ({ key: g as string, points: series(records, { ...base, subject: g }, years) }));
-  const totalPoints = series(records, { ...base, subject: 'J01' }, years);
+  let totalSubject = 'J01';
+  let totalPoints = series(records, { ...base, subject: 'J01' }, years);
+  let keys: string[] = [...J01_CHARTED];
+  if (!totalPoints.length) {
+    const abx = series(records, { ...base, subject: 'ABX' }, years);
+    if (abx.length) {
+      totalSubject = 'ABX';
+      totalPoints = abx;
+      keys = [...J01_CHARTED, 'A07AA', 'P01AB'];
+    }
+  }
+  const groupPts = keys.map((g) => ({ key: g, points: series(records, { ...base, subject: g }, years) }));
   const present = groupPts.filter((g) => g.points.length);
   const ys = unionYears([...present.map((g) => g.points), totalPoints]);
   const parts = present.map((g) => ({ key: g.key, points: g.points, data: align(g.points, ys) }));
   const total = align(totalPoints, ys);
-  if (present.length === J01_CHARTED.length && totalPoints.length) {
+  if (present.length === keys.length && totalPoints.length) {
     const data = ys.map((_, i) => otherJ01(total[i], parts.map((p) => p.data[i])));
-    if (data.some((v) => v !== null)) parts.push({ key: OTHER_J01, points: [], data });
+    if (data.some((v) => v !== null)) parts.splice(J01_CHARTED.length, 0, { key: OTHER_J01, points: [], data });
   }
-  return { years: ys, parts, total, totalPoints };
+  return { years: ys, parts, total, totalPoints, totalSubject };
 }
 
 /**
@@ -328,9 +353,9 @@ export interface RankSet {
 }
 
 /**
- * Top-N ATC groups per year for one setting, ranked on the report's own group densities
- * (national, all routes). When the report's ranking figures (圖 2-4-x) are present the
- * candidate set is restricted to the groups drawn there.
+ * Top-N ATC groups per year for one setting, ranked on the transcribed group densities
+ * (national, all routes; aggregates and antifungals excluded). The unit follows the report's
+ * ranking figure (圖 2-4-x) when one is present for the setting.
  */
 export function topGroups(records: readonly AmuRecord[], setting: AmuSetting, n = 5, years?: YearRange): RankSet | null {
   const base = records.filter(
@@ -347,9 +372,7 @@ export function topGroups(records: readonly AmuRecord[], setting: AmuSetting, n 
   const ranking = base.find((r) => r.figure.startsWith('2-4'));
   const unit: AmuUnit = ranking?.unit ?? (setting === 'inpatient' ? PATIENT_DAYS : POPULATION);
   const rows = base.filter((r) => r.unit === unit);
-  const fromRanking = rows.filter((r) => r.figure.startsWith('2-4'));
-  const candidates = new Set((fromRanking.length ? fromRanking : rows).map((r) => r.subject));
-  const subjects = [...candidates];
+  const subjects = [...new Set(rows.map((r) => r.subject))];
   if (subjects.length < 2) return null;
   const per = subjects.map((s) => ({
     key: s,
@@ -492,6 +515,54 @@ export const KPI_FILTERS = {
   } as SeriesFilter,
 };
 
+/** KPI from a correlation figure's x values (inpatient carbapenem / glycopeptide density, 圖 2-5-x). */
+export function correlationKpi(env: AmuEnvelope | null | undefined, xSubject: string): KpiValue | undefined {
+  const c = correlationsOf(env).find((x) => x.xSubject === xSubject);
+  if (!c) return undefined;
+  const pts: Point[] = c.points
+    .slice()
+    .sort((a, b) => a.year - b.year)
+    .map((p) => ({ year: p.year, value: p.x, precision: p.precision, figure: c.figure, pdfPage: c.pdfPage }));
+  const first = pts[0];
+  const latest = pts[pts.length - 1];
+  return {
+    first,
+    latest,
+    changePct: first.year !== latest.year && first.value ? ((latest.value - first.value) / first.value) * 100 : undefined,
+    trend: pts.map((p) => p.value),
+    points: pts,
+  };
+}
+
+/* ---------------- population density: settings, healthcare tiers, routes ---------------- */
+
+export interface PopulationSet {
+  /** outpatient / inpatient split + all settings (national) */
+  settings: Record<string, Point[]>;
+  /** healthcare tier (incl. clinics) + national */
+  tiers: Record<string, Point[]>;
+  /** oral / parenteral (national, all settings) */
+  routes: Record<string, Point[]>;
+}
+
+export function populationSet(records: readonly AmuRecord[], subject: string, years?: YearRange): PopulationSet {
+  const pick = (setting: AmuSetting, geoType: AmuGeoType, geo: string, route: AmuRoute = 'all') =>
+    series(records, { setting, geoType, geo, route, subject, unit: POPULATION }, years);
+  const keep = (o: Record<string, Point[]>) => Object.fromEntries(Object.entries(o).filter(([, v]) => v.length));
+  const all = pick('all', 'national', 'all');
+  return {
+    settings: keep({ all, outpatient: pick('outpatient', 'national', 'all'), inpatient: pick('inpatient', 'national', 'all') }),
+    tiers: keep({ all, ...Object.fromEntries(TIER_GEOS.map((g) => [g, pick('all', 'tier', g)])) }),
+    routes: keep({ oral: pick('all', 'national', 'all', 'oral'), parenteral: pick('all', 'national', 'all', 'parenteral') }),
+  };
+}
+
+/** Subjects with tier rows on the population basis (ABX, ANTIFUNGAL). */
+export function populationSubjects(records: readonly AmuRecord[]): string[] {
+  const set = new Set(records.filter((r) => r.geoType === 'tier' && r.unit === POPULATION).map((r) => r.subject));
+  return ['ABX', 'ANTIFUNGAL', ...[...set].filter((x) => x !== 'ABX' && x !== 'ANTIFUNGAL').sort()].filter((x) => set.has(x));
+}
+
 /* ---------------- section availability (blocks A/B/D land later) ---------------- */
 
 export interface Availability {
@@ -504,6 +575,7 @@ export interface Availability {
   top5: boolean;
   correlation: boolean;
   population: boolean;
+  populationComposition: boolean;
 }
 
 export function availability(env: AmuEnvelope | null | undefined): Availability {
@@ -515,8 +587,9 @@ export function availability(env: AmuEnvelope | null | undefined): Availability 
     aware: r.some((x) => x.subjectKind === 'aware' && x.geoType === 'national'),
     accessTier: r.some((x) => x.subjectKind === 'aware' && x.geoType === 'tier'),
     subclass: r.some((x) => x.subjectKind === 'subclass'),
-    top5: (['all', 'outpatient', 'inpatient'] as AmuSetting[]).some((s) => (topGroups(r, s)?.ranks.length ?? 0) > 0),
+    top5: RANK_SETTINGS.some((s) => (topGroups(r, s)?.ranks.length ?? 0) > 0),
     correlation: correlationsOf(env).length > 0,
-    population: r.some((x) => x.unit === POPULATION),
+    population: r.some((x) => x.geoType === 'tier' && x.unit === POPULATION),
+    populationComposition: r.some((x) => x.setting === 'all' && x.geoType === 'national' && x.subject === 'J01C' && x.unit === POPULATION),
   };
 }

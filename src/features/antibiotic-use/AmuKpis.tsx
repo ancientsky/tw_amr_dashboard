@@ -5,7 +5,7 @@ import { colorMap, LEVEL_ORDER } from '../../components/chart/palette';
 import { useChartTheme } from '../../components/chart/useChartTheme';
 import { Kpi } from '../../components/ui/Kpi';
 import { useT } from '../../i18n';
-import { KPI_FILTERS, LEVEL_GEOS, PATIENT_DAYS, POPULATION, WHO_ACCESS_TARGET, kpi, round1, type KpiValue, type Point } from './amuData';
+import { KPI_FILTERS, correlationKpi, LEVEL_GEOS, PATIENT_DAYS, POPULATION, WHO_ACCESS_TARGET, kpi, round1, type KpiValue, type Point } from './amuData';
 import { AWARE_COLORS, fmt1, useAmu } from './amuUi';
 import s from './amu.module.css';
 
@@ -60,10 +60,10 @@ export function AmuKpis({ link }: { link?: string }) {
         isShare: true,
         accent: AWARE_COLORS[ct.theme].Access,
       });
-    const carb = kpi(records, KPI_FILTERS.inpatientCarbapenems);
-    if (carb) out.push({ id: 'carb', label: t('amu.kpi.carb'), caption: t('amu.kpi.j01Caption', { unit: unit(PATIENT_DAYS) }).replace('J01', ''), v: carb });
+    const carb = kpi(records, KPI_FILTERS.inpatientCarbapenems) ?? correlationKpi(env, 'CARBAPENEMS');
+    if (carb) out.push({ id: 'carb', label: t('amu.kpi.carb'), caption: t('amu.kpi.carbCaption', { unit: unit(PATIENT_DAYS) }), v: carb });
     return out;
-  }, [records, ct.theme, t, geo, unit]);
+  }, [records, env, ct.theme, t, geo, unit]);
 
   const points: Point[] = tiles.flatMap((x) => [x.v.latest]);
   const nat = tiles.find((x) => x.official === 'all');
