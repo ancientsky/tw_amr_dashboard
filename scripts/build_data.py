@@ -570,6 +570,7 @@ def build(args):
                  "precision": r["precision"], "figure": r["figure"], "pdfPage": r["pdf_page"], "reportYear": r["report_year"]}
                 for r in amu]
     amu_corr = jload(CUR / "amu_correlation.json").get("correlations", []) if (CUR / "amu_correlation.json").exists() else []
+    amu_issues = jload(CUR / "amu_exclusions.json") if (CUR / "amu_exclusions.json").exists() else {}
     amu_pstat = prov.get("antibiotic_use", {})
     used = lambda fld: {r[fld] for r in amu_recs}
     envs["antibiotic_use"] = {
@@ -582,6 +583,8 @@ def build(args):
                  "officialSnapshotMatches": amu_pstat.get("officialSnapshotMatches"),
                  "duplicatesDropped": amu_pstat.get("duplicatesDropped"),
                  "correlations": amu_corr,
+                 "reportIssues": {"excludedFigures": amu_issues.get("exclusions", []),
+                                  "inconsistencies": amu_issues.get("inconsistencies", [])},
                  "definitions": {"DDD_per_1000_patient_days": "Inpatient use density: DDD / inpatient patient-days x 1000 (report p.6).",
                                  "DDD_per_1000_inhabitants_day": "Population use density: DDD / (population x days) x 1000.",
                                  "ABX": "J01 + A07AA + P01AB, the report's headline antibiotic aggregate.",

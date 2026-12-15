@@ -1,7 +1,7 @@
 dataset,file,records,provisional,yearMin,yearMax
 resistance,data/resistance.json,6463,false,2017,2024
 isolates,data/isolates.json,2165,false,2017,2024
-antibiotic_use,data/antibiotic_use.json,3413,false,2015,2024
+antibiotic_use,data/antibiotic_use.json,5033,false,2015,2024
 hai,data/hai.json,2080,true,2017,2024
 hai_pathogens,data/hai_pathogens.json,960,true,2017,2024
 glass,data/glass.json,402,true,2021,2024

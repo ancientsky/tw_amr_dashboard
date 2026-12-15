@@ -2,7 +2,7 @@
   "api": "TW-AMR Watch static data API",
   "version": "v1",
   "baseUrl": "https://ancientsky.github.io/tw_amr_dashboard/api/v1",
-  "generatedAt": "2026-12-15T03:47:24Z",
+  "generatedAt": "2026-12-15T03:50:36Z",
   "provisionalDatasets": [
     "hai",
     "hai_pathogens",
@@ -114,7 +114,7 @@
     {
       "id": "antibiotic-use",
       "dataset": "antibiotic_use",
-      "records": 3413,
+      "records": 5033,
       "provisional": false,
       "version": "1.0.0",
       "json": "https://ancientsky.github.io/tw_amr_dashboard/api/v1/antibiotic-use.json",
@@ -313,11 +313,11 @@
     },
     {
       "path": "/antibiotic-use.json",
-      "records": 3413
+      "records": 5033
     },
     {
       "path": "/antibiotic-use.csv",
-      "records": 3413
+      "records": 5033
     },
     {
       "path": "/hai.json",
@@ -557,43 +557,43 @@
     },
     {
       "path": "/antibiotic-use/year/2015.json",
-      "records": 342
+      "records": 504
     },
     {
       "path": "/antibiotic-use/year/2016.json",
-      "records": 339
+      "records": 501
     },
     {
       "path": "/antibiotic-use/year/2017.json",
-      "records": 339
+      "records": 501
     },
     {
       "path": "/antibiotic-use/year/2018.json",
-      "records": 340
+      "records": 502
     },
     {
       "path": "/antibiotic-use/year/2019.json",
-      "records": 342
+      "records": 504
     },
     {
       "path": "/antibiotic-use/year/2020.json",
-      "records": 342
+      "records": 504
     },
     {
       "path": "/antibiotic-use/year/2021.json",
-      "records": 341
+      "records": 503
     },
     {
       "path": "/antibiotic-use/year/2022.json",
-      "records": 342
+      "records": 504
     },
     {
       "path": "/antibiotic-use/year/2023.json",
-      "records": 342
+      "records": 504
     },
     {
       "path": "/antibiotic-use/year/2024.json",
-      "records": 344
+      "records": 506
     },
     {
       "path": "/hai/year/2017.json",
