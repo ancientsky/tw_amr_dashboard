@@ -1,466 +1,273 @@
 {
   "dataset": "antibiotic_use",
-  "version": "1.0.0-provisional",
-  "generatedAt": "2026-10-20T08:00:21Z",
-  "provisional": true,
+  "version": "1.0.0",
+  "generatedAt": "2026-12-15T03:38:50Z",
+  "provisional": false,
   "sources": [
     {
-      "id": "tw-amr-watch-model",
+      "id": "tw-cdc-amu-2024",
       "title": {
-        "zh-TW": "TW-AMR Watch 暫定估計模型（非官方數據）",
-        "en": "TW-AMR Watch provisional estimates (not official data)",
-        "ja": "TW-AMR Watch 暫定推計モデル（公式データではありません）"
-      },
-      "publisher": "TW-AMR Watch",
-      "year": 2026,
-      "kind": "curated"
-    },
-    {
-      "id": "tw-cdc-amu-ref",
-      "title": {
-        "zh-TW": "臺灣抗生素使用量監視年報（尚未提供，僅作為暫定估計之參考架構）",
-        "en": "Taiwan Antimicrobial Use Surveillance Annual Report (not yet supplied; reference framework for the provisional estimates only)",
-        "ja": "台湾抗菌薬使用量監視年報（未提供・暫定推計の参照枠組みとしてのみ使用）"
+        "zh-TW": "臺灣抗生素使用量監視年報 2024",
+        "en": "Antimicrobial Use Surveillance Annual Report, Taiwan 2024",
+        "ja": "台湾抗菌薬使用量監視年報 2024"
       },
       "publisher": "衛生福利部疾病管制署 Taiwan CDC",
-      "year": 2025,
-      "url": "https://www.cdc.gov.tw/Category/MPage/4G8HuDdUN1k4xaBJhbPzKQ",
+      "year": 2024,
+      "url": "https://www.cdc.gov.tw/Uploads/files/291b346b-de13-4fdf-b342-557995a6f67c.pdf",
       "kind": "annual-report"
     }
   ],
   "notes": {
-    "zh-TW": "暫定估計：本資料集之原始年報（Taiwan Antimicrobial Use Surveillance Annual Report）尚未提供，數值為依臺灣疾管署已發表趨勢建立之模型估計，並非官方數據。請將年報 PDF 放入 raw/ 以更新。",
-    "en": "Provisional estimates: the source report (Taiwan Antimicrobial Use Surveillance Annual Report) has not been supplied. Figures are model estimates shaped on published Taiwan CDC trends and are NOT official data. Add the report PDF to raw/ to replace them.",
-    "ja": "暫定推計：本データセットの元となる年報（Taiwan Antimicrobial Use Surveillance Annual Report）は未提供です。数値は台湾CDCの公表傾向に基づくモデル推計であり、公式データではありません。年報PDFを raw/ に追加すると置き換えられます。"
+    "zh-TW": "取自疾管署《臺灣抗生素使用量監視年報》2024 年版（資料年 2015–2024）。年報正文明列之數值標示為「引自年報正文」，其餘由圖表判讀（約 ±1–2%）。住院使用密度以 DDD／千住院人日表示；門住診、門診及院所層級以 DDD／千人口人日表示。",
+    "en": "From the Taiwan CDC Antimicrobial Use Surveillance Annual Report 2024 (data years 2015–2024). Values printed in the report narrative are marked 'quoted from report text'; the rest are read from the charts (≈ ±1–2%). Inpatient density is DDD per 1,000 patient-days; all-setting, outpatient and healthcare-tier density is DDD per 1,000 inhabitants per day.",
+    "ja": "台湾CDC『台湾抗菌薬使用量監視年報』2024年版（データ年 2015–2024）より。年報本文に記載された値は「年報本文より引用」と表示し、その他はグラフから読み取った値（約±1–2%）です。入院の使用密度は DDD／入院患者延べ1,000人日、外来＋入院・外来・医療機関区分は DDD／人口1,000人・日で示します。"
   },
   "slice": {
     "by": "year",
     "value": 2022,
     "of": "antibiotic_use"
   },
+  "meta": {
+    "coverage": {
+      "dataYears": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "figures": 27,
+      "reportYears": [
+        2024
+      ]
+    },
+    "precisionSummary": {
+      "chart_estimate": 1020,
+      "text": 60
+    },
+    "officialSnapshotMatches": 4,
+    "duplicatesDropped": 0,
+    "correlations": [],
+    "definitions": {
+      "DDD_per_1000_patient_days": "Inpatient use density: DDD / inpatient patient-days x 1000 (report p.6).",
+      "DDD_per_1000_inhabitants_day": "Population use density: DDD / (population x days) x 1000.",
+      "ABX": "J01 + A07AA + P01AB, the report's headline antibiotic aggregate.",
+      "precision": "text = printed in the report narrative; chart_estimate = read from the chart (≈ ±1–2%)."
+    }
+  },
   "dims": {
-    "classes": [
+    "subjects": [
       {
-        "code": "PEN",
+        "code": "J01",
         "name": {
-          "zh-TW": "青黴素類（窄效／廣效）",
-          "en": "Penicillins (narrow/extended-spectrum)",
-          "ja": "ペニシリン系（狭域・広域）"
+          "zh-TW": "全身性抗細菌藥物（J01）",
+          "en": "Antibacterials for systemic use (J01)",
+          "ja": "全身用抗菌薬（J01）"
         },
-        "group": "Access",
-        "order": 1,
-        "meta": {
-          "atc": "J01CA/J01CE/J01CF",
-          "aware": "Access"
-        }
-      },
-      {
-        "code": "AMC_SAM",
-        "name": {
-          "zh-TW": "胺基青黴素＋β-內醯胺酶抑制劑",
-          "en": "Aminopenicillin + β-lactamase inhibitor",
-          "ja": "アミノペニシリン＋β-ラクタマーゼ阻害薬"
-        },
-        "group": "Access",
+        "group": "atc_group",
         "order": 2,
         "meta": {
-          "atc": "J01CR01/J01CR02",
-          "aware": "Access"
+          "kind": "atc_group",
+          "atc": "J01",
+          "family": "total"
         }
       },
       {
-        "code": "PIP_TAZ",
+        "code": "J01A",
         "name": {
-          "zh-TW": "哌拉西林／他唑巴坦",
-          "en": "Piperacillin-tazobactam",
-          "ja": "ピペラシリン・タゾバクタム"
+          "zh-TW": "四環黴素類（J01A）",
+          "en": "Tetracyclines (J01A)",
+          "ja": "テトラサイクリン系（J01A）"
         },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 3,
         "meta": {
-          "atc": "J01CR05",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "J01A",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "CEPH1",
+        "code": "J01C",
         "name": {
-          "zh-TW": "第一代頭孢菌素",
-          "en": "1st-gen cephalosporins",
-          "ja": "第1世代セファロスポリン"
+          "zh-TW": "青黴素類 β-內醯胺（J01C）",
+          "en": "β-lactam antibacterials, penicillins (J01C)",
+          "ja": "β-ラクタム系・ペニシリン系（J01C）"
         },
-        "group": "Access",
-        "order": 4,
-        "meta": {
-          "atc": "J01DB",
-          "aware": "Access"
-        }
-      },
-      {
-        "code": "CEPH2",
-        "name": {
-          "zh-TW": "第二代頭孢菌素",
-          "en": "2nd-gen cephalosporins",
-          "ja": "第2世代セファロスポリン"
-        },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 5,
         "meta": {
-          "atc": "J01DC",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "J01C",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "CEPH3",
+        "code": "J01D",
         "name": {
-          "zh-TW": "第三代頭孢菌素",
-          "en": "3rd-gen cephalosporins",
-          "ja": "第3世代セファロスポリン"
+          "zh-TW": "其他 β-內醯胺類（J01D：頭孢菌素、碳青黴烯等）",
+          "en": "Other β-lactam antibacterials (J01D: cephalosporins, carbapenems …)",
+          "ja": "その他のβ-ラクタム系（J01D：セファロスポリン系・カルバペネム系など）"
         },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 6,
         "meta": {
-          "atc": "J01DD",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "J01D",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "CEPH4",
+        "code": "J01E",
         "name": {
-          "zh-TW": "第四代頭孢菌素",
-          "en": "4th-gen cephalosporins",
-          "ja": "第4世代セファロスポリン"
+          "zh-TW": "磺胺類及 trimethoprim（J01E）",
+          "en": "Sulfonamides and trimethoprim (J01E)",
+          "ja": "サルファ剤・トリメトプリム（J01E）"
         },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 7,
         "meta": {
-          "atc": "J01DE",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "J01E",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "BL_NOVEL",
+        "code": "J01F",
         "name": {
-          "zh-TW": "新型 β-內醯胺複方（ceftazidime-avibactam 等）",
-          "en": "Novel β-lactam combinations (ceftazidime-avibactam etc.)",
-          "ja": "新規β-ラクタム配合剤（セフタジジム・アビバクタム等）"
+          "zh-TW": "巨環類、林可醯胺類及鏈陽菌素類（J01F）",
+          "en": "Macrolides, lincosamides and streptogramins (J01F)",
+          "ja": "マクロライド・リンコサミド・ストレプトグラミン系（J01F）"
         },
-        "group": "Reserve",
+        "group": "atc_group",
         "order": 8,
         "meta": {
-          "atc": "J01DD52/J01DI54/J01DI02",
-          "aware": "Reserve"
+          "kind": "atc_group",
+          "atc": "J01F",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "CARB",
+        "code": "J01G",
         "name": {
-          "zh-TW": "碳青黴烯類",
-          "en": "Carbapenems",
-          "ja": "カルバペネム系"
+          "zh-TW": "胺基醣苷類（J01G）",
+          "en": "Aminoglycoside antibacterials (J01G)",
+          "ja": "アミノグリコシド系（J01G）"
         },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 9,
         "meta": {
-          "atc": "J01DH",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "J01G",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "FQ",
+        "code": "J01M",
         "name": {
-          "zh-TW": "氟喹諾酮類",
-          "en": "Fluoroquinolones",
-          "ja": "フルオロキノロン系"
+          "zh-TW": "喹諾酮類（J01M）",
+          "en": "Quinolone antibacterials (J01M)",
+          "ja": "キノロン系（J01M）"
         },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 10,
         "meta": {
-          "atc": "J01MA",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "J01M",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "GLYCO",
+        "code": "A07AA",
         "name": {
-          "zh-TW": "醣肽類（萬古黴素、泰考拉寧）",
-          "en": "Glycopeptides (vancomycin, teicoplanin)",
-          "ja": "グリコペプチド系（バンコマイシン、テイコプラニン）"
+          "zh-TW": "腸道抗感染藥：抗生素（A07AA）",
+          "en": "Intestinal anti-infectives: antibiotics (A07AA)",
+          "ja": "腸管用抗感染薬：抗生物質（A07AA）"
         },
-        "group": "Watch",
-        "order": 11,
-        "meta": {
-          "atc": "J01XA",
-          "aware": "Watch"
-        }
-      },
-      {
-        "code": "AMINOG",
-        "name": {
-          "zh-TW": "胺基醣苷類",
-          "en": "Aminoglycosides",
-          "ja": "アミノグリコシド系"
-        },
-        "group": "Access",
-        "order": 12,
-        "meta": {
-          "atc": "J01GB",
-          "aware": "Access"
-        }
-      },
-      {
-        "code": "MACRO",
-        "name": {
-          "zh-TW": "巨環類",
-          "en": "Macrolides",
-          "ja": "マクロライド系"
-        },
-        "group": "Watch",
+        "group": "atc_group",
         "order": 13,
         "meta": {
-          "atc": "J01FA",
-          "aware": "Watch"
+          "kind": "atc_group",
+          "atc": "A07AA",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "LINCO",
+        "code": "P01AB",
         "name": {
-          "zh-TW": "林可醯胺類（克林黴素）",
-          "en": "Lincosamides (clindamycin)",
-          "ja": "リンコサミド系（クリンダマイシン）"
+          "zh-TW": "硝基咪唑衍生物（P01AB）",
+          "en": "Nitroimidazole derivatives (P01AB)",
+          "ja": "ニトロイミダゾール誘導体（P01AB）"
         },
-        "group": "Access",
+        "group": "atc_group",
         "order": 14,
         "meta": {
-          "atc": "J01FF",
-          "aware": "Access"
+          "kind": "atc_group",
+          "atc": "P01AB",
+          "family": "antibacterial"
         }
       },
       {
-        "code": "TETRA",
+        "code": "J02",
         "name": {
-          "zh-TW": "四環黴素類",
-          "en": "Tetracyclines",
-          "ja": "テトラサイクリン系"
+          "zh-TW": "全身性抗真菌藥（J02）",
+          "en": "Antimycotics for systemic use (J02)",
+          "ja": "全身用抗真菌薬（J02）"
         },
-        "group": "Access",
-        "order": 15,
-        "meta": {
-          "atc": "J01AA (excl. J01AA12)",
-          "aware": "Access",
-          "note": "doxycycline Access; minocycline Watch"
-        }
-      },
-      {
-        "code": "GLYCYL",
-        "name": {
-          "zh-TW": "甘胺醯環素類（老虎黴素）",
-          "en": "Glycylcyclines (tigecycline)",
-          "ja": "グリシルサイクリン系（チゲサイクリン）"
-        },
-        "group": "Reserve",
-        "order": 16,
-        "meta": {
-          "atc": "J01AA12",
-          "aware": "Reserve"
-        }
-      },
-      {
-        "code": "POLY",
-        "name": {
-          "zh-TW": "多黏菌素類",
-          "en": "Polymyxins",
-          "ja": "ポリミキシン系"
-        },
-        "group": "Reserve",
-        "order": 17,
-        "meta": {
-          "atc": "J01XB",
-          "aware": "Reserve"
-        }
-      },
-      {
-        "code": "OXAZ",
-        "name": {
-          "zh-TW": "噁唑烷酮類",
-          "en": "Oxazolidinones",
-          "ja": "オキサゾリジノン系"
-        },
-        "group": "Reserve",
+        "group": "atc_group",
         "order": 18,
         "meta": {
-          "atc": "J01XX08/J01XX11",
-          "aware": "Reserve"
+          "kind": "atc_group",
+          "atc": "J02",
+          "family": "antifungal"
         }
       },
       {
-        "code": "LIPO",
+        "code": "D01B",
         "name": {
-          "zh-TW": "脂肽類（達托黴素）",
-          "en": "Lipopeptides (daptomycin)",
-          "ja": "リポペプチド系（ダプトマイシン）"
+          "zh-TW": "全身性用抗真菌藥物（D01B）",
+          "en": "Antifungals for systemic use (D01B)",
+          "ja": "全身用抗真菌薬（D01B）"
         },
-        "group": "Reserve",
+        "group": "atc_group",
         "order": 19,
         "meta": {
-          "atc": "J01XX09",
-          "aware": "Reserve"
-        }
-      },
-      {
-        "code": "SXT",
-        "name": {
-          "zh-TW": "磺胺類／甲氧苄啶",
-          "en": "Sulfonamides/trimethoprim",
-          "ja": "スルホンアミド・トリメトプリム"
-        },
-        "group": "Access",
-        "order": 20,
-        "meta": {
-          "atc": "J01EE",
-          "aware": "Access"
-        }
-      },
-      {
-        "code": "NITRO",
-        "name": {
-          "zh-TW": "硝基咪唑類（注射用 metronidazole）",
-          "en": "Nitroimidazoles (IV metronidazole)",
-          "ja": "ニトロイミダゾール系（注射用メトロニダゾール）"
-        },
-        "group": "Access",
-        "order": 21,
-        "meta": {
-          "atc": "J01XD",
-          "aware": "Access"
-        }
-      },
-      {
-        "code": "OTHER",
-        "name": {
-          "zh-TW": "其他抗菌劑",
-          "en": "Other antibacterials",
-          "ja": "その他の抗菌薬"
-        },
-        "group": "Unclassified",
-        "order": 22,
-        "meta": {
-          "atc": "J01 (other)",
-          "aware": "Unclassified"
-        }
-      },
-      {
-        "code": "TOTAL",
-        "name": {
-          "zh-TW": "全身性抗菌劑總計（J01）",
-          "en": "Total systemic antibacterials (J01)",
-          "ja": "全身用抗菌薬合計（J01）"
-        },
-        "group": "Total",
-        "order": 23,
-        "meta": {
-          "atc": "J01",
-          "aware": "Unclassified",
-          "isTotal": true
+          "kind": "atc_group",
+          "atc": "D01B",
+          "family": "antifungal"
         }
       }
     ],
-    "aware": [
+    "subjectKinds": [
       {
-        "code": "Access",
+        "code": "atc_group",
         "name": {
-          "zh-TW": "可用類（Access）",
-          "en": "Access",
-          "ja": "Access（アクセス）"
-        },
-        "order": 1,
-        "meta": {
-          "color": "#1a9c6b"
-        }
-      },
-      {
-        "code": "Watch",
-        "name": {
-          "zh-TW": "管制類（Watch）",
-          "en": "Watch",
-          "ja": "Watch（ウォッチ）"
-        },
-        "order": 2,
-        "meta": {
-          "color": "#f2a93b"
-        }
-      },
-      {
-        "code": "Reserve",
-        "name": {
-          "zh-TW": "保留類（Reserve）",
-          "en": "Reserve",
-          "ja": "Reserve（リザーブ）"
-        },
-        "order": 3,
-        "meta": {
-          "color": "#d43d51"
-        }
-      },
-      {
-        "code": "Not recommended",
-        "name": {
-          "zh-TW": "不建議使用",
-          "en": "Not recommended",
-          "ja": "非推奨"
-        },
-        "order": 4,
-        "meta": {
-          "color": "#8b6cf6"
-        }
-      },
-      {
-        "code": "Unclassified",
-        "name": {
-          "zh-TW": "未分類",
-          "en": "Unclassified",
-          "ja": "未分類"
-        },
-        "order": 5,
-        "meta": {
-          "color": "#8a958f"
-        }
-      }
-    ],
-    "levels": [
-      {
-        "code": "all",
-        "name": {
-          "zh-TW": "全國（全部層級）",
-          "en": "National (all levels)",
-          "ja": "全国（全病院）"
-        },
-        "order": 0
-      },
-      {
-        "code": "medical_center",
-        "name": {
-          "zh-TW": "醫學中心",
-          "en": "Medical centres",
-          "ja": "医学センター"
+          "zh-TW": "ATC 藥物類別",
+          "en": "ATC drug group",
+          "ja": "ATC 薬効分類"
         },
         "order": 1
       },
       {
-        "code": "regional",
+        "code": "aware",
         "name": {
-          "zh-TW": "區域醫院",
-          "en": "Regional hospitals",
-          "ja": "地域病院"
+          "zh-TW": "WHO AWaRe 分類",
+          "en": "WHO AWaRe category",
+          "ja": "WHO AWaRe 分類"
         },
         "order": 2
       },
       {
-        "code": "district",
+        "code": "subclass",
         "name": {
-          "zh-TW": "地區醫院",
-          "en": "District hospitals",
-          "ja": "地区病院"
+          "zh-TW": "次分類占比",
+          "en": "Sub-class share",
+          "ja": "サブクラス構成比"
         },
         "order": 3
       }
@@ -473,152 +280,355 @@
           "en": "Inpatient",
           "ja": "入院"
         },
+        "order": 2
+      }
+    ],
+    "geoTypes": [
+      {
+        "code": "national",
+        "name": {
+          "zh-TW": "全國",
+          "en": "Nationwide",
+          "ja": "全国"
+        },
         "order": 1
       },
       {
-        "code": "outpatient",
+        "code": "level",
         "name": {
-          "zh-TW": "門診",
-          "en": "Outpatient",
-          "ja": "外来"
+          "zh-TW": "醫院層級（住院）",
+          "en": "Hospital level (inpatient)",
+          "ja": "病院区分（入院）"
         },
         "order": 2
       },
       {
+        "code": "tier",
+        "name": {
+          "zh-TW": "院所層級",
+          "en": "Healthcare tier",
+          "ja": "医療機関区分"
+        },
+        "order": 3
+      },
+      {
+        "code": "region",
+        "name": {
+          "zh-TW": "健保分區",
+          "en": "NHI region",
+          "ja": "健保区域"
+        },
+        "order": 4
+      }
+    ],
+    "geos": [
+      {
         "code": "all",
         "name": {
-          "zh-TW": "全部",
-          "en": "All",
-          "ja": "全体"
+          "zh-TW": "全國",
+          "en": "Nationwide",
+          "ja": "全国"
+        },
+        "group": "national",
+        "order": 1
+      },
+      {
+        "code": "medical_center",
+        "name": {
+          "zh-TW": "醫學中心",
+          "en": "Medical centres",
+          "ja": "医学センター"
+        },
+        "group": "level",
+        "order": 2
+      },
+      {
+        "code": "regional",
+        "name": {
+          "zh-TW": "區域醫院",
+          "en": "Regional hospitals",
+          "ja": "地域病院"
+        },
+        "group": "level",
+        "order": 3
+      },
+      {
+        "code": "district",
+        "name": {
+          "zh-TW": "地區醫院",
+          "en": "District hospitals",
+          "ja": "地区病院"
+        },
+        "group": "level",
+        "order": 4
+      },
+      {
+        "code": "clinic",
+        "name": {
+          "zh-TW": "診所",
+          "en": "Clinics",
+          "ja": "診療所"
+        },
+        "group": "tier",
+        "order": 5
+      },
+      {
+        "code": "taipei",
+        "name": {
+          "zh-TW": "臺北區",
+          "en": "Taipei",
+          "ja": "台北区"
+        },
+        "group": "region",
+        "order": 6
+      },
+      {
+        "code": "north",
+        "name": {
+          "zh-TW": "北區",
+          "en": "Northern",
+          "ja": "北区"
+        },
+        "group": "region",
+        "order": 7
+      },
+      {
+        "code": "central",
+        "name": {
+          "zh-TW": "中區",
+          "en": "Central",
+          "ja": "中区"
+        },
+        "group": "region",
+        "order": 8
+      },
+      {
+        "code": "south",
+        "name": {
+          "zh-TW": "南區",
+          "en": "Southern",
+          "ja": "南区"
+        },
+        "group": "region",
+        "order": 9
+      },
+      {
+        "code": "kaoping",
+        "name": {
+          "zh-TW": "高屏區",
+          "en": "Kaohsiung–Pingtung",
+          "ja": "高屏区"
+        },
+        "group": "region",
+        "order": 10
+      },
+      {
+        "code": "east",
+        "name": {
+          "zh-TW": "東區",
+          "en": "Eastern",
+          "ja": "東区"
+        },
+        "group": "region",
+        "order": 11
+      }
+    ],
+    "routes": [
+      {
+        "code": "all",
+        "name": {
+          "zh-TW": "全部投藥途徑",
+          "en": "All routes",
+          "ja": "全投与経路"
+        },
+        "order": 1
+      },
+      {
+        "code": "oral",
+        "name": {
+          "zh-TW": "口服劑型",
+          "en": "Oral",
+          "ja": "経口"
+        },
+        "order": 2
+      },
+      {
+        "code": "parenteral",
+        "name": {
+          "zh-TW": "注射劑型",
+          "en": "Parenteral",
+          "ja": "注射"
         },
         "order": 3
       }
     ],
-    "metrics": [
+    "units": [
       {
-        "code": "DID",
+        "code": "DDD_per_1000_patient_days",
         "name": {
-          "zh-TW": "每千住院人日之 DDD 數",
+          "zh-TW": "DDD／千住院人日",
           "en": "DDD per 1,000 patient-days",
-          "ja": "1,000患者日あたりDDD"
+          "ja": "DDD／入院患者延べ1,000人日"
         },
         "order": 1,
         "meta": {
-          "unit": "DDD/1000 patient-days"
+          "short": "DID"
         }
       },
       {
         "code": "DDD_per_1000_inhabitants_day",
         "name": {
-          "zh-TW": "每千人每日 DDD 數",
+          "zh-TW": "DDD／千人口人日",
           "en": "DDD per 1,000 inhabitants per day",
-          "ja": "1,000人・日あたりDDD"
+          "ja": "DDD／人口1,000人・日"
         },
-        "order": 2
+        "order": 2,
+        "meta": {
+          "short": "DID (pop.)"
+        }
       },
       {
-        "code": "DOT",
+        "code": "percent",
         "name": {
-          "zh-TW": "治療日數（DOT）",
-          "en": "Days of therapy (DOT)",
-          "ja": "治療日数（DOT）"
+          "zh-TW": "百分比（%）",
+          "en": "Percent (%)",
+          "ja": "割合（%）"
         },
-        "order": 3
+        "order": 3,
+        "meta": {
+          "short": "%"
+        }
+      }
+    ],
+    "precisions": [
+      {
+        "code": "text",
+        "name": {
+          "zh-TW": "引自年報正文",
+          "en": "Quoted from report text",
+          "ja": "年報本文より引用"
+        },
+        "order": 1
+      },
+      {
+        "code": "chart_estimate",
+        "name": {
+          "zh-TW": "由圖表判讀（約 ±1–2%）",
+          "en": "Read from chart (≈ ±1–2%)",
+          "ja": "グラフから読み取り（約±1–2%）"
+        },
+        "order": 2
       }
     ]
   },
   "records": [
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01CA/J01CE/J01CF","className":"PEN","aware":"Access","metric":"DID","value":26.2},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01CR01/J01CR02","className":"AMC_SAM","aware":"Access","metric":"DID","value":96.8},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01CR05","className":"PIP_TAZ","aware":"Watch","metric":"DID","value":46.7},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01DB","className":"CEPH1","aware":"Access","metric":"DID","value":81.6},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01DC","className":"CEPH2","aware":"Watch","metric":"DID","value":41.7},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01DD","className":"CEPH3","aware":"Watch","metric":"DID","value":138.4},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01DE","className":"CEPH4","aware":"Watch","metric":"DID","value":30.3},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01DD52/J01DI54/J01DI02","className":"BL_NOVEL","aware":"Reserve","metric":"DID","value":2.4},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01DH","className":"CARB","aware":"Watch","metric":"DID","value":71.6},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01MA","className":"FQ","aware":"Watch","metric":"DID","value":80.0},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01XA","className":"GLYCO","aware":"Watch","metric":"DID","value":48.5},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01GB","className":"AMINOG","aware":"Access","metric":"DID","value":18.7},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01FA","className":"MACRO","aware":"Watch","metric":"DID","value":15.8},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01FF","className":"LINCO","aware":"Access","metric":"DID","value":16.9},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01AA (excl. J01AA12)","className":"TETRA","aware":"Access","metric":"DID","value":13.1},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01AA12","className":"GLYCYL","aware":"Reserve","metric":"DID","value":6.9},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01XB","className":"POLY","aware":"Reserve","metric":"DID","value":7.8},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01XX08/J01XX11","className":"OXAZ","aware":"Reserve","metric":"DID","value":6.2},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01XX09","className":"LIPO","aware":"Reserve","metric":"DID","value":3.8},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01EE","className":"SXT","aware":"Access","metric":"DID","value":14.8},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01XD","className":"NITRO","aware":"Access","metric":"DID","value":21.6},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01 (other)","className":"OTHER","aware":"Unclassified","metric":"DID","value":11.0},
-    {"year":2022,"level":"all","setting":"inpatient","atc":"J01","className":"TOTAL","aware":"Unclassified","metric":"DID","value":800.8},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01CA/J01CE/J01CF","className":"PEN","aware":"Access","metric":"DID","value":23.5},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01CR01/J01CR02","className":"AMC_SAM","aware":"Access","metric":"DID","value":89.9},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01CR05","className":"PIP_TAZ","aware":"Watch","metric":"DID","value":56.1},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01DB","className":"CEPH1","aware":"Access","metric":"DID","value":75.4},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01DC","className":"CEPH2","aware":"Watch","metric":"DID","value":38.3},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01DD","className":"CEPH3","aware":"Watch","metric":"DID","value":132.8},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01DE","className":"CEPH4","aware":"Watch","metric":"DID","value":36.6},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01DD52/J01DI54/J01DI02","className":"BL_NOVEL","aware":"Reserve","metric":"DID","value":3.9},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01DH","className":"CARB","aware":"Watch","metric":"DID","value":94.1},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01MA","className":"FQ","aware":"Watch","metric":"DID","value":76.6},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01XA","className":"GLYCO","aware":"Watch","metric":"DID","value":61.8},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01GB","className":"AMINOG","aware":"Access","metric":"DID","value":17.1},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01FA","className":"MACRO","aware":"Watch","metric":"DID","value":13.9},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01FF","className":"LINCO","aware":"Access","metric":"DID","value":15.4},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01AA (excl. J01AA12)","className":"TETRA","aware":"Access","metric":"DID","value":14.9},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01AA12","className":"GLYCYL","aware":"Reserve","metric":"DID","value":8.5},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01XB","className":"POLY","aware":"Reserve","metric":"DID","value":10.6},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01XX08/J01XX11","className":"OXAZ","aware":"Reserve","metric":"DID","value":8.7},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01XX09","className":"LIPO","aware":"Reserve","metric":"DID","value":5.4},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01EE","className":"SXT","aware":"Access","metric":"DID","value":16.2},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01XD","className":"NITRO","aware":"Access","metric":"DID","value":23.4},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01 (other)","className":"OTHER","aware":"Unclassified","metric":"DID","value":11.6},
-    {"year":2022,"level":"medical_center","setting":"inpatient","atc":"J01","className":"TOTAL","aware":"Unclassified","metric":"DID","value":834.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01CA/J01CE/J01CF","className":"PEN","aware":"Access","metric":"DID","value":26.1},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01CR01/J01CR02","className":"AMC_SAM","aware":"Access","metric":"DID","value":99.2},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01CR05","className":"PIP_TAZ","aware":"Watch","metric":"DID","value":46.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01DB","className":"CEPH1","aware":"Access","metric":"DID","value":83.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01DC","className":"CEPH2","aware":"Watch","metric":"DID","value":42.4},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01DD","className":"CEPH3","aware":"Watch","metric":"DID","value":143.5},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01DE","className":"CEPH4","aware":"Watch","metric":"DID","value":30.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01DD52/J01DI54/J01DI02","className":"BL_NOVEL","aware":"Reserve","metric":"DID","value":2.0},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01DH","className":"CARB","aware":"Watch","metric":"DID","value":69.4},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01MA","className":"FQ","aware":"Watch","metric":"DID","value":84.0},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01XA","className":"GLYCO","aware":"Watch","metric":"DID","value":47.1},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01GB","className":"AMINOG","aware":"Access","metric":"DID","value":18.9},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01FA","className":"MACRO","aware":"Watch","metric":"DID","value":16.0},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01FF","className":"LINCO","aware":"Access","metric":"DID","value":17.2},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01AA (excl. J01AA12)","className":"TETRA","aware":"Access","metric":"DID","value":12.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01AA12","className":"GLYCYL","aware":"Reserve","metric":"DID","value":7.1},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01XB","className":"POLY","aware":"Reserve","metric":"DID","value":7.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01XX08/J01XX11","className":"OXAZ","aware":"Reserve","metric":"DID","value":5.7},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01XX09","className":"LIPO","aware":"Reserve","metric":"DID","value":3.6},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01EE","className":"SXT","aware":"Access","metric":"DID","value":14.5},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01XD","className":"NITRO","aware":"Access","metric":"DID","value":21.1},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01 (other)","className":"OTHER","aware":"Unclassified","metric":"DID","value":11.1},
-    {"year":2022,"level":"regional","setting":"inpatient","atc":"J01","className":"TOTAL","aware":"Unclassified","metric":"DID","value":810.4},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01CA/J01CE/J01CF","className":"PEN","aware":"Access","metric":"DID","value":32.1},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01CR01/J01CR02","className":"AMC_SAM","aware":"Access","metric":"DID","value":104.8},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01CR05","className":"PIP_TAZ","aware":"Watch","metric":"DID","value":27.6},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01DB","className":"CEPH1","aware":"Access","metric":"DID","value":88.7},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01DC","className":"CEPH2","aware":"Watch","metric":"DID","value":46.9},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01DD","className":"CEPH3","aware":"Watch","metric":"DID","value":137.3},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01DE","className":"CEPH4","aware":"Watch","metric":"DID","value":16.2},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01DD52/J01DI54/J01DI02","className":"BL_NOVEL","aware":"Reserve","metric":"DID","value":0.3},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01DH","className":"CARB","aware":"Watch","metric":"DID","value":30.6},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01MA","className":"FQ","aware":"Watch","metric":"DID","value":77.2},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01XA","className":"GLYCO","aware":"Watch","metric":"DID","value":24.7},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01GB","className":"AMINOG","aware":"Access","metric":"DID","value":21.5},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01FA","className":"MACRO","aware":"Watch","metric":"DID","value":19.0},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01FF","className":"LINCO","aware":"Access","metric":"DID","value":19.2},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01AA (excl. J01AA12)","className":"TETRA","aware":"Access","metric":"DID","value":10.5},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01AA12","className":"GLYCYL","aware":"Reserve","metric":"DID","value":2.8},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01XB","className":"POLY","aware":"Reserve","metric":"DID","value":2.2},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01XX08/J01XX11","className":"OXAZ","aware":"Reserve","metric":"DID","value":2.0},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01XX09","className":"LIPO","aware":"Reserve","metric":"DID","value":1.1},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01EE","className":"SXT","aware":"Access","metric":"DID","value":12.6},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01XD","className":"NITRO","aware":"Access","metric":"DID","value":19.3},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01 (other)","className":"OTHER","aware":"Unclassified","metric":"DID","value":9.9},
-    {"year":2022,"level":"district","setting":"inpatient","atc":"J01","className":"TOTAL","aware":"Unclassified","metric":"DID","value":706.5}
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01","unit":"DDD_per_1000_patient_days","value":692.6,"precision":"chart_estimate","figure":"4-1-1A","pdfPage":57,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":21.5,"precision":"chart_estimate","figure":"4-1-2A","pdfPage":58,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":160.3,"precision":"chart_estimate","figure":"4-1-3A","pdfPage":61,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":315.9,"precision":"chart_estimate","figure":"4-1-4A","pdfPage":64,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":12.0,"precision":"chart_estimate","figure":"4-1-5A","pdfPage":67,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":20.2,"precision":"chart_estimate","figure":"4-1-6A","pdfPage":70,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":13.9,"precision":"chart_estimate","figure":"4-1-7A","pdfPage":73,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":82.8,"precision":"chart_estimate","figure":"4-1-8A","pdfPage":75,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_patient_days","value":9.4,"precision":"chart_estimate","figure":"4-1-9A","pdfPage":78,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_patient_days","value":4.8,"precision":"chart_estimate","figure":"4-1-10A","pdfPage":79,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":26.3,"precision":"chart_estimate","figure":"4-1-11A","pdfPage":80,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_patient_days","value":0.6,"precision":"chart_estimate","figure":"4-1-12A","pdfPage":83,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":15.5,"precision":"chart_estimate","figure":"4-1-2B","pdfPage":59,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":53.1,"precision":"chart_estimate","figure":"4-1-3B","pdfPage":62,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":83.0,"precision":"chart_estimate","figure":"4-1-4B","pdfPage":65,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":9.8,"precision":"chart_estimate","figure":"4-1-5B","pdfPage":68,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":15.9,"precision":"chart_estimate","figure":"4-1-6B","pdfPage":71,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":44.2,"precision":"chart_estimate","figure":"4-1-8B","pdfPage":76,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"oral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":10.6,"precision":"chart_estimate","figure":"4-1-11B","pdfPage":81,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":6.0,"precision":"chart_estimate","figure":"4-1-2C","pdfPage":60,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":107.2,"precision":"chart_estimate","figure":"4-1-3C","pdfPage":63,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":232.8,"precision":"chart_estimate","figure":"4-1-4C","pdfPage":66,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":2.2,"precision":"chart_estimate","figure":"4-1-5C","pdfPage":69,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":4.4,"precision":"chart_estimate","figure":"4-1-6C","pdfPage":72,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":13.9,"precision":"chart_estimate","figure":"4-1-7B","pdfPage":74,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":38.6,"precision":"chart_estimate","figure":"4-1-8C","pdfPage":77,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"national","geo":"all","route":"parenteral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":15.7,"precision":"chart_estimate","figure":"4-1-11C","pdfPage":82,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01","unit":"DDD_per_1000_patient_days","value":919.8,"precision":"chart_estimate","figure":"4-1-1A","pdfPage":57,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":31.1,"precision":"chart_estimate","figure":"4-1-2A","pdfPage":58,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":212.9,"precision":"chart_estimate","figure":"4-1-3A","pdfPage":61,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":408.3,"precision":"chart_estimate","figure":"4-1-4A","pdfPage":64,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":21.6,"precision":"chart_estimate","figure":"4-1-5A","pdfPage":67,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":22.6,"precision":"chart_estimate","figure":"4-1-6A","pdfPage":70,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":13.9,"precision":"chart_estimate","figure":"4-1-7A","pdfPage":73,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":98.3,"precision":"chart_estimate","figure":"4-1-8A","pdfPage":75,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_patient_days","value":22.9,"precision":"chart_estimate","figure":"4-1-9A","pdfPage":78,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_patient_days","value":6.6,"precision":"chart_estimate","figure":"4-1-10A","pdfPage":79,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":52.6,"precision":"chart_estimate","figure":"4-1-11A","pdfPage":80,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_patient_days","value":0.5,"precision":"chart_estimate","figure":"4-1-12A","pdfPage":83,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":20.6,"precision":"chart_estimate","figure":"4-1-2B","pdfPage":59,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":65.7,"precision":"chart_estimate","figure":"4-1-3B","pdfPage":62,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":102.6,"precision":"chart_estimate","figure":"4-1-4B","pdfPage":65,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":16.5,"precision":"chart_estimate","figure":"4-1-5B","pdfPage":68,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":17.2,"precision":"chart_estimate","figure":"4-1-6B","pdfPage":71,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":49.8,"precision":"chart_estimate","figure":"4-1-8B","pdfPage":76,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"oral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":18.5,"precision":"chart_estimate","figure":"4-1-11B","pdfPage":81,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":10.4,"precision":"chart_estimate","figure":"4-1-2C","pdfPage":60,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":146.9,"precision":"chart_estimate","figure":"4-1-3C","pdfPage":63,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":305.6,"precision":"chart_estimate","figure":"4-1-4C","pdfPage":66,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":5.1,"precision":"chart_estimate","figure":"4-1-5C","pdfPage":69,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":5.5,"precision":"chart_estimate","figure":"4-1-6C","pdfPage":72,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":13.9,"precision":"chart_estimate","figure":"4-1-7B","pdfPage":74,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":48.5,"precision":"chart_estimate","figure":"4-1-8C","pdfPage":77,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"medical_center","route":"parenteral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":34.1,"precision":"chart_estimate","figure":"4-1-11C","pdfPage":82,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01","unit":"DDD_per_1000_patient_days","value":724.2,"precision":"chart_estimate","figure":"4-1-1A","pdfPage":57,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":18.8,"precision":"chart_estimate","figure":"4-1-2A","pdfPage":58,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":167.8,"precision":"chart_estimate","figure":"4-1-3A","pdfPage":61,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":341.5,"precision":"chart_estimate","figure":"4-1-4A","pdfPage":64,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":8.6,"precision":"chart_estimate","figure":"4-1-5A","pdfPage":67,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":20.9,"precision":"chart_estimate","figure":"4-1-6A","pdfPage":70,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":12.7,"precision":"chart_estimate","figure":"4-1-7A","pdfPage":73,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":92.9,"precision":"chart_estimate","figure":"4-1-8A","pdfPage":75,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_patient_days","value":6.4,"precision":"chart_estimate","figure":"4-1-9A","pdfPage":78,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_patient_days","value":4.7,"precision":"chart_estimate","figure":"4-1-10A","pdfPage":79,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":19.7,"precision":"chart_estimate","figure":"4-1-11A","pdfPage":80,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_patient_days","value":0.5,"precision":"chart_estimate","figure":"4-1-12A","pdfPage":83,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":13.6,"precision":"chart_estimate","figure":"4-1-2B","pdfPage":59,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":55.0,"precision":"chart_estimate","figure":"4-1-3B","pdfPage":62,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":94.4,"precision":"chart_estimate","figure":"4-1-4B","pdfPage":65,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":7.2,"precision":"chart_estimate","figure":"4-1-5B","pdfPage":68,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":15.8,"precision":"chart_estimate","figure":"4-1-6B","pdfPage":71,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":47.8,"precision":"chart_estimate","figure":"4-1-8B","pdfPage":76,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"oral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":8.1,"precision":"chart_estimate","figure":"4-1-11B","pdfPage":81,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":5.1,"precision":"chart_estimate","figure":"4-1-2C","pdfPage":60,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":112.5,"precision":"chart_estimate","figure":"4-1-3C","pdfPage":63,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":247.3,"precision":"chart_estimate","figure":"4-1-4C","pdfPage":66,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":1.5,"precision":"chart_estimate","figure":"4-1-5C","pdfPage":69,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":5.1,"precision":"chart_estimate","figure":"4-1-6C","pdfPage":72,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":12.7,"precision":"chart_estimate","figure":"4-1-7B","pdfPage":74,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":45.0,"precision":"chart_estimate","figure":"4-1-8C","pdfPage":77,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"regional","route":"parenteral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":11.6,"precision":"chart_estimate","figure":"4-1-11C","pdfPage":82,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01","unit":"DDD_per_1000_patient_days","value":447.7,"precision":"chart_estimate","figure":"4-1-1A","pdfPage":57,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":16.3,"precision":"chart_estimate","figure":"4-1-2A","pdfPage":58,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":104.6,"precision":"chart_estimate","figure":"4-1-3A","pdfPage":61,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":198.8,"precision":"chart_estimate","figure":"4-1-4A","pdfPage":64,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":7.7,"precision":"chart_estimate","figure":"4-1-5A","pdfPage":67,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":17.3,"precision":"chart_estimate","figure":"4-1-6A","pdfPage":70,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":15.5,"precision":"chart_estimate","figure":"4-1-7A","pdfPage":73,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":56.0,"precision":"chart_estimate","figure":"4-1-8A","pdfPage":75,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"A07AA","unit":"DDD_per_1000_patient_days","value":1.3,"precision":"chart_estimate","figure":"4-1-9A","pdfPage":78,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"P01AB","unit":"DDD_per_1000_patient_days","value":3.3,"precision":"chart_estimate","figure":"4-1-10A","pdfPage":79,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":11.2,"precision":"chart_estimate","figure":"4-1-11A","pdfPage":80,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"all","subjectKind":"atc_group","subject":"D01B","unit":"DDD_per_1000_patient_days","value":0.7,"precision":"chart_estimate","figure":"4-1-12A","pdfPage":83,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":13.2,"precision":"chart_estimate","figure":"4-1-2B","pdfPage":59,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":39.4,"precision":"chart_estimate","figure":"4-1-3B","pdfPage":62,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":51.1,"precision":"chart_estimate","figure":"4-1-4B","pdfPage":65,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":7.1,"precision":"chart_estimate","figure":"4-1-5B","pdfPage":68,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":14.8,"precision":"chart_estimate","figure":"4-1-6B","pdfPage":71,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":34.4,"precision":"chart_estimate","figure":"4-1-8B","pdfPage":76,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"oral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":6.7,"precision":"chart_estimate","figure":"4-1-11B","pdfPage":81,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01A","unit":"DDD_per_1000_patient_days","value":3.2,"precision":"chart_estimate","figure":"4-1-2C","pdfPage":60,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01C","unit":"DDD_per_1000_patient_days","value":64.9,"precision":"chart_estimate","figure":"4-1-3C","pdfPage":63,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01D","unit":"DDD_per_1000_patient_days","value":148.6,"precision":"chart_estimate","figure":"4-1-4C","pdfPage":66,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01E","unit":"DDD_per_1000_patient_days","value":0.6,"precision":"chart_estimate","figure":"4-1-5C","pdfPage":69,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01F","unit":"DDD_per_1000_patient_days","value":2.5,"precision":"chart_estimate","figure":"4-1-6C","pdfPage":72,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01G","unit":"DDD_per_1000_patient_days","value":15.5,"precision":"chart_estimate","figure":"4-1-7B","pdfPage":74,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J01M","unit":"DDD_per_1000_patient_days","value":21.6,"precision":"chart_estimate","figure":"4-1-8C","pdfPage":77,"reportYear":2024},
+    {"year":2022,"setting":"inpatient","geoType":"level","geo":"district","route":"parenteral","subjectKind":"atc_group","subject":"J02","unit":"DDD_per_1000_patient_days","value":4.6,"precision":"chart_estimate","figure":"4-1-11C","pdfPage":82,"reportYear":2024}
   ]
 }

@@ -213,7 +213,7 @@ paths:
                 type: "string"
   "/antibiotic-use.json":
     get:
-      summary: "antibiotic_use dataset envelope (736 records). PROVISIONAL estimates."
+      summary: "antibiotic_use dataset envelope (1080 records)."
       operationId: "get_antibiotic_use_json"
       tags:
         - "antibiotic_use"
@@ -250,6 +250,8 @@ paths:
           schema:
             type: "integer"
             enum:
+              - 2015
+              - 2016
               - 2017
               - 2018
               - 2019

@@ -6,6 +6,7 @@
       "mapper": "scripts/ingest/map_amr.py",
       "pdfs": [
         "台灣抗生素抗藥性監視年報2022年.pdf",
+        "臺灣抗生素使用量監視年報(2024年).pdf",
         "臺灣抗生素抗藥性監視年報(2023年).pdf",
         "臺灣抗生素抗藥性監視年報(2024年).pdf"
       ],
@@ -170,6 +171,7 @@
       "mapper": "scripts/ingest/map_amr.py",
       "pdfs": [
         "台灣抗生素抗藥性監視年報2022年.pdf",
+        "臺灣抗生素使用量監視年報(2024年).pdf",
         "臺灣抗生素抗藥性監視年報(2023年).pdf",
         "臺灣抗生素抗藥性監視年報(2024年).pdf"
       ],
@@ -193,6 +195,37 @@
         "chart_estimate": 1397,
         "table": 768
       }
+    },
+    "antibiotic_use": {
+      "status": "ingested",
+      "mapper": "scripts/ingest/map_amu.py",
+      "pdfs": [
+        "臺灣抗生素使用量監視年報(2024年).pdf"
+      ],
+      "rows": 1080,
+      "dataYears": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "reportYears": [
+        2024
+      ],
+      "precisionSummary": {
+        "text": 60,
+        "chart_estimate": 1020
+      },
+      "duplicatesDropped": 0,
+      "duplicateDisagreements": 0,
+      "officialSnapshotMatches": 4,
+      "correlationFigures": 0
     }
   }
 }
