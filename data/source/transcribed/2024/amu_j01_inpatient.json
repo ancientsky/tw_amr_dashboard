@@ -1,0 +1,25 @@
+{
+  "reportYear": 2024,
+  "year": 2024,
+  "rocYear": 113,
+  "atc": "J01",
+  "setting": "inpatient",
+  "routes": "all",
+  "unit": "DDD_per_1000_inpatient_days",
+  "source": {
+    "url": "https://www.cdc.gov.tw/Uploads/files/291b346b-de13-4fdf-b342-557995a6f67c.pdf",
+    "sha256": "b07954656b1df8237891b964c10a86d20b2d1c40b4dc084c838cc72d6de6db4f",
+    "printedPage": 47,
+    "pdfPage": 57,
+    "methodsPrintedPage": 6,
+    "methodsPdfPage": 16,
+    "figure": "4-1-1A",
+    "precision": "text"
+  },
+  "records": [
+    { "level": "all", "value": 749.0 },
+    { "level": "medical_center", "value": 966.3 },
+    { "level": "regional", "value": 791.2 },
+    { "level": "district", "value": 463.1 }
+  ]
+}

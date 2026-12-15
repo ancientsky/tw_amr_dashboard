@@ -18,6 +18,7 @@ import k from '../international/kit/kit.module.css';
 import { AmuAware } from './AmuAware';
 import { AmuKpis, AmuTarget } from './AmuKpis';
 import { AmuMethodology, TW_CDC_URL } from './AmuMethodology';
+import { AmuOfficialSnapshot } from './AmuOfficialSnapshot';
 import { AmuScatter } from './AmuScatter';
 import { AmuSlope } from './AmuSlope';
 import { AmuStacked, type AmuMetric } from './AmuStacked';
@@ -26,7 +27,7 @@ import { classColor, classOrder, levelsOf } from './amuModel';
 
 const NO_CLASSES: string[] = [];
 
-/** Route "/antibiotic-use" — inpatient antibiotic consumption (provisional model data). */
+/** Route "/antibiotic-use" — official snapshot and separately labelled model charts. */
 export default function AntibioticUsePage() {
   const t = useT();
   const q = useHashQuery();
@@ -56,14 +57,13 @@ export default function AntibioticUsePage() {
         subtitle={t('pages.antibioticUse.subtitle')}
         aside={<AmuMethodology />}
       />
+      <AmuOfficialSnapshot />
+
       <Notice
         title={t('amu.notice.title')}
         links={[{ href: TW_CDC_URL, label: t('amu.notice.cdcLink'), external: true }]}
       >
         <p>{t('amu.notice.body')}</p>
-        <p>
-          {t('amu.notice.how')} <code>raw/</code>
-        </p>
       </Notice>
 
       <FilterBar label={t('amu.filters')}>

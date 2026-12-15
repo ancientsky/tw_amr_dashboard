@@ -170,3 +170,19 @@ python3 scripts/build_data.py --check            # CI: fails if outputs are stal
   `data/source/transcribed/**` or `data/curated/**`, commits the regenerated `public/data` and `public/api`, and triggers the Pages deploy.
 * The build is deterministic. `generatedAt` changes only when content changes (or set `SOURCE_DATE_EPOCH`), and any
   contract violation (unknown code, duplicate key, schema error, AMU total ≠ sum) exits 1.
+
+## 7. Official AMU snapshot (separate from the provisional dataset)
+
+The Antibiotic Use page displays four exact 2024 inpatient J01 figures from the Taiwan CDC annual report
+(p. 47, PDF p. 57, narrative accompanying Figure 4-1-1A). These cover all administration routes and use
+DDD per 1,000 inpatient patient-days, defined on printed p. 6. The nationwide value is as printed, not an
+average or sum of hospital tiers. The source file preserves the PDF URL, fingerprint, page numbers and
+transcription precision. Intermediate years are not estimated from chart pixels.
+
+The snapshot is deliberately not fed to model charts, AWaRe calculations, filters, CSV exports or
+`public/api/v1`. The model data stay provisional. To reconcile all four values directly with the published
+PDF (requires Poppler):
+
+```bash
+python3 scripts/ingest/check_amu_j01_snapshot.py /path/to/report.pdf
+```

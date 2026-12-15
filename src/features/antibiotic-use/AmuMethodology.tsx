@@ -8,7 +8,7 @@ import { AWARE_COLORS, awareOf, classOrder } from './amuModel';
 
 export const AWARE_URL = 'https://www.who.int/publications/i/item/WHO-MHP-HPS-EML-2023.04';
 export const ATC_DDD_URL = 'https://atcddd.fhi.no/atc_ddd_index/';
-export const TW_CDC_URL = 'https://www.cdc.gov.tw/Category/MPage/4G8HuDdUN1k4xaBJhbPzKQ';
+export const TW_CDC_URL = 'https://www.cdc.gov.tw/Category/Page/tx7G1t-G3lyodZ8m8uoYMA';
 
 /** Methodology drawer: DDD / DID, ATC classes, AWaRe 2023, provisional-data notice. */
 export function AmuMethodology() {
@@ -79,9 +79,6 @@ export function AmuMethodology() {
       </div>
       <h3>{t('amu.method.provTitle')}</h3>
       <p>{t('amu.method.prov')}</p>
-      <p>
-        {t('amu.method.provHow')} <code>raw/</code>
-      </p>
       <h3>{t('amu.method.linksTitle')}</h3>
       <ul>
         <li>
