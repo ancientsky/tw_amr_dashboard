@@ -382,6 +382,8 @@ def build(args):
     if not args.no_map:
         import map_amr
         map_amr.run(quiet=args.quiet)
+        import map_amu
+        map_amu.run(quiet=args.quiet)
     v = vocab()
     cfg = jload(CUR / "_config.json")
     srcs = {s["id"]: s for s in jload(CUR / "sources.json")["sources"]}
@@ -512,37 +514,85 @@ def build(args):
         st = prov.get(name, {}).get("status")
         return not (st == "ingested" and origins.get("model", 0) == 0)
 
-    amu, amu_orig = load_simple("antibiotic_use", [("year", int), ("level", str), ("setting", str), ("atc", str), ("className", str),
-                                                   ("aware", str), ("metric", str), ("value", float)])
-    cls = {d["code"]: d for d in dims_amu["classes"]}
-    check_codes("antibiotic_use", amu, "className", set(cls))
-    check_unique("antibiotic_use", amu, lambda r: (r["year"], r["level"], r["setting"], r["className"], r["metric"]))
-    tot = defaultdict(float)
-    tots = {}
+    amu, amu_orig = load_simple("antibiotic_use", [("year", int), ("setting", str), ("geo_type", str), ("geo", str), ("route", str),
+                                                   ("subject_kind", str), ("subject", str), ("unit", str), ("value", float),
+                                                   ("precision", str), ("figure", str), ("pdf_page", int), ("report_year", int)])
+    amu_codes = {k: {d["code"] for d in dims_amu[k]} for k in ("settings", "geoTypes", "geos", "routes", "subjects", "subjectKinds",
+                                                                "units", "precisions")}
+    for fld, k in (("setting", "settings"), ("geo_type", "geoTypes"), ("geo", "geos"), ("route", "routes"), ("subject", "subjects"),
+                   ("subject_kind", "subjectKinds"), ("unit", "units"), ("precision", "precisions")):
+        check_codes("antibiotic_use", amu, fld, amu_codes[k])
+    check_unique("antibiotic_use", amu, lambda r: (r["year"], r["setting"], r["geo_type"], r["geo"], r["route"], r["subject_kind"],
+                                                  r["subject"], r["unit"]))
+    subj_kind = {d["code"]: d["meta"]["kind"] for d in dims_amu["subjects"]}
+    geo_group = {d["code"]: d.get("group") for d in dims_amu["geos"]}
+    geo_ok = {"national": {"all"}, "level": {"medical_center", "regional", "district"},
+              "tier": {"medical_center", "regional", "district", "clinic"}, "region": {c for c, g in geo_group.items() if g == "region"}}
     for r in amu:
-        if r["className"] in cls and cls[r["className"]]["meta"]["aware"] != r["aware"]:
-            err(f"antibiotic_use: aware {r['aware']} != dims for {r['className']}")
-        k = (r["year"], r["level"], r["setting"], r["metric"])
-        if r["className"] == "TOTAL":
-            tots[k] = r["value"]
-        else:
-            tot[k] += r["value"]
-    for k, t in tots.items():
-        if abs(tot[k] - t) > 0.15:
-            err(f"antibiotic_use: TOTAL {t} != sum of classes {tot[k]:.1f} for {k}")
-    lo = order_of(v.levels)
-    co = order_of(dims_amu["classes"])
-    amu.sort(key=lambda r: (r["year"], lo[r["level"]], r["setting"], r["metric"], co.get(r["className"], 99)))
+        where = f"antibiotic_use {r['figure']} {r['year']} {r['geo']} {r['subject']}"
+        if subj_kind.get(r["subject"]) != r["subject_kind"]:
+            err(f"{where}: subject_kind {r['subject_kind']} != {subj_kind.get(r['subject'])}")
+        if r["geo"] not in geo_ok.get(r["geo_type"], set()):
+            err(f"{where}: geo {r['geo']} not valid for geo_type {r['geo_type']}")
+        if r["geo_type"] == "level" and r["setting"] != "inpatient":
+            err(f"{where}: hospital levels are an inpatient breakdown")
+        if r["unit"] == "DDD_per_1000_patient_days" and r["setting"] != "inpatient":
+            err(f"{where}: patient-day denominator outside inpatient setting")
+        if (r["unit"] == "percent") != (r["subject_kind"] in ("aware", "subclass")):
+            err(f"{where}: unit {r['unit']} inconsistent with subject_kind {r['subject_kind']}")
+        if r["value"] < 0 or (r["unit"] == "percent" and r["value"] > 100.05):
+            err(f"{where}: value {r['value']} out of range")
+    # plausibility (warnings): national inside the range of its sub-geographies; oral + parenteral ~ all routes
+    series = defaultdict(dict)
+    for r in amu:
+        series[(r["year"], r["setting"], r["route"], r["subject"], r["unit"])][(r["geo_type"], r["geo"])] = r["value"]
+    for k, by in series.items():
+        nat = by.get(("national", "all"))
+        for gt in ("level", "region"):
+            subs = [v for (t, _g), v in by.items() if t == gt]
+            if nat is not None and len(subs) >= 3 and not (min(subs) - 0.6 - 0.02 * nat <= nat <= max(subs) + 0.6 + 0.02 * nat):
+                warn(f"antibiotic_use: national {nat} outside {gt} range {min(subs)}-{max(subs)} for {k}")
+    routes = defaultdict(dict)
+    for r in amu:
+        if r["unit"] != "percent":
+            routes[(r["year"], r["setting"], r["geo_type"], r["geo"], r["subject"], r["unit"])][r["route"]] = r["value"]
+    for k, by in routes.items():
+        if {"all", "oral", "parenteral"} <= by.keys():
+            part = by["oral"] + by["parenteral"] + by.get("other", 0)
+            if part > by["all"] * 1.04 + 0.3 or part < by["all"] * 0.90 - 0.3:
+                warn(f"antibiotic_use: oral+parenteral {part:.1f} vs all-routes {by['all']} for {k}")
+    oset = {k: order_of(dims_amu[k]) for k in ("settings", "geoTypes", "geos", "routes", "subjects", "units")}
+    amu.sort(key=lambda r: (r["year"], oset["settings"][r["setting"]], oset["geoTypes"][r["geo_type"]], oset["geos"][r["geo"]],
+                            oset["routes"][r["route"]], oset["subjects"][r["subject"]], oset["units"][r["unit"]]))
     amu_prov = provisional_flag("antibiotic_use", amu_orig)
+    amu_recs = [{"year": r["year"], "setting": r["setting"], "geoType": r["geo_type"], "geo": r["geo"], "route": r["route"],
+                 "subjectKind": r["subject_kind"], "subject": r["subject"], "unit": r["unit"], "value": r["value"],
+                 "precision": r["precision"], "figure": r["figure"], "pdfPage": r["pdf_page"], "reportYear": r["report_year"]}
+                for r in amu]
+    amu_corr = jload(CUR / "amu_correlation.json").get("correlations", []) if (CUR / "amu_correlation.json").exists() else []
+    amu_pstat = prov.get("antibiotic_use", {})
+    used = lambda fld: {r[fld] for r in amu_recs}
     envs["antibiotic_use"] = {
         "dataset": "antibiotic_use", "version": version + ("-provisional" if amu_prov else ""), "generatedAt": PLACEHOLDER_TS,
-        "provisional": amu_prov, "sources": [srcs["tw-amr-watch-model"], srcs["tw-cdc-amu-ref"]] if amu_prov else [srcs["tw-cdc-amu-ref"]],
-        "notes": fill(notes["provisional"], report={"zh-TW": "臺灣抗生素使用量監視年報", "en": "Taiwan Antimicrobial Use Surveillance Annual Report",
-                                                    "ja": "台湾抗菌薬使用量監視年報"}["en"]) if amu_prov else None,
-        "dims": {"classes": dimlist(dims_amu["classes"]), "aware": dimlist(dims_amu["aware"]), "levels": dimlist(v.levels),
-                 "settings": dimlist(dims_amu["settings"]), "metrics": dimlist(dims_amu["metrics"])},
-        "records": amu}
+        "provisional": amu_prov, "sources": [srcs["tw-cdc-amu-2024"]],
+        "notes": notes["antibiotic_use"],
+        "meta": {"coverage": {"dataYears": sorted(used("year")), "figures": len(used("figure")),
+                              "reportYears": sorted(used("reportYear"))},
+                 "precisionSummary": dict(sorted(Counter(r["precision"] for r in amu_recs).items())),
+                 "officialSnapshotMatches": amu_pstat.get("officialSnapshotMatches"),
+                 "duplicatesDropped": amu_pstat.get("duplicatesDropped"),
+                 "correlations": amu_corr,
+                 "definitions": {"DDD_per_1000_patient_days": "Inpatient use density: DDD / inpatient patient-days x 1000 (report p.6).",
+                                 "DDD_per_1000_inhabitants_day": "Population use density: DDD / (population x days) x 1000.",
+                                 "ABX": "J01 + A07AA + P01AB, the report's headline antibiotic aggregate.",
+                                 "precision": "text = printed in the report narrative; chart_estimate = read from the chart (≈ ±1–2%)."}},
+        "dims": {"subjects": dimlist([d for d in dims_amu["subjects"] if d["code"] in used("subject")]),
+                 "subjectKinds": dimlist(dims_amu["subjectKinds"]), "settings": dimlist([d for d in dims_amu["settings"] if d["code"] in used("setting")]),
+                 "geoTypes": dimlist(dims_amu["geoTypes"]), "geos": dimlist(dims_amu["geos"]), "routes": dimlist([d for d in dims_amu["routes"] if d["code"] in used("route")]),
+                 "units": dimlist(dims_amu["units"]), "precisions": dimlist(dims_amu["precisions"])},
+        "records": amu_recs}
 
+    lo = order_of(v.levels)
     hai, hai_orig = load_simple("hai", [("year", int), ("level", str), ("icu_type", str), ("metric", str), ("value", float), ("unit", str)])
     mu = {d["code"]: d["meta"]["unit"] for d in dims_hai["metrics"]}
     check_unique("hai", hai, lambda r: (r["year"], r["level"], r["icu_type"], r["metric"]))
@@ -629,6 +679,12 @@ def build(args):
     pdfs = []
     for p in sorted(RAW.glob("*.pdf")) if RAW.exists() else []:
         ry = next((int(y) for y in report_src if y in p.name), None)
+        if "使用量" in p.name:  # antibiotic-use report
+            amu_ry = next((int(y) for y in ("2024", "2025", "2026", "2023") if y in p.name), None)
+            pdfs.append({"file": f"raw/{p.name}", "reportYear": amu_ry, "source": f"tw-cdc-amu-{amu_ry}" if amu_ry else None,
+                         "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size,
+                         "status": "ingested" if not amu_prov else "pending"})
+            continue
         pdfs.append({"file": f"raw/{p.name}", "reportYear": ry, "source": report_src.get(str(ry)) if ry else None,
                      "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size,
                      "status": "ingested" if ry in res_reports or ry in iso_reports else "pending"})

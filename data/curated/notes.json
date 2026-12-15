@@ -29,5 +29,10 @@
     "zh-TW": "內容資料（連結、名詞解釋、問答知識庫）尚未提供。",
     "en": "Content dataset not supplied yet.",
     "ja": "コンテンツデータはまだ提供されていません。"
+  },
+  "antibiotic_use": {
+    "zh-TW": "取自疾管署《臺灣抗生素使用量監視年報》2024 年版（資料年 2015–2024）。年報正文明列之數值標示為「引自年報正文」，其餘由圖表判讀（約 ±1–2%）。住院使用密度以 DDD／千住院人日表示；門住診、門診及院所層級以 DDD／千人口人日表示。",
+    "en": "From the Taiwan CDC Antimicrobial Use Surveillance Annual Report 2024 (data years 2015–2024). Values printed in the report narrative are marked 'quoted from report text'; the rest are read from the charts (≈ ±1–2%). Inpatient density is DDD per 1,000 patient-days; all-setting, outpatient and healthcare-tier density is DDD per 1,000 inhabitants per day.",
+    "ja": "台湾CDC『台湾抗菌薬使用量監視年報』2024年版（データ年 2015–2024）より。年報本文に記載された値は「年報本文より引用」と表示し、その他はグラフから読み取った値（約±1–2%）です。入院の使用密度は DDD／入院患者延べ1,000人日、外来＋入院・外来・医療機関区分は DDD／人口1,000人・日で示します。"
   }
 }
