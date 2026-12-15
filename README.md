@@ -93,7 +93,7 @@ npm run build && node scripts/screenshot.mjs   # Playwright 截圖：各頁 × �
         data-lang="zh-TW" data-theme="light" async></script>
 ```
 可用圖表：`resistance-trend`、`resistance-heatmap`、`kpi-strip`、`resistance-co-ho`、`resistance-pathogen-bars`、
-`glass-map`、`glass-bars`、`amu-stacked`、`amu-aware`、`hai-trend`、`hai-bump`（後六者為暫定資料，圖卡會標示）。
+`glass-map`、`glass-bars`、`amu-levels`、`amu-stacked`、`amu-aware`、`hai-trend`、`hai-bump`（`glass-*` 與 `hai-*` 為暫定資料，圖卡會標示）。
 iframe 會以 `postMessage`（`twamr:resize`）自動調整高度；每張圖卡的「分享 → 複製嵌入碼」可產生目前檢視的程式碼。
 完整說明見 [docs/EMBED.md](docs/EMBED.md)。
 
@@ -137,7 +137,9 @@ URL-addressable state · one-line hospital embeds · open JSON/CSV static API ·
   (2022/2023/2024 editions, data years 2017–2024). Each record carries `precision` (`table` exact, `text` quoted,
   `chart_estimate` read from a printed chart, ≈ ±1–2 pts), shown as a badge in the UI. When a data year appears in several
   editions the UI keeps the most precise value, then the newest edition.
-- `antibiotic_use`, `hai`, `hai_pathogens` and `glass` are **provisional estimates** modelled on published trends
+- `antibiotic_use.json` is **transcribed from the Taiwan CDC antibiotic-use annual report 2024** (臺灣抗生素使用量監視年報,
+  data years 2015–2024) with the same per-record `precision` (`text` / `chart_estimate`).
+- `hai`, `hai_pathogens` and `glass` are **provisional estimates** modelled on published trends
   (`provisional: true`) until the corresponding reports are added; those cards show a *Provisional* chip and those pages a
   notice. Do not cite provisional values as official.
 - Independent project — not an official Taiwan CDC or WHO publication, not medical advice.

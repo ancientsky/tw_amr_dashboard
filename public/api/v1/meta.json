@@ -1,7 +1,7 @@
 {
   "dataset": "meta",
   "version": "1.0.0",
-  "generatedAt": "2026-12-15T03:50:36Z",
+  "generatedAt": "2026-12-15T04:25:36Z",
   "provisional": false,
   "latestYear": 2024,
   "yearsAvailable": [
@@ -56,8 +56,8 @@
       }
     ]
   },
-  "lastBuild": "2026-12-15T03:50:36Z",
-  "contentDigest": "9aa8b9245d5f8950f1d23d1c1ea5cb03035faf3d48c65862a21c1dda69d5dfae",
+  "lastBuild": "2026-12-15T04:25:36Z",
+  "contentDigest": "ea6d15b1ce244eaa48ea556dcd3522ff9c38ce4f54c2da8aa03e68f737a5fde9",
   "sources": [
     {
       "id": "tw-cdc-amr-2022",
@@ -289,6 +289,6 @@
     {"dataset":"glass","file":"data/glass.json","records":402,"provisional":true,"yearMin":2021,"yearMax":2024},
     {"dataset":"links","file":"data/links.json","records":60,"provisional":false,"yearMin":null,"yearMax":null},
     {"dataset":"glossary","file":"data/glossary.json","records":70,"provisional":false,"yearMin":null,"yearMax":null},
-    {"dataset":"kb","file":"data/kb.json","records":138,"provisional":false,"yearMin":null,"yearMax":null}
+    {"dataset":"kb","file":"data/kb.json","records":141,"provisional":false,"yearMin":null,"yearMax":null}
   ]
 }

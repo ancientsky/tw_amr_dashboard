@@ -104,7 +104,7 @@ export function AmuKpis({ link }: { link?: string }) {
       toolbar={{ fullscreen: false }}
       height={190}
     >
-      <div id="amu-official" className={s.kpiGrid}>
+      <div id="amu-official" className={s.kpiGridWide}>
         {tiles.map((x) => {
           const { latest, first, changePct } = x.v;
           const delta = x.isShare ? latest.value - first.value : changePct;

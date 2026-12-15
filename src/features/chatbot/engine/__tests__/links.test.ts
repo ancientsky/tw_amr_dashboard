@@ -11,7 +11,7 @@ const PARAMS: Record<string, readonly string[]> = {
   '/': ['chart', 'overlay'],
   '/resistance': ['view', 'phenotype', 'pathogen', 'antibiotic', 'level', 'setting', 'specimen', 'years', 'year', 'items', 'organism', 'scope', 'chart', 'overlay'],
   '/international': ['indicator', 'countries', 'region', 'year', 'bars', 'chart'],
-  '/antibiotic-use': ['level', 'metric', 'classes', 'years', 'chart'],
+  '/antibiotic-use': ['group', 'route', 'years', 'view', 'basis', 'level', 'area', 'metric', 'regionset', 'classset', 'rankset', 'agent', 'chart'],
   '/hai': ['level', 'icu', 'metric', 'years', 'site', 'chart'],
   '/resources': ['q', 'cat', 'region', 'view'],
   '/data': ['chart'],

@@ -4,117 +4,82 @@ import { ChartCard } from '../../components/chart/ChartCard';
 import { EChart, type EChartHandle } from '../../components/chart/EChart';
 import { useChartTheme } from '../../components/chart/useChartTheme';
 import { fmtPct } from '../../data/format';
-import { useDataset } from '../../data/load';
-import { inYearRange } from '../../data/select';
-import type { Level } from '../../data/types';
+import type { AmuSetting } from '../../data/types';
+import type { ChartParams } from '../../embed/charts/common';
 import { useT } from '../../i18n';
-import { tipRow, tipTitle, envSourceLine } from '../international/kit/util';
 import { useNarrow } from '../international/kit/hooks';
-import {
-  AWARE_COLORS,
-  AWARE_ORDER,
-  WHO_ACCESS_TARGET,
-  awareByYear,
-  levelsOf,
-  share,
-  type AwareKey,
-} from './amuModel';
-import { parseAmuExtras, type AmuChartProps } from './AmuStacked';
+import { tipNote, tipRow, tipTitle } from '../international/kit/util';
+import { AWARE_ORDER, WHO_ACCESS_TARGET, awareShares, round1, type ShareSet } from './amuData';
+import { AWARE_COLORS, panelBox, panelsHeight, useAmu } from './amuUi';
 
-/** AWaRe share (100 % stacked bars) by year, one small multiple per hospital level. */
-export function AmuAware(props: AmuChartProps) {
-  const { compact, link, fixtureFallback } = props;
-  const { level, years } = parseAmuExtras(props);
+const SETTINGS: readonly AmuSetting[] = ['all', 'inpatient', 'outpatient'];
+
+export interface AmuAwareProps extends ChartParams {
+  /** hide the whole card when the AWaRe block is not in the data (page) */
+  hideWhenEmpty?: boolean;
+}
+
+/**
+ * WHO AWaRe shares (% of DDD, AWaRe 2023 as applied in the report) over time, one 100 % stacked
+ * panel per setting (all settings, inpatient, outpatient); line = WHO ≥70 % Access target.
+ */
+export function AmuAware({ compact, link, fixtureFallback, years, hideWhenEmpty }: AmuAwareProps) {
   const t = useT();
   const ct = useChartTheme();
   const narrow = useNarrow();
   const ref = useRef<EChartHandle>(null);
-  const { data: env, status } = useDataset('antibiotic_use', { fixtureFallback });
-  const dims = env?.dims?.classes;
-  const levels = useMemo(() => levelsOf(env), [env]);
+  const { env, status, setting, aware, source } = useAmu(fixtureFallback);
 
-  const model = useMemo(() => {
-    if (!env) return null;
-    return levels.map((l) => ({
-      level: l,
-      rows: awareByYear(env.records, dims, l).filter((s) => inYearRange(s.year, years)),
-    }));
-  }, [env, dims, levels, years]);
+  const panels = useMemo(() => {
+    if (!env) return [];
+    return SETTINGS.map((s) => ({ setting: s, set: awareShares(env.records, s, years) })).filter((p) => p.set.cats.length);
+  }, [env, years]);
 
-  const cols = narrow || compact ? 1 : 2;
-  const panelH = compact ? 150 : narrow ? 170 : 190;
-  const rowsN = Math.ceil((model?.length ?? 4) / cols);
-  const height = rowsN * (panelH + 40) + (narrow ? 64 : 40);
+  const cols = narrow || compact ? 1 : Math.min(3, panels.length || 1);
+  const panelH = compact ? 170 : narrow ? 190 : 230;
+  const top0 = narrow ? 64 : 36;
+  const height = panelsHeight(panels.length, cols, panelH, top0);
 
   const option = useMemo<EChartsOption>(() => {
-    if (!model) return {};
+    if (!panels.length) return {};
     const tok = ct.tokens;
-    const keys: AwareKey[] = AWARE_ORDER.filter((a) => model.some((m) => m.rows.some((r) => r[a] > 0)));
+    const keys = AWARE_ORDER.filter((a) => panels.some((p) => p.set.cats.some((c) => c.key === a)));
     const grids: Record<string, unknown>[] = [];
-    const xAxes: Record<string, unknown>[] = [];
-    const yAxes: Record<string, unknown>[] = [];
     const titles: Record<string, unknown>[] = [];
+    const xAxis: Record<string, unknown>[] = [];
+    const yAxis: Record<string, unknown>[] = [];
     const series: Record<string, unknown>[] = [];
-    model.forEach((m, i) => {
-      const c = i % cols;
-      const r = Math.floor(i / cols);
-      const leftPct = (c * 100) / cols;
-      const top = (narrow ? 60 : 36) + r * (panelH + 40);
-      grids.push({
-        left: `${leftPct + (c ? 3 : 0.5)}%`,
-        width: `${100 / cols - 4}%`,
-        top: top + 22,
-        height: panelH - 22,
-        containLabel: true,
-      });
-      titles.push({
-        text: t(`levels.${m.level}`),
-        left: `${leftPct + (c ? 3 : 0.5)}%`,
-        top,
-        textStyle: { fontSize: 12.5, fontWeight: 650, color: m.level === level ? tok.accent : tok.ink },
-      });
-      xAxes.push({
-        type: 'category',
-        gridIndex: i,
-        data: m.rows.map((x) => String(x.year)),
-        axisLabel: { fontSize: 10.5 },
-      });
-      yAxes.push({
-        type: 'value',
-        gridIndex: i,
-        max: 100,
-        splitNumber: 2,
-        axisLabel: { formatter: '{value}%', fontSize: 10.5 },
-      });
-      keys.forEach((k, ki) => {
+    panels.forEach((p, i) => {
+      const box = panelBox(i, cols, { panelH, top: top0 });
+      grids.push(box.grid);
+      titles.push({ text: setting(p.setting), ...box.title, textStyle: { fontSize: 12.5, fontWeight: 650, color: tok.ink } });
+      xAxis.push({ type: 'category', gridIndex: i, data: p.set.years.map(String), axisLabel: { fontSize: 10.5 } });
+      yAxis.push({ type: 'value', gridIndex: i, max: 100, splitNumber: 2, axisLabel: { formatter: '{value}%', fontSize: 10.5 } });
+      keys.forEach((key, ki) => {
+        const cat = p.set.cats.find((c) => c.key === key);
+        if (!cat) return;
         series.push({
           type: 'bar',
-          name: t(`amu.aware.${k}`),
+          name: aware(key),
           xAxisIndex: i,
           yAxisIndex: i,
-          stack: `l${i}`,
+          stack: `s${i}`,
           barMaxWidth: 22,
-          data: m.rows.map((x) => Math.round(share(x, k) * 10) / 10),
+          data: cat.data.map((v) => (v === null ? null : { value: v, panel: i })),
           itemStyle: {
-            color: AWARE_COLORS[ct.theme][k],
+            color: AWARE_COLORS[ct.theme][key],
             borderColor: tok.surface,
             borderWidth: 1,
             borderRadius: ki === keys.length - 1 ? [3, 3, 0, 0] : 0,
           },
           emphasis: { focus: 'series' },
           markLine:
-            ki === 0
+            key === 'Access'
               ? {
                   symbol: 'none',
                   silent: true,
-                  lineStyle: { color: tok.ink, width: 1, type: 'solid', opacity: 0.6 },
-                  label: {
-                    show: i === 0,
-                    formatter: t('amu.target.short'),
-                    position: 'insideEndTop',
-                    color: tok.ink2,
-                    fontSize: 10,
-                  },
+                  lineStyle: { color: tok.ink, width: 1.5, type: 'dashed', opacity: 0.8 },
+                  label: { show: i === 0, formatter: t('amu.aware.target', { target: WHO_ACCESS_TARGET }), position: 'insideEndTop', color: tok.ink, fontSize: 10.5, fontWeight: 600 },
                   data: [{ yAxis: WHO_ACCESS_TARGET }],
                 }
               : undefined,
@@ -123,83 +88,67 @@ export function AmuAware(props: AmuChartProps) {
     });
     return {
       title: titles,
-      legend: { top: 0, left: 0, data: keys.map((k) => t(`amu.aware.${k}`)) },
+      legend: { top: 0, left: 0, data: keys.map((k) => aware(k)) },
+      grid: grids,
+      xAxis,
+      yAxis,
       tooltip: {
-        trigger: 'axis',
-        axisPointer: { type: 'shadow' },
+        trigger: 'item',
         confine: true,
-        formatter: (ps: unknown) => {
-          const arr = ps as {
-            axisIndex?: number;
-            seriesName: string;
-            value: number;
-            color: string;
-            name: string;
-            xAxisIndex?: number;
-          }[];
-          if (!arr.length) return '';
+        formatter: (p: unknown) => {
+          const pp = p as { dataIndex: number; data: { panel: number } };
+          const pn = panels[pp.data?.panel ?? -1];
+          if (!pn) return '';
+          const i = pp.dataIndex;
+          const rows = keys
+            .map((key) => ({ key, c: pn.set.cats.find((c) => c.key === key) }))
+            .filter((r) => r.c && r.c.data[i] !== null);
+          const est = rows.some((r) => r.c?.points.find((x) => x.year === pn.set.years[i])?.precision === 'chart_estimate');
           return (
-            tipTitle(arr[0].name) +
-            arr.map((p) => tipRow(p.color, p.seriesName, fmtPct(p.value, t.locale))).join('')
+            tipTitle(`${setting(pn.setting)} · ${pn.set.years[i]}`) +
+            rows.map((r) => tipRow(AWARE_COLORS[ct.theme][r.key], aware(r.key), fmtPct(r.c!.data[i], t.locale), r.key === 'Access')).join('') +
+            (est ? tipNote(t('amu.estNote')) : '')
           );
         },
       },
-      grid: grids,
-      xAxis: xAxes,
-      yAxis: yAxes,
       series,
     } as EChartsOption;
-  }, [model, ct, cols, panelH, t, level, narrow]);
+  }, [panels, ct, cols, panelH, setting, aware, t, top0]);
 
-  const tableRows = useMemo(
-    () =>
-      (model ?? []).flatMap((m) =>
-        m.rows.map((x) => ({
-          [t('common.level')]: t(`levels.${m.level}`),
-          [t('common.year')]: x.year,
-          [`${t('amu.aware.Access')} %`]: Math.round(share(x, 'Access') * 10) / 10,
-          [`${t('amu.aware.Watch')} %`]: Math.round(share(x, 'Watch') * 10) / 10,
-          [`${t('amu.aware.Reserve')} %`]: Math.round(share(x, 'Reserve') * 10) / 10,
-          [`${t('amu.aware.Unclassified')} %`]: Math.round(share(x, 'Unclassified') * 10) / 10,
-          DID: Math.round(x.total * 10) / 10,
-        })),
-      ),
-    [model, t],
-  );
-
-  const sel = model?.find((m) => m.level === level)?.rows;
-  const lastSel = sel?.[sel.length - 1];
-  const title = t('amu.awareBars.title');
+  if (hideWhenEmpty && status === 'ready' && !panels.length) return null;
+  const points = panels.flatMap((p) => p.set.cats.flatMap((c) => c.points));
+  const allSet: ShareSet | undefined = panels.find((p) => p.setting === 'all')?.set;
+  const access = allSet?.cats.find((c) => c.key === 'Access');
+  const lastAccess = access?.points[access.points.length - 1];
+  const title = t('amu.aware.title');
+  const subtitle = t('amu.aware.subtitle', { target: WHO_ACCESS_TARGET });
   return (
     <ChartCard
       id="amu-aware"
       title={title}
-      subtitle={t('amu.awareBars.subtitle')}
-      source={envSourceLine(env, t.locale)}
+      subtitle={subtitle}
+      source={source(points)}
       dataset="antibiotic_use"
-      status={status}
+      precision={points}
+      status={status === 'ready' && !panels.length ? 'empty' : status}
       chartRef={ref}
-      tableRows={tableRows}
-      fileName="twamr-amu-aware-by-level"
+      tableRows={panels.flatMap((p) =>
+        p.set.years.map((y, i) =>
+          Object.fromEntries([
+            [t('amu.col.setting'), setting(p.setting)],
+            [t('common.year'), y],
+            ...p.set.cats.map((c) => [aware(c.key), c.data[i] === null ? null : round1(c.data[i] as number)]),
+          ]),
+        ),
+      )}
+      fileName="twamr-amu-aware"
       link={link}
-      embed={{ chart: 'amu-aware', params: { level: level !== 'all' ? (level as Level) : null } }}
-      keyNumber={
-        lastSel
-          ? {
-              value: fmtPct(share(lastSel, 'Access'), t.locale),
-              label: `${t('amu.aware.Access')} · ${t(`levels.${level}`)} · ${lastSel.year}`,
-            }
-          : undefined
-      }
+      embed={{ chart: 'amu-aware', params: {} }}
+      keyNumber={lastAccess ? { value: fmtPct(lastAccess.value, t.locale), label: `${aware('Access')} · ${setting('all')} · ${lastAccess.year}` } : undefined}
       compact={compact}
       height={height}
     >
-      <EChart
-        ref={ref}
-        option={option}
-        height={height}
-        ariaLabel={`${title}. ${t('amu.awareBars.subtitle')}`}
-      />
+      <EChart ref={ref} option={option} height={height} ariaLabel={`${title}. ${subtitle}`} notMerge />
     </ChartCard>
   );
 }

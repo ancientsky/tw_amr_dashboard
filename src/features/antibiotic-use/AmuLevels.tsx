@@ -25,6 +25,8 @@ export interface AmuLevelsProps extends ChartParams {
   route?: AmuRoute;
   view?: LevelsView;
   onViewChange?: (v: LevelsView) => void;
+  /** footnote for a known source-report inconsistency (shown for J01) */
+  issueNote?: string;
 }
 
 /** Hollow marker = value read from the chart; filled = printed in the report text. */
@@ -44,7 +46,7 @@ function marker(p: Point | undefined, color: string, surface: string) {
  * oral/parenteral small-multiples comparison.
  */
 export function AmuLevels(props: AmuLevelsProps) {
-  const { compact, link, fixtureFallback, years, onViewChange } = props;
+  const { compact, link, fixtureFallback, years, onViewChange, issueNote } = props;
   const t = useT();
   const ct = useChartTheme();
   const narrow = useNarrow();
@@ -104,6 +106,7 @@ export function AmuLevels(props: AmuLevelsProps) {
           data: ys.map((y) => marker(at(g, y), color(g), tok.surface)),
           symbol: 'circle',
           symbolSize: 8,
+          showSymbol: true,
           lineStyle: { width: 2, color: color(g) },
           itemStyle: { color: color(g) },
           emphasis: { focus: 'series' },
@@ -111,7 +114,7 @@ export function AmuLevels(props: AmuLevelsProps) {
         });
       }
       return {
-        grid: { left: 4, right: 12, top: 40, bottom: 4, containLabel: true },
+        grid: { left: 4, right: 12, top: narrow ? 92 : 64, bottom: 4, containLabel: true },
         legend: { top: 0, left: 0 },
         tooltip: {
           trigger: 'axis',
@@ -202,7 +205,7 @@ export function AmuLevels(props: AmuLevelsProps) {
       },
       series,
     } as EChartsOption;
-  }, [model, empty, ct, t, geo, short, unit, unitShort, groupCode, effRoute, cols, panelH]);
+  }, [model, empty, ct, t, geo, short, unit, unitShort, groupCode, effRoute, cols, panelH, narrow]);
 
   const allPoints = useMemo(() => {
     if (!model) return [];
@@ -291,7 +294,14 @@ export function AmuLevels(props: AmuLevelsProps) {
           </div>
         ) : undefined
       }
-      footer={!empty && view === 'level' ? <span className={k.hint}>{t('amu.levels.markerNote')}</span> : undefined}
+      footer={
+        !empty && view === 'level' ? (
+          <span className={k.hint}>
+            {t('amu.levels.markerNote')}
+            {issueNote && groupCode === 'J01' ? ` ${issueNote}` : ''}
+          </span>
+        ) : undefined
+      }
     >
       {empty ? (
         <EmptyState

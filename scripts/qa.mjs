@@ -29,7 +29,7 @@ const ROUTES = [
   '/', '/resistance', '/resistance?view=antibiogram', '/resistance?view=pathogen', '/resistance?view=compare',
   '/resistance?view=isolates', '/antibiotic-use', '/hai', '/international', '/data', '/resources', '/about', '/chat', '/nope',
 ];
-const EMBEDS = ['resistance-trend', 'resistance-heatmap', 'kpi-strip', 'resistance-co-ho', 'resistance-pathogen-bars', 'glass-map', 'glass-bars', 'amu-stacked', 'amu-aware', 'hai-trend', 'hai-bump'];
+const EMBEDS = ['resistance-trend', 'resistance-heatmap', 'kpi-strip', 'resistance-co-ho', 'resistance-pathogen-bars', 'glass-map', 'glass-bars', 'amu-levels', 'amu-stacked', 'amu-aware', 'hai-trend', 'hai-bump'];
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.csv': 'text/csv; charset=utf-8', '.yaml': 'text/yaml; charset=utf-8' };
 
 function serve() {

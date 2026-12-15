@@ -52,9 +52,10 @@ function Block({ id, n, children }: { id: SectionId; n: number; children: ReactN
 
 function pdfInfo(p: IngestionPdf | string) {
   if (typeof p === 'string')
-    return { file: p } as { file: string; year?: number; sha?: string; bytes?: number };
+    return { file: p } as { file: string; year?: number; sha?: string; bytes?: number; source?: string };
   return {
     file: (p.file ?? p.name ?? '') as string,
+    source: p.source as string | undefined,
     year: (p.reportYear ?? p.year) as number | undefined,
     sha: p.sha256,
     bytes: p.bytes as number | undefined,
@@ -104,7 +105,7 @@ export default function MethodologyPage() {
       (meta?.ingestion?.pdfs ?? [])
         .map(pdfInfo)
         .filter((p) => p.file)
-        .sort((a, b) => (a.year ?? 0) - (b.year ?? 0)),
+        .sort((a, b) => Number((a.source ?? '').includes('amu')) - Number((b.source ?? '').includes('amu')) || (a.year ?? 0) - (b.year ?? 0)),
     [meta],
   );
   const years = meta?.yearsAvailable ?? [];
@@ -127,7 +128,12 @@ export default function MethodologyPage() {
 
   const precision = (resistance.data as { meta?: { precisionSummary?: Record<string, number> } } | null)?.meta
     ?.precisionSummary;
-  const provisional = meta?.provisionalDatasets ?? ['antibiotic_use', 'hai', 'hai_pathogens', 'glass'];
+  const provisional = meta?.provisionalDatasets ?? ['hai', 'hai_pathogens', 'glass'];
+  const amuRange = (meta?.records as { dataset: string; yearMin?: number | null; yearMax?: number | null }[] | undefined)?.find(
+    (r) => r.dataset === 'antibiotic_use',
+  );
+  const isAmu = (p: { file: string; source?: string }) => (p.source ?? '').startsWith('tw-cdc-amu') || p.file.includes('使用量');
+  const amrCount = pdfs.filter((p) => !isAmu(p)).length;
 
   const copy = async (text: string) => {
     if (await copyText(text)) toast(t('actions.copied'));
@@ -207,7 +213,7 @@ export default function MethodologyPage() {
                   {yMin}–{yMax}
                 </span>
                 <span className={s.statNote}>
-                  {t('about.sources.dataYearsNote', { n: pdfs.length || 3 })}
+                  {t('about.sources.dataYearsNote', { n: amrCount || 3 })}
                 </span>
               </li>
               <li className={s.stat}>
@@ -233,12 +239,18 @@ export default function MethodologyPage() {
                     </Badge>
                   </div>
                   <p className={s.editionTitle}>
-                    {t.tl(meta?.sources.find((x) => x.id === `tw-cdc-amr-${p.year}`)?.title)}
+                    {t.tl(meta?.sources.find((x) => x.id === (p.source ?? `tw-cdc-amr-${p.year}`))?.title)}
                   </p>
                   <dl className={s.kv}>
                     <div>
                       <dt>{t('about.sources.coverage')}</dt>
-                      <dd>{p.year ? `${p.year - 5}–${p.year}` : '—'}</dd>
+                      <dd>
+                        {isAmu(p) && amuRange?.yearMin && amuRange?.yearMax
+                          ? `${amuRange.yearMin}–${amuRange.yearMax}`
+                          : p.year
+                            ? `${p.year - 5}–${p.year}`
+                            : '—'}
+                      </dd>
                     </div>
                     <div>
                       <dt>{t('about.sources.size')}</dt>
@@ -361,6 +373,17 @@ export default function MethodologyPage() {
           {/* 7 changelog */}
           <Block id="changelog" n={7}>
             <ol className={s.changelog}>
+              <li>
+                <div className={s.clHead}>
+                  <strong>v0.2.0</strong>
+                  <Badge tone="neutral">{t('about.changelog.next')}</Badge>
+                </div>
+                <ul className={s.bullets}>
+                  {(['c1', 'c2'] as const).map((k) => (
+                    <li key={k}>{t(`about.changelog.v02.${k}`)}</li>
+                  ))}
+                </ul>
+              </li>
               <li>
                 <div className={s.clHead}>
                   <strong>v0.1.0</strong>

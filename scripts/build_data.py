@@ -875,7 +875,7 @@ def openapi(envs, base_url, catalogue) -> str:
     doc = {"openapi": "3.1.0",
            "info": {"title": "TW-AMR Watch static data API", "version": "1.0.0",
                     "description": ("Read-only static JSON/CSV files describing Taiwan antimicrobial resistance surveillance "
-                                    "(Taiwan CDC THAS annual reports) plus provisional antibiotic-use, HAI and international comparison datasets. "
+                                    "and antibiotic use (Taiwan CDC annual reports) plus provisional HAI and international comparison datasets. "
                                     "All endpoints are plain GET requests for static files on GitHub Pages, which serves "
                                     "`Access-Control-Allow-Origin: *`, so they can be fetched from any web origin. "
                                     "Check each envelope's `provisional` flag: provisional datasets are model estimates, not official data."),

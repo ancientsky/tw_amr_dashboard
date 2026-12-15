@@ -7,6 +7,7 @@ import { GlassMap } from '../features/international/GlassMap';
 import { GlassBars } from '../features/international/GlassBars';
 import { AmuStacked } from '../features/antibiotic-use/AmuStacked';
 import { AmuAware } from '../features/antibiotic-use/AmuAware';
+import { AmuLevels } from '../features/antibiotic-use/AmuLevels';
 import { HaiTrend } from '../features/hai/HaiTrend';
 import { HaiBump } from '../features/hai/HaiBump';
 import { PathogenBarsChart } from '../features/resistance/charts/PathogenBarsChart';
@@ -56,13 +57,14 @@ export function registerEmbedChart(def: EmbedChartDef): void {
 export const EMBED_IDS = (): string[] => Object.keys(EMBED_REGISTRY);
 
 /* ---- international / antibiotic-use / HAI (feature agent: international+amu+hai) ----
- * Extra params (indicator, region, year, bars, metric, classes, icu, site) are read by the
+ * Extra params (indicator, region, year, bars, metric, group, route, view, basis, area, icu, site) are read by the
  * components from the embed hash; they are listed here so "Open in TW-AMR Watch" keeps them. */
 const extraParams = (...keys: string[]) => keys as unknown as (keyof ChartParams)[];
 registerEmbedChart({ id: 'glass-map', route: '/international', params: extraParams('indicator', 'region', 'year'), Component: GlassMap });
 registerEmbedChart({ id: 'glass-bars', route: '/international', params: extraParams('indicator', 'region', 'year', 'bars'), Component: GlassBars });
-registerEmbedChart({ id: 'amu-stacked', route: '/antibiotic-use', params: extraParams('level', 'metric', 'classes', 'years'), Component: AmuStacked });
-registerEmbedChart({ id: 'amu-aware', route: '/antibiotic-use', params: extraParams('level', 'years'), Component: AmuAware });
+registerEmbedChart({ id: 'amu-levels', route: '/antibiotic-use', params: extraParams('group', 'route', 'view', 'years'), Component: AmuLevels });
+registerEmbedChart({ id: 'amu-stacked', route: '/antibiotic-use', params: extraParams('basis', 'level', 'area', 'metric', 'years'), Component: AmuStacked });
+registerEmbedChart({ id: 'amu-aware', route: '/antibiotic-use', params: extraParams('years'), Component: AmuAware });
 registerEmbedChart({ id: 'hai-trend', route: '/hai', params: extraParams('level', 'icu', 'metric', 'years'), Component: HaiTrend });
 registerEmbedChart({ id: 'hai-bump', route: '/hai', params: extraParams('level', 'site', 'years'), Component: HaiBump });
 

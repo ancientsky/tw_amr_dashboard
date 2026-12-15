@@ -61,18 +61,31 @@ export default function OverviewPage() {
   );
 }
 
+/** Pages that can still carry provisional datasets (shown only while their envelopes are provisional). */
+const PROV_PAGES = [
+  { path: '/antibiotic-use', key: 'antibioticUse', datasets: ['antibiotic_use'] },
+  { path: '/hai', key: 'hai', datasets: ['hai', 'hai_pathogens'] },
+  { path: '/international', key: 'international', datasets: ['glass'] },
+];
+
 /** One-line pointer to the sections that still use provisional curated estimates. */
 function ProvisionalLine() {
   const t = useT();
   const { meta } = useMeta();
-  const prov = meta?.provisionalDatasets ?? [];
-  if (meta && !prov.some((d) => ['antibiotic_use', 'hai', 'hai_pathogens', 'glass'].includes(d))) return null;
+  const prov = meta?.provisionalDatasets ?? ['hai', 'hai_pathogens', 'glass'];
+  const pages = PROV_PAGES.filter((p) => p.datasets.some((d) => prov.includes(d)));
+  if (!pages.length) return null;
   return (
     <p className={s.provLine} role="note">
       <Icon name="info" size={16} />
       <span>
         {t('overview.provisional.lead')}{' '}
-        <a href="#/antibiotic-use">{t('nav.antibioticUse')}</a> · <a href="#/hai">{t('nav.hai')}</a> · <a href="#/international">{t('nav.international')}</a>
+        {pages.map((p, i) => (
+          <span key={p.path}>
+            {i > 0 && ' · '}
+            <a href={`#${p.path}`}>{t(`nav.${p.key}`)}</a>
+          </span>
+        ))}
       </span>
     </p>
   );
@@ -81,7 +94,7 @@ function ProvisionalLine() {
 function SourceFooter() {
   const t = useT();
   const { meta } = useMeta();
-  const reports = (meta?.sources ?? []).filter((x) => x.kind === 'annual-report' && x.id.startsWith('tw-cdc-amr')).sort((a, b) => a.year - b.year);
+  const reports = (meta?.sources ?? []).filter((x) => x.kind === 'annual-report' && (x.id.startsWith('tw-cdc-amr') || x.id.startsWith('tw-cdc-amu'))).sort((a, b) => a.year - b.year);
   const api = `${import.meta.env.BASE_URL}api/v1/index.json`;
   return (
     <footer className={s.sources}>

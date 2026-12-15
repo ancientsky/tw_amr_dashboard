@@ -150,6 +150,11 @@ export interface AmuMeta {
   precisionSummary?: Partial<Record<AmuPrecision, number>>;
   correlations?: AmuCorrelation[];
   definitions?: Record<string, string>;
+  /** problems found in the source report while transcribing it */
+  reportIssues?: {
+    excludedFigures?: { figure: string; reportYear: number; reason: string }[];
+    inconsistencies?: { series: string; years: string; figures: string[]; published: string; detail: string }[];
+  };
   [k: string]: unknown;
 }
 

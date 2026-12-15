@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { MUTED } from '../../components/chart/palette';
+import { CATEGORICAL, MUTED } from '../../components/chart/palette';
 import { localized } from '../../data/format';
 import { useDataset } from '../../data/load';
 import type { AmuEnvelope, AmuUnit, AwareCategory } from '../../data/types';
@@ -10,7 +10,7 @@ import { figuresOf } from './amuData';
 
 /** Report PDF in the repository (raw/) and the Taiwan CDC landing page. */
 export const AMU_PDF_FILE = 'raw/臺灣抗生素使用量監視年報(2024年).pdf';
-export const TW_CDC_AMU_URL = 'https://www.cdc.gov.tw/Category/MPage/JNTC6tD4NWvYLmbpWQqBnw';
+export const TW_CDC_AMU_URL = 'https://www.cdc.gov.tw/Category/Page/tx7G1t-G3lyodZ8m8uoYMA';
 export const AWARE_URL = 'https://www.who.int/publications/i/item/WHO-MHP-HPS-EML-2023.04';
 export const ATC_DDD_URL = 'https://atcddd.fhi.no/atc_ddd_index/';
 
@@ -25,7 +25,7 @@ export const AWARE_COLORS: Record<ThemeName, Record<AwareCategory, string>> = {
 };
 
 /** i18n-safe key for an AWaRe category ("Not recommended" → NotRecommended). */
-export const awareKey = (c: string) => c.replace(/\s+/g, '');
+export const awareKey = (c: string) => (c === 'Not recommended' ? 'NotRecommended' : c.replace(/\s+/g, ''));
 
 /** Shared data + naming helpers for every antibiotic-use card. */
 export function useAmu(fixtureFallback?: boolean) {
@@ -89,7 +89,7 @@ export function panelBox(
   i: number,
   cols: number,
   o: { panelH: number; top: number; gapY?: number; titleH?: number },
-): { grid: Record<string, unknown>; title: { left: string; top: number } } {
+): { grid: Record<string, unknown>; title: { left: string; top: number; width: string } } {
   const gapY = o.gapY ?? 40;
   const titleH = o.titleH ?? 22;
   const c = i % cols;
@@ -99,9 +99,28 @@ export function panelBox(
   const top = o.top + r * (o.panelH + gapY);
   return {
     grid: { left, width: `${100 / cols - 4}%`, top: top + titleH, height: o.panelH - titleH, containLabel: true },
-    title: { left, top },
+    title: { left, top, width: `${100 / cols - 5}%` },
   };
 }
 
 export const panelsHeight = (n: number, cols: number, panelH: number, top: number, gapY = 40) =>
   top + Math.ceil(Math.max(1, n) / cols) * (panelH + gapY) - gapY + 8;
+
+/**
+ * Fixed categorical slot per ATC group (colour follows the entity in every chart). Slots 2 (amber)
+ * and 4 (ochre) are close in hue, so groups that sit next to each other never share that pair.
+ */
+const GROUP_SLOT: Record<string, number> = { J01A: 0, J01C: 1, J01D: 2, J01E: 3, J01F: 5, J01G: 7, J01M: 6, A07AA: 4 };
+export function groupColor(code: string, theme: ThemeName): string {
+  const i = GROUP_SLOT[code];
+  if (i !== undefined) return CATEGORICAL[theme][i];
+  if (code === 'P01AB') return theme === 'dark' ? '#6f8a7d' : '#7c8f86';
+  return MUTED[theme];
+}
+
+/** Hospital level / healthcare tier slots (clinic skips the ochre slot next to regional amber). */
+const GEO_SLOT: Record<string, number> = { all: 0, medical_center: 1, regional: 2, district: 3, clinic: 5 };
+export const geoColor = (geo: string, theme: ThemeName): string => CATEGORICAL[theme][GEO_SLOT[geo] ?? 7];
+
+/** Sub-class slots within a family (five at most: jade, blue, amber, violet, teal). */
+export const SUBCLASS_SLOTS = [0, 1, 2, 3, 5];

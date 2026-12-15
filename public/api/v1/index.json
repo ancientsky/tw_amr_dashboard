@@ -2,7 +2,7 @@
   "api": "TW-AMR Watch static data API",
   "version": "v1",
   "baseUrl": "https://ancientsky.github.io/tw_amr_dashboard/api/v1",
-  "generatedAt": "2026-12-15T03:50:36Z",
+  "generatedAt": "2026-12-15T04:25:36Z",
   "provisionalDatasets": [
     "hai",
     "hai_pathogens",
@@ -277,7 +277,7 @@
     {
       "id": "kb",
       "dataset": "kb",
-      "records": 138,
+      "records": 141,
       "provisional": false,
       "version": "1.0.0",
       "json": "https://ancientsky.github.io/tw_amr_dashboard/api/v1/kb.json",
@@ -361,11 +361,11 @@
     },
     {
       "path": "/kb.json",
-      "records": 138
+      "records": 141
     },
     {
       "path": "/kb.csv",
-      "records": 138
+      "records": 141
     },
     {
       "path": "/resistance/pathogen/ABA.json",

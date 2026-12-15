@@ -193,7 +193,7 @@ export const populationGeo = (geo = 'all'): GeoRef => ({
 
 export const inpatientGeo = (geo: string): GeoRef => ({
   setting: 'inpatient',
-  geoType: geo === 'all' ? 'national' : 'level',
+  geoType: geo === 'all' ? 'national' : (REGION_GEOS as readonly string[]).includes(geo) ? 'region' : 'level',
   geo,
   unit: PATIENT_DAYS,
 });
@@ -403,6 +403,11 @@ export interface RegionMatrix {
   /** rows in REGION_GEOS order, plus `all` (national) first when printed */
   rows: { geo: string; data: (number | null)[]; points: Point[] }[];
   unit: AmuUnit;
+}
+
+export function regionRoutes(records: readonly AmuRecord[], setting: AmuSetting, subject: string): AmuRoute[] {
+  const set = new Set(records.filter((r) => r.geoType === 'region' && r.setting === setting && r.subject === subject).map((r) => r.route));
+  return ROUTES.filter((r) => set.has(r));
 }
 
 export function regionMatrix(

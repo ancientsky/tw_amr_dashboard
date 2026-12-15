@@ -11,7 +11,7 @@ import { useCopy } from './CodeBlock';
 import s from './dataApi.module.css';
 
 export const ZIP_URL = `${REPO_URL}/archive/refs/heads/main.zip`;
-const REAL = new Set(['resistance', 'isolates']);
+const REAL = new Set(['resistance', 'isolates', 'antibiotic_use']);
 
 interface Item {
   id: string;
@@ -272,7 +272,11 @@ export function DownloadsSection() {
               <li key={p.file} className={s.pdfItem}>
                 <a href={rawPdfUrl(p.file)} target="_blank" rel="noopener" className={s.pdfLink}>
                   <Icon name="external" size={14} />
-                  <span>{t('data.dl.pdfs.edition', { year: p.year ?? '' })}</span>
+                  <span>
+                    {t(p.file.includes('使用量') ? 'data.dl.pdfs.editionAmu' : 'data.dl.pdfs.editionAmr', {
+                      year: p.year ?? '',
+                    })}
+                  </span>
                 </a>
                 <span className={s.pdfMeta}>
                   {p.bytes ? formatBytes(p.bytes, t.locale) : ''}

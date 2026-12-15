@@ -2,7 +2,7 @@ import type { EChartsOption } from 'echarts';
 import { useMemo, useRef } from 'react';
 import { ChartCard } from '../../components/chart/ChartCard';
 import { EChart, type EChartHandle } from '../../components/chart/EChart';
-import { CATEGORICAL, MUTED } from '../../components/chart/palette';
+import { MUTED } from '../../components/chart/palette';
 import { useChartTheme } from '../../components/chart/useChartTheme';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { Select } from '../../components/ui/Select';
@@ -15,7 +15,6 @@ import { useNarrow } from '../international/kit/hooks';
 import k from '../international/kit/kit.module.css';
 import { tipNote, tipRow, tipTitle } from '../international/kit/util';
 import {
-  J01_CHARTED,
   OTHER_J01,
   REGION_GEOS,
   composition,
@@ -24,7 +23,7 @@ import {
   round1,
   toShares,
 } from './amuData';
-import { fmt1, param, useAmu } from './amuUi';
+import { fmt1, groupColor, param, useAmu } from './amuUi';
 import type { ThemeName } from '../../styles/tokens';
 
 export type AmuMetric = 'abs' | 'share';
@@ -39,12 +38,9 @@ export interface AmuStackedProps extends ChartParams {
   onChange?: (patch: { metric?: AmuMetric; basis?: AmuBasis; level?: Level; area?: string }) => void;
 }
 
-/** Stack colour: charted J01 sub-groups take slots 0–6, A07AA/P01AB slot 7, derived "other" the muted grey. */
+/** Stack colour: fixed slot per ATC group (groupColor), derived "other" = muted grey. */
 export function partColor(key: string, theme: ThemeName): string {
-  if (key === OTHER_J01) return MUTED[theme];
-  const i = (J01_CHARTED as readonly string[]).indexOf(key);
-  if (i >= 0) return CATEGORICAL[theme][i];
-  return key === 'A07AA' ? CATEGORICAL[theme][7] : theme === 'dark' ? '#6f8a7d' : '#7c8f86';
+  return key === OTHER_J01 ? MUTED[theme] : groupColor(key, theme);
 }
 
 /**
@@ -64,7 +60,8 @@ export function AmuStacked(props: AmuStackedProps) {
   const basis = param<AmuBasis>(props.basis, 'basis', ['inpatient', 'population'], 'inpatient');
   const level: Level = param<Level>(props.level, 'level', LEVELS, 'all');
   const area = param<string>(props.area, 'area', AREAS, 'all');
-  const ref0 = basis === 'population' ? populationGeo(area) : inpatientGeo(level);
+  const inGeo = level !== 'all' ? level : area;
+  const ref0 = basis === 'population' ? populationGeo(area) : inpatientGeo(inGeo);
 
   const model = useMemo(() => (env ? composition(env.records, ref0, years) : null), [env, ref0.setting, ref0.geo, ref0.geoType, years]); // eslint-disable-line react-hooks/exhaustive-deps
   const shares = useMemo(
@@ -73,7 +70,7 @@ export function AmuStacked(props: AmuStackedProps) {
   );
   const isShare = metric === 'share';
   const height = compact ? 300 : narrow ? 330 : 380;
-  const geoName = basis === 'population' ? `${t('amu.setting.all')} · ${geo(area)}` : `${t('amu.setting.inpatient')} · ${geo(level)}`;
+  const geoName = basis === 'population' ? `${t('amu.setting.all')} · ${geo(area)}` : `${t('amu.setting.inpatient')} · ${geo(inGeo)}`;
   const label = (key: string) => (key === OTHER_J01 ? t('amu.stacked.other') : short(key));
 
   const option = useMemo<EChartsOption>(() => {
@@ -81,7 +78,7 @@ export function AmuStacked(props: AmuStackedProps) {
     const tok = ct.tokens;
     const ys = model.years;
     return {
-      grid: { left: 4, right: 12, top: 16, bottom: 4, containLabel: true },
+      grid: { left: 4, right: 12, top: 32, bottom: 4, containLabel: true },
       tooltip: {
         trigger: 'axis',
         confine: true,
@@ -151,9 +148,9 @@ export function AmuStacked(props: AmuStackedProps) {
   const subtitle = t('amu.stacked.subtitle', { scope: geoName, unit: isShare ? '%' : unit(ref0.unit) });
   const hasOther = model?.parts.some((p) => p.key === OTHER_J01);
 
-  const scopeValue = basis === 'population' ? `population:${area}` : `inpatient:${level}`;
+  const scopeValue = basis === 'population' ? `population:${area}` : `inpatient:${inGeo}`;
   const scopeOptions = [
-    ...LEVELS.map((l) => ({ value: `inpatient:${l}`, label: `${t('amu.setting.inpatient')} · ${geo(l)}` })),
+    ...[...LEVELS, ...REGION_GEOS].map((l) => ({ value: `inpatient:${l}`, label: `${t('amu.setting.inpatient')} · ${geo(l)}` })),
     ...AREAS.map((a) => ({ value: `population:${a}`, label: `${t('amu.setting.all')} · ${geo(a)}` })),
   ];
 
@@ -168,14 +165,14 @@ export function AmuStacked(props: AmuStackedProps) {
       status={status === 'ready' && model && !model.parts.length ? 'empty' : status}
       chartRef={ref}
       tableRows={tableRows}
-      fileName={`twamr-amu-composition-${basis}-${basis === 'population' ? area : level}-${metric}`}
+      fileName={`twamr-amu-composition-${basis}-${basis === 'population' ? area : inGeo}-${metric}`}
       link={link}
       embed={{
         chart: 'amu-stacked',
         params: {
           basis: basis !== 'inpatient' ? basis : null,
           level: basis === 'inpatient' && level !== 'all' ? level : null,
-          area: basis === 'population' && area !== 'all' ? area : null,
+          area: area !== 'all' && (basis === 'population' || level === 'all') ? area : null,
           metric: isShare ? 'share' : null,
         },
       }}
@@ -194,7 +191,13 @@ export function AmuStacked(props: AmuStackedProps) {
               value={scopeValue}
               onChange={(v) => {
                 const [b, g] = v.split(':');
-                onChange(b === 'population' ? { basis: 'population', area: g, level: 'all' } : { basis: 'inpatient', level: g as Level, area: 'all' });
+                onChange(
+                  b === 'population'
+                    ? { basis: 'population', area: g, level: 'all' }
+                    : (LEVELS as readonly string[]).includes(g)
+                      ? { basis: 'inpatient', level: g as Level, area: 'all' }
+                      : { basis: 'inpatient', level: 'all', area: g },
+                );
               }}
               options={scopeOptions}
               minWidth={200}

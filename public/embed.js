@@ -18,7 +18,7 @@
 
   // keep in sync with src/embed/registry.ts (params each chart reads from the embed hash)
   var ALLOWED = ['chart', 'pathogen', 'antibiotic', 'level', 'ward', 'setting', 'years', 'year', 'indicator', 'region', 'bars',
-    'metric', 'classes', 'icu', 'site', 'lang', 'theme', 'compact'];
+    'metric', 'classes', 'group', 'route', 'view', 'basis', 'area', 'icu', 'site', 'lang', 'theme', 'compact'];
   var src = script.getAttribute('src') || '';
   var base = src.replace(/embed\.js(?:[?#].*)?$/, '');
   var params = [];
