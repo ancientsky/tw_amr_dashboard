@@ -100,25 +100,60 @@ export interface IsolateRecord {
   subset?: string;
 }
 
-/* ---------- 3. antibiotic_use.json ---------- */
+/* ---------- 3. antibiotic_use.json (Taiwan CDC antibiotic-use annual report 2024) ---------- */
 
-export type AmuSetting = 'inpatient' | 'outpatient' | 'all';
-export type AwareCategory = 'Access' | 'Watch' | 'Reserve' | 'Not recommended' | 'Unclassified';
-export type AmuMetric = 'DID' | 'DDD_per_1000_inhabitants_day' | 'DOT';
+/** 門住診 all · 住院 inpatient · 門診 outpatient · 醫院門診 · 西醫診所 · 牙醫診所 */
+export type AmuSetting = 'all' | 'inpatient' | 'outpatient' | 'hospital_outpatient' | 'clinic' | 'dental_clinic';
+/** national · `level` = inpatient hospital level · `tier` = healthcare tier (population denominator) · NHI `region` */
+export type AmuGeoType = 'national' | 'level' | 'tier' | 'region';
+export type AmuRoute = 'all' | 'oral' | 'parenteral' | 'other';
+export type AmuSubjectKind = 'atc_group' | 'aware' | 'subclass';
+export type AmuUnit = 'DDD_per_1000_patient_days' | 'DDD_per_1000_inhabitants_day' | 'percent';
+export type AwareCategory = 'Access' | 'Watch' | 'Reserve' | 'Other' | 'Not recommended';
+export type AmuPrecision = Extract<Precision, 'text' | 'chart_estimate'>;
 
 export interface AmuRecord {
   year: number;
-  level: Level;
   setting: AmuSetting;
-  /** ATC code: J01, J01CR05, J01DH … */
-  atc: string;
-  /** class code (dims.classes) */
-  className: string;
-  aware: AwareCategory;
-  /** DID = DDD/1000 patient-days */
-  metric: AmuMetric;
+  geoType: AmuGeoType;
+  /** all · medical_center · regional · district · clinic · taipei · north · central · south · kaoping · east */
+  geo: string;
+  route: AmuRoute;
+  subjectKind: AmuSubjectKind;
+  /** ATC group (ABX, J01, J01A…, A07AA, P01AB, J02, D01B, ANTIFUNGAL, CARBAPENEMS, GLYCOPEPTIDES), AWaRe category or sub-class code */
+  subject: string;
+  unit: AmuUnit;
   value: number;
+  precision: AmuPrecision;
+  /** figure number as printed, e.g. 4-1-1A */
+  figure: string;
+  pdfPage: number;
+  reportYear: number;
 }
+
+/** One use-vs-resistance scatter plot of the report (meta.correlations[]). */
+export interface AmuCorrelation {
+  figure: string;
+  pdfPage: number;
+  xSubject: string;
+  xUnit: AmuUnit;
+  /** resistance phenotype on the y axis (CRAB, CRE, VRE …) */
+  yPhenotype: string;
+  reportYear: number;
+  points: { year: number; x: number; y: number; precision: AmuPrecision }[];
+  /** printed linear fit y = slope·x + intercept */
+  fit?: { slope: number; intercept: number; r2: number } | null;
+}
+
+export interface AmuMeta {
+  coverage?: { dataYears?: number[]; figures?: number; reportYears?: number[] };
+  precisionSummary?: Partial<Record<AmuPrecision, number>>;
+  correlations?: AmuCorrelation[];
+  definitions?: Record<string, string>;
+  [k: string]: unknown;
+}
+
+export type AmuEnvelope = Envelope<AmuRecord> & { meta?: AmuMeta };
 
 /* ---------- 4. hai.json / hai_pathogens.json ---------- */
 
@@ -270,7 +305,7 @@ export interface DatasetMap {
   meta: MetaData;
   resistance: Envelope<ResistanceRecord>;
   isolates: Envelope<IsolateRecord>;
-  antibiotic_use: Envelope<AmuRecord>;
+  antibiotic_use: AmuEnvelope;
   hai: Envelope<HaiRecord>;
   hai_pathogens: Envelope<HaiPathogenRecord>;
   glass: Envelope<GlassRecord>;
