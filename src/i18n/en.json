@@ -79,11 +79,11 @@
       "notReported": "Not reported (not tested, n < 20 or not CLSI-recommended)"
     },
     "provisional": {
-      "lead": "Resistance data on this page are transcribed from the official reports. Antibiotic use, HAI and international comparisons still use provisional curated estimates:"
+      "lead": "Resistance and antibiotic-use data are transcribed from the official Taiwan CDC reports. These sections still use provisional curated estimates:"
     },
     "sources": {
       "title": "Sources",
-      "body": "Taiwan CDC, Antimicrobial Resistance Surveillance Annual Report (THAS AR module), 2022–2024 editions. Values are transcribed from the PDFs; each figure carries its precision (table, report text or read from chart).",
+      "body": "Taiwan CDC, Antimicrobial Resistance Surveillance Annual Report (THAS AR module), 2022–2024 editions, and Antimicrobial Use Surveillance Annual Report, 2024 edition (data years 2015–2024). Values are transcribed from the PDFs; each figure carries its precision (table, report text or read from chart).",
       "download": "Download the data",
       "api": "Static JSON API",
       "method": "Methodology"
@@ -415,117 +415,252 @@
     }
   },
   "amu": {
+    "reportTitle": "Antimicrobial Use Surveillance Annual Report, Taiwan 2024",
+    "provenance": "Source: {report} (Taiwan CDC), data years {span}. Values marked “From report text” are quoted from the report narrative; all other values are read from the report’s charts (≈ ±1–2%).",
     "filters": "Antibiotic-use filters",
-    "metricLabel": "Measure",
-    "metric": {
-      "DID": "DDD / 1,000 patient-days",
-      "share": "% share"
+    "groupLabel": "ATC group",
+    "routeLabel": "Route",
+    "source": "{report}, Fig. {figs}",
+    "figSep": ", ",
+    "figure": "Fig. {fig}",
+    "estNote": "≈ read from the report chart (±1–2%)",
+    "sectionStewardship": "Stewardship indicators: AWaRe, rankings and sub-classes",
+    "sectionResistance": "Use and resistance",
+    "route": {
+      "all": "All routes",
+      "oral": "Oral",
+      "parenteral": "Parenteral"
     },
-    "classesLabel": "Antibiotic classes",
-    "class": "Class",
-    "awareLabel": "AWaRe group",
+    "setting": {
+      "all": "All settings",
+      "inpatient": "Inpatient",
+      "outpatient": "Outpatient",
+      "hospital_outpatient": "Hospital outpatient",
+      "clinic": "Western-medicine clinics",
+      "dental_clinic": "Dental clinics"
+    },
+    "geo": {
+      "all": "Nationwide",
+      "medical_center": "Medical centres",
+      "regional": "Regional hospitals",
+      "district": "District hospitals",
+      "clinic": "Clinics",
+      "taipei": "Taipei",
+      "north": "Northern",
+      "central": "Central",
+      "south": "Southern",
+      "kaoping": "Kaohsiung–Pingtung",
+      "east": "Eastern"
+    },
+    "unit": {
+      "DDD_per_1000_patient_days": "DDD per 1,000 patient-days",
+      "DDD_per_1000_inhabitants_day": "DDD per 1,000 inhabitants per day",
+      "percent": "% of DDD"
+    },
+    "unitShort": {
+      "DDD_per_1000_patient_days": "DDD/1,000 pt-days",
+      "DDD_per_1000_inhabitants_day": "DDD/1,000 inh./day",
+      "percent": "%"
+    },
+    "short": {
+      "ABX": "Antibiotics (ABX)",
+      "J01": "Systemic antibacterials (J01)",
+      "J01A": "Tetracyclines (J01A)",
+      "J01B": "Amphenicols (J01B)",
+      "J01C": "Penicillins (J01C)",
+      "J01D": "Other β-lactams (J01D)",
+      "J01E": "Sulfonamides/trimethoprim (J01E)",
+      "J01F": "Macrolides & lincosamides (J01F)",
+      "J01G": "Aminoglycosides (J01G)",
+      "J01M": "Quinolones (J01M)",
+      "J01R": "Combinations (J01R)",
+      "J01X": "Other antibacterials (J01X)",
+      "A07AA": "Intestinal antibiotics (A07AA)",
+      "P01AB": "Nitroimidazoles (P01AB)",
+      "J02": "Systemic antimycotics (J02)",
+      "D01B": "Systemic antifungals (D01B)",
+      "ANTIFUNGAL": "Antifungals (J02 + D01B)",
+      "CARBAPENEMS": "Carbapenems",
+      "GLYCOPEPTIDES": "Glycopeptides",
+      "J01CA": "Extended-spectrum penicillins (J01CA)",
+      "J01CE": "β-lactamase-sensitive penicillins (J01CE)",
+      "J01CF": "β-lactamase-resistant penicillins (J01CF)",
+      "J01CR": "Penicillins + β-lactamase inhibitor (J01CR)",
+      "J01DB": "1st-generation cephalosporins (J01DB)",
+      "J01DC": "2nd-generation cephalosporins (J01DC)",
+      "J01DD": "3rd-generation cephalosporins (J01DD)",
+      "J01DE": "4th-generation cephalosporins (J01DE)",
+      "J01DI": "Other cephalosporins (J01DI)"
+    },
     "aware": {
       "Access": "Access",
       "Watch": "Watch",
       "Reserve": "Reserve",
-      "Unclassified": "Other / unclassified"
+      "NotRecommended": "Not recommended",
+      "Other": "Other / unclassified",
+      "title": "WHO AWaRe mix over time",
+      "subtitle": "Share of DDD by AWaRe category, nationwide · dashed line = WHO target ≥{target}% Access",
+      "target": "WHO target {target}% Access"
     },
-    "notice": {
-      "title": "Model estimates — not official Taiwan CDC figures",
-      "body": "The charts and their downloads below still show provisional estimates and should not be cited as observed consumption. The separate table above shows verified Taiwan CDC figures.",
-      "cdcLink": "Taiwan CDC reports"
+    "col": {
+      "indicator": "Indicator",
+      "unit": "Unit",
+      "firstYear": "First year",
+      "firstValue": "First-year value",
+      "change": "Change (% or pp)",
+      "precision": "Precision",
+      "figure": "Figure",
+      "geo": "Area",
+      "setting": "Setting",
+      "family": "Class",
+      "group": "ATC group",
+      "code": "Code"
     },
-    "official": {
-      "national": "Nationwide",
-      "title": "{year} inpatient {atc} use density | Official Taiwan CDC figures",
-      "scope": "Covers systemic antibacterials (J01) across all routes of administration. The national value is quoted from the report, not averaged across hospital tiers. The charts and filters below still use the provisional model.",
-      "unit": "DDD per 1,000 inpatient days",
-      "source": "Source: Taiwan CDC {year} annual report, p. {page} (text accompanying Figure {figure})"
-    },
-    "sectionDeeper": "Class mix and use vs resistance",
     "kpi": {
-      "title": "Inpatient antibiotic use at a glance",
-      "subtitle": "{level} · {year} · DDD per 1,000 patient-days",
-      "metric": "Indicator",
-      "total": "Total use (J01)",
-      "totalCaption": "All systemic antibacterials",
-      "accessShare": "Access share",
-      "watchShare": "Watch share",
-      "reserveShare": "Reserve share",
-      "carb": "Carbapenems",
-      "targetCaption": "WHO 2030 target ≥ {target}%"
+      "title": "Antibiotic use at a glance",
+      "subtitle": "Latest report year {year} · unaffected by the filters below",
+      "inpatientNational": "Inpatient, nationwide",
+      "j01Caption": "J01 · {unit}",
+      "abx": "All settings (ABX)",
+      "abxCaption": "J01 + A07AA + P01AB · {unit}",
+      "access": "Access share",
+      "accessCaption": "All settings · WHO target ≥{target}%",
+      "carb": "Inpatient carbapenems",
+      "carbCaption": "{unit} (Fig. 2-5-1)",
+      "since": "since {year}",
+      "sourceLink": "Inpatient J01 values: report p. {page}, text accompanying Fig. {figure}",
+      "filterNote": "Hospital-level values are printed separately; the nationwide value is not an average of the levels."
     },
-    "target": {
-      "title": "WHO 2030 target: ≥70% Access",
-      "subtitle": "Access share of total inpatient use by hospital level, latest year (target line at {target}%)",
-      "line": "Target {target}%",
-      "short": "WHO target",
-      "gap": "Gap to target"
+    "levels": {
+      "title": "Inpatient use by hospital level: {group}",
+      "titleRoute": "Oral vs parenteral inpatient use: {group}",
+      "subtitle": "{name} · {route} · DDD per 1,000 patient-days · bar = nationwide, lines = hospital levels",
+      "subtitleRoute": "{name} · DDD per 1,000 patient-days · stacked oral + parenteral, by hospital level",
+      "routeFallback": "{route} not published for this group",
+      "viewLabel": "View",
+      "viewLevel": "By hospital level",
+      "viewRoute": "Oral vs parenteral",
+      "parenteralShare": "Parenteral share",
+      "markerNote": "Filled marker = value printed in the report text; hollow marker = read from the chart.",
+      "emptyTitle": "Not published in the report",
+      "emptyBody": "The report has no inpatient hospital-level series for {group} with the selected route.",
+      "emptyRoute": "The report does not split {group} into oral and parenteral use.",
+      "noRoute": "No route split published for {group}"
     },
     "stacked": {
-      "title": "Use by antibiotic class over time",
-      "titleShare": "Class mix over time (100% share)",
-      "subtitle": "{level} · {n} of {total} classes · colour families follow AWaRe",
-      "sumSelected": "Selected classes",
-      "soloHint": "Show only this AWaRe group (click again to reset)"
+      "title": "ATC-group composition over time",
+      "titleShare": "ATC-group mix over time (100% share)",
+      "subtitle": "{scope} · {unit}",
+      "other": "Other J01 (derived)",
+      "printed": "total (printed)",
+      "derivedNote": "“Other J01 (derived)” = printed {total} total − sum of the charted groups (J01B, J01R, J01X …); computed here, not printed in the report.",
+      "popSource": "all-setting composition from the national bars of Figs 3-1…3-11 (Fig. 2-1-1 excluded)",
+      "scopeLabel": "Setting and area",
+      "metricLabel": "Measure",
+      "abs": "Density",
+      "share": "% share"
     },
-    "awareBars": {
-      "title": "AWaRe mix by hospital level",
-      "subtitle": "Share of inpatient DDD by AWaRe group per year; line = WHO 70% Access target"
+    "nonJ01": {
+      "title": "Outside J01: intestinal antibiotics, nitroimidazoles and antifungals",
+      "subtitle": "{scope} · {unit} · shown separately, not part of J01"
     },
-    "slope": {
-      "title": "{group} share: first vs last year",
-      "subtitle": "{span} · one line per hospital level",
-      "groupLabel": "AWaRe group"
+    "regions": {
+      "title": "NHI regions: {group}",
+      "subtitle": "{name} · {setting} · {route} · {unit} · the nationwide row is printed separately, not a sum of regions",
+      "groupFallback": "{group} has no regional series in this setting",
+      "settingLabel": "Setting"
     },
-    "treemap": {
-      "title": "Class mix in {year}",
-      "subtitle": "{level} · area = DID (total {total}) · colour = AWaRe group",
-      "share": "Share of total",
-      "aria": "Treemap of antibiotic classes sized by use and coloured by AWaRe group"
+    "pop": {
+      "title": "Population use: {subject}",
+      "subtitle": "{name} · {unit}",
+      "bySetting": "Outpatient + inpatient",
+      "byTier": "By healthcare tier (bar = nationwide)",
+      "byRoute": "Oral + parenteral",
+      "subjectLabel": "Aggregate"
     },
-    "scatter": {
-      "title": "Use vs resistance (exploratory)",
-      "subtitle": "Each point is one hospital level in one year; trails connect years",
-      "exploratory": "Exploratory",
-      "caveat": "Ecological correlation ≠ causation: use is a provisional model estimate, resistance is real THAS data, and both change with case mix, testing and reporting coverage.",
-      "pairLabel": "Pair",
-      "pairs": {
-        "crkp": "Carbapenems × CRKP",
-        "crab": "Carbapenems × CRAB",
-        "fq": "Fluoroquinolones × E. coli"
-      },
-      "x": {
-        "crkp": "Carbapenem use (DID)",
-        "crab": "Carbapenem use (DID)",
-        "fq": "Fluoroquinolone use (DID)"
-      },
-      "y": {
-        "crkp": "CRKP (% resistant)",
-        "crab": "CRAB (% resistant)",
-        "fq": "E. coli ciprofloxacin non-susceptible (%)"
-      }
+    "tier": {
+      "title": "Access share by healthcare tier",
+      "subtitle": "All settings, % of DDD in the WHO Access group · dashed line = WHO target ≥{target}%",
+      "note": "Healthcare tiers use a population denominator; clinics include Western-medicine clinics. Target ≥{target}%."
+    },
+    "subclass": {
+      "title": "Penicillin and cephalosporin sub-classes",
+      "subtitle": "{setting} · share of each class’s DDD (100% stacked)",
+      "settingLabel": "Setting",
+      "penicillin": "Penicillins (J01C)",
+      "cephalosporin": "Cephalosporins (J01D)"
+    },
+    "top5": {
+      "title": "Top-5 ATC groups",
+      "subtitle": "{setting} · rank by {unit}",
+      "rank": "Rank",
+      "settingLabel": "Setting",
+      "note": "Ranked here from the report’s group densities (aggregates and antifungals excluded); ties follow the transcribed values."
+    },
+    "corr": {
+      "title": "Antibiotic use vs resistance",
+      "subtitle": "The report’s scatter plots: yearly inpatient use (x) vs % resistant inpatient isolates (y), 2016–2024, with the printed linear fit",
+      "panel": "{x} × {y}",
+      "computed": "computed",
+      "printed": "printed",
+      "figure": "Fig. {fig}",
+      "yearInferred": "year inferred from ordering",
+      "caveat": "Ecological, year-level correlation: nine national data points, no adjustment for case mix, testing or infection control; it does not show that one causes the other.",
+      "yearsNote": "The report does not label the 2017–2023 points; their years are inferred from ordering (2016 and 2024 are stated in the text).",
+      "resistanceLink": "CRAB, CRE and VRE trends in the resistance explorer",
+      "fitCol": "Fit",
+      "olsCol": "OLS check"
+    },
+    "issue": {
+      "j01": "Known source issue: the report’s two inpatient chapters print different national J01 values for {years}; the hospital-level chapter (Fig. 4-1-1A) is shown (see Methodology).",
+      "penicillin": "Known source issue: for inpatient {years}, the report narrative and chart disagree; the chart values are shown (see Methodology)."
     },
     "method": {
       "button": "Methodology",
       "title": "How antibiotic use is measured",
-      "dddTitle": "DDD and DID",
-      "ddd": "Defined Daily Dose — the assumed average maintenance dose per day for a drug used for its main indication in adults, set by the WHO Collaborating Centre for Drug Statistics Methodology.",
-      "did": "DDD per 1,000 patient-days — the standard hospital consumption density (inpatient). Population-level data instead use DDD per 1,000 inhabitants per day.",
-      "didFormula": "DID = (total grams dispensed ÷ DDD in grams) ÷ patient-days × 1,000. DDDs make different drugs comparable, but do not reflect actual prescribed doses (e.g. paediatric or renal dosing).",
+      "sourceTitle": "Source",
+      "source": "Taiwan CDC, Antimicrobial Use Surveillance Annual Report 2024 (臺灣抗生素使用量監視年報, published December 2025, data years 2015–2024). Every value on this page was transcribed from that PDF; each record keeps its figure number and PDF page.",
+      "precision": "{text} values are quoted from the report text and {chart} were read from its charts.",
+      "dddTitle": "DDD and the two denominators",
+      "ddd": "Defined Daily Dose: the assumed average maintenance dose per day of a drug used for its main indication in adults (WHO ATC/DDD index). DDDs make drugs comparable but are not prescribed doses.",
+      "patientDays": "Inpatient use density: DDD ÷ inpatient patient-days × 1,000 (report p. 6). Used for hospital levels, NHI regions in the inpatient chapter and the correlation plots.",
+      "inhabitants": "Population use density: DDD ÷ (population × days) × 1,000. Used for all settings, outpatient use, healthcare tiers and regional population charts.",
+      "noMix": "The two densities are never compared or added: a patient-day denominator is far smaller than a population denominator.",
+      "atcTitle": "ATC groups",
+      "def": {
+        "ABX": "J01 + A07AA + P01AB, the report’s headline antibiotic aggregate.",
+        "CARBAPENEMS": "J01DH02/03/04/51 (meropenem, ertapenem, doripenem, imipenem–cilastatin).",
+        "GLYCOPEPTIDES": "A07AA09, J01XA01, J01XA02 (vancomycin oral and parenteral, teicoplanin)."
+      },
+      "otherJ01": "“Other J01 (derived)” in the composition chart is the printed total minus the charted J01 sub-groups; it is computed by this site, not printed.",
       "awareTitle": "WHO AWaRe classification (2023)",
-      "aware": "The WHO AWaRe antibiotic book groups antibiotics by their resistance potential to guide stewardship:",
+      "aware": "The report applies the WHO 2023 AWaRe list (report appendix) to group antibiotics by resistance potential:",
       "awareAccess": "first- or second-choice drugs for common infections, lower resistance potential.",
-      "awareWatch": "higher resistance potential; priority targets for stewardship.",
-      "awareReserve": "last-resort options for confirmed or suspected multidrug-resistant infections.",
-      "target": "The UN General Assembly (2024) and WHO's 13th General Programme of Work set a target that at least 70% of total antibiotic use should be Access antibiotics by 2030.",
-      "atcTitle": "ATC classes on this page",
-      "provTitle": "About these numbers",
-      "prov": "The official table contains only verified figures printed in the narrative on page 47. The model chart dataset remains provisional and is not combined with the official figures.",
+      "awareWatch": "higher resistance potential; key targets for stewardship.",
+      "awareReserve": "last-resort drugs for confirmed or suspected multidrug-resistant infections.",
+      "awareNotRecommended": "fixed-dose combinations WHO does not recommend.",
+      "awareOther": "agents not on the AWaRe list.",
+      "target": "The UN General Assembly (2024) political declaration and WHO set a target of at least 70% of human antibiotic use from the Access group by 2030.",
+      "routesTitle": "Routes",
+      "routes": "Oral and parenteral (injectable) use are charted separately for most inpatient groups; J01 and some groups are published only for all routes.",
+      "geoTitle": "Hospital levels, healthcare tiers and regions",
+      "levels": "Hospital levels (medical centres, regional and district hospitals) describe inpatient use per patient-day. The nationwide value is printed separately and is not a sum or average of the levels.",
+      "tiers": "Healthcare tiers add clinics and use a population denominator covering outpatient and inpatient care.",
+      "regions": "The six NHI regions are Taipei, Northern, Central, Southern, Kaohsiung–Pingtung and Eastern.",
+      "precisionTitle": "Precision",
+      "precisionBody": "The charts in the report are images without data labels. “From report text” values are exact; chart readings carry about ±1–2% error and should not be used to judge small differences.",
+      "issuesTitle": "Known issues in the source report",
+      "issuesLead": "Problems found while transcribing the report, and how this site handles them:",
+      "excludedTitle": "Figures not published here",
+      "inconsistTitle": "Inconsistencies between chapters or between text and chart",
+      "published": "Shown here: {which}.",
+      "issuesLang": "Issue details are recorded in English by the transcription team.",
       "linksTitle": "References",
+      "linkPdf": "Report PDF in the repository (raw/)",
+      "linkCdcPdf": "Report PDF on the Taiwan CDC website",
+      "linkCdc": "Taiwan CDC surveillance reports",
       "linkAware": "WHO AWaRe classification 2023",
-      "linkAtc": "WHO ATC/DDD index",
-      "linkCdc": "Taiwan CDC surveillance reports"
+      "linkAtc": "WHO ATC/DDD index"
     }
   },
   "hai": {
@@ -729,7 +864,7 @@
   },
   "footer": {
     "sources": "Data sources",
-    "sourcesBody": "Taiwan CDC annual surveillance reports (Taiwan Healthcare-associated infection and Antimicrobial resistance Surveillance System, THAS) and WHO GLASS. Values are transcribed from the published reports; see Methodology for precision notes.",
+    "sourcesBody": "Taiwan CDC annual surveillance reports (antimicrobial resistance, THAS; antibiotic use) and WHO GLASS. Values are transcribed from the published reports; see Methodology for precision notes.",
     "disclaimer": "Disclaimer",
     "disclaimerBody": "TW-AMR Watch is an independent visualization project and is not an official publication of Taiwan CDC or WHO. It is not medical advice. Always consult the original reports before citing figures.",
     "explore": "Explore",
@@ -746,7 +881,7 @@
     "title": "Provisional estimates",
     "body": "This section uses curated estimates modelled on published Taiwan CDC trends until the official annual report is added. Do not cite these numbers as official.",
     "howTo": "How to add the report",
-    "siteBody": "Some sections (antibiotic use, HAI, international comparison) still show provisional estimates. Resistance data are transcribed from the Taiwan CDC annual reports.",
+    "siteBody": "Some sections (HAI, international comparison) still show provisional estimates. Resistance and antibiotic-use data are transcribed from the Taiwan CDC annual reports.",
     "dismiss": "Dismiss notice"
   },
   "precision": {
@@ -1098,7 +1233,7 @@
     "antibioticUse": {
       "eyebrow": "Antimicrobial use",
       "title": "Antibiotic consumption",
-      "subtitle": "Inpatient antibiotic use by class and WHO AWaRe category, in DDD per 1,000 patient-days."
+      "subtitle": "Taiwan’s antibiotic use 2015–2024 from the Taiwan CDC antibiotic-use annual report: inpatient density by hospital level and NHI region, population density by setting and healthcare tier, WHO AWaRe shares and use vs resistance."
     },
     "hai": {
       "eyebrow": "TNIS · Healthcare-associated infections",
@@ -1165,8 +1300,10 @@
       },
       "pdfs": {
         "title": "Source report PDFs",
-        "body": "The three Taiwan CDC annual-report PDFs as supplied, kept in the repository’s raw/ folder with SHA-256 checksums for verification.",
-        "edition": "{year} edition (PDF)"
+        "body": "The Taiwan CDC annual-report PDFs as supplied (three resistance editions and the 2024 antibiotic-use report), kept in the repository’s raw/ folder with SHA-256 checksums for verification.",
+        "edition": "{year} edition (PDF)",
+        "editionAmr": "AMR surveillance report, {year} edition (PDF)",
+        "editionAmu": "Antibiotic use surveillance report, {year} edition (PDF)"
       }
     },
     "ds": {
@@ -1184,7 +1321,7 @@
       },
       "antibiotic_use": {
         "name": "Antibiotic use",
-        "desc": "Inpatient antibiotic use (DDD per 1,000 patient-days) by class, hospital level and WHO AWaRe category. Provisional."
+        "desc": "Antibiotic use 2015–2024 from the Taiwan CDC Antimicrobial Use Surveillance Annual Report 2024: inpatient (DDD per 1,000 patient-days) and population (DDD per 1,000 inhabitants per day) density by ATC group, setting, hospital level, healthcare tier, NHI region and route, plus AWaRe and sub-class shares, with per-record precision."
       },
       "hai": {
         "name": "Healthcare-associated infections",
@@ -1231,7 +1368,7 @@
         "meta": "Site metadata",
         "resistance": "Resistance",
         "isolates": "Isolates",
-        "antibiotic_use": "Antibiotic use (provisional)",
+        "antibiotic_use": "Antibiotic use",
         "hai": "HAI (provisional)",
         "hai_pathogens": "HAI pathogens (provisional)",
         "glass": "International (provisional)",
@@ -1328,7 +1465,7 @@
       "tbc": "To be confirmed",
       "licenceData": "The source reports are © Taiwan CDC (Ministry of Health and Welfare, Taiwan). Values transcribed here remain subject to the original source’s terms of use; please credit the source when reusing them.",
       "licenceCode": "The dashboard code is MIT-licensed (as stated in the README). The repository does not yet include a LICENSE file, so the exact licence text is to be confirmed.",
-      "licenceProv": "Provisional datasets (antibiotic use, HAI, international comparison) are model estimates; do not cite them as official data.",
+      "licenceProv": "Provisional datasets (HAI, international comparison) are model estimates; do not cite them as official data.",
       "licenceNotOfficial": "TW-AMR Watch is an independent project, not an official publication of Taiwan CDC or WHO, and not medical advice."
     }
   },
@@ -1395,7 +1532,7 @@
     },
     "purpose": {
       "lead": "TW-AMR Watch turns the Taiwan CDC’s published annual AMR surveillance reports into an interactive, downloadable and embeddable dashboard, so front-line staff can see trends without digging through PDFs.",
-      "body": "It also offers an international comparison with WHO GLASS, layouts for antibiotic use and healthcare-associated infections, a static data API and a trilingual AMR assistant. Every value carries its source and precision so it can be read and cited correctly.",
+      "body": "It also covers Taiwan’s antibiotic use from the Taiwan CDC antibiotic-use report, offers an international comparison with WHO GLASS, a provisional layout for healthcare-associated infections, a static data API and a trilingual AMR assistant. Every value carries its source and precision so it can be read and cited correctly.",
       "audienceTitle": "Who it is for",
       "audience": {
         "ic": {
@@ -1418,7 +1555,7 @@
       "notice": "This is an independent project, not an official publication of Taiwan CDC or WHO, and not medical advice. Check the original reports before citing any figure."
     },
     "sources": {
-      "lead": "The resistance and isolate-count data are transcribed from three editions of the Taiwan CDC Antimicrobial Resistance Surveillance Annual Report (the AR module of the THAS surveillance system), covering data years 2017–2024. Use the SHA-256 values to confirm that your PDF is the same file.",
+      "lead": "The resistance and isolate-count data are transcribed from three editions of the Taiwan CDC Antimicrobial Resistance Surveillance Annual Report (the AR module of the THAS surveillance system), covering data years 2017–2024; the antibiotic-use data come from the Taiwan CDC Antimicrobial Use Surveillance Annual Report 2024 (data years 2015–2024). Use the SHA-256 values to confirm that your PDF is the same file.",
       "hospitals": "Reporting hospitals",
       "hospitalsNote": "From {from} to {to}, as stated in the reports; the 2022 edition lists 210 in 2022.",
       "dataYears": "Data years",
@@ -1488,12 +1625,12 @@
       }
     },
     "prov": {
-      "lead": "Official antibiotic-use figures appear separately on the antibiotic-use page. The datasets below remain provisional estimates, not official data.",
+      "lead": "Resistance, isolate and antibiotic-use data are transcribed from the Taiwan CDC reports. The datasets below remain provisional estimates, not official data.",
       "why": "These sections show a “Provisional” chip and a notice. In the international comparison the other countries’ values are approximate, while the Taiwan values are computed from the real resistance data. The labels disappear automatically once the official reports are ingested.",
-      "howTitle": "How to add the AMU / HAI report PDFs",
-      "s1": "Put the PDF in the repository’s raw/ folder; the file name must contain the Gregorian year and 「使用量」 or 「感染」, e.g. 臺灣抗生素使用量監視年報(2024年).pdf.",
+      "howTitle": "How to add the HAI report PDF",
+      "s1": "Put the PDF in the repository’s raw/ folder; the file name must contain the Gregorian year and 「感染」.",
       "s2": "Push to GitHub; the ingest workflow regenerates public/data and public/api/v1 (locally run scripts/ingest/run_all.sh).",
-      "s3": "The mappers map_amu.py / map_hai.py are skeletons that must be adapted to the real table layout; once done, the dataset’s provisional flag becomes false.",
+      "s3": "The HAI mapper map_hai.py is a skeleton that must be adapted to the real table layout; once done, the dataset’s provisional flag becomes false (the antibiotic-use mapper map_amu.py is already complete).",
       "readme": "README: adding reports"
     },
     "glossary": {
@@ -1513,11 +1650,16 @@
         "c4": "Directory of 60 international and Taiwanese AMR resources and a 70-term glossary.",
         "c5": "Antibiotic use, HAI and the international comparison use clearly labelled provisional estimates.",
         "c6": "Traditional Chinese, English and Japanese interface with light and “black-green” dark themes."
+      },
+      "next": "Unreleased",
+      "v02": {
+        "c1": "Antibiotic use now comes from the Taiwan CDC Antimicrobial Use Surveillance Annual Report 2024 (data years 2015–2024); the provisional model was removed.",
+        "c2": "New antibiotic-use views: hospital levels, NHI regions, healthcare tiers, routes, AWaRe and sub-class shares, top-5 groups and the report’s use-vs-resistance plots."
       }
     },
     "credits": {
       "body": "TW-AMR Watch is an independent project built on open data and open-source tools.",
-      "data": "Data: Taiwan CDC (Ministry of Health and Welfare), Antimicrobial Resistance Surveillance Annual Reports 2022–2024; the THAS surveillance system and the hospitals and laboratories that report to it.",
+      "data": "Data: Taiwan CDC (Ministry of Health and Welfare), Antimicrobial Resistance Surveillance Annual Reports 2022–2024 and Antimicrobial Use Surveillance Annual Report 2024; the THAS surveillance system and the hospitals and laboratories that report to it.",
       "who": "The international comparison draws on WHO GLASS and national surveillance reports; terminology follows WHO AWaRe, CLSI and EUCAST.",
       "oss": "Open-source tools: React, Vite, Apache ECharts, Framer Motion, html-to-image, world-atlas and topojson-client.",
       "contactTitle": "Contact",

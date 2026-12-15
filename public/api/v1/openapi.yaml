@@ -3,7 +3,7 @@ openapi: "3.1.0"
 info:
   title: "TW-AMR Watch static data API"
   version: "1.0.0"
-  description: "Read-only static JSON/CSV files describing Taiwan antimicrobial resistance surveillance (Taiwan CDC THAS annual reports) plus provisional antibiotic-use, HAI and international comparison datasets. All endpoints are plain GET requests for static files on GitHub Pages, which serves `Access-Control-Allow-Origin: *`, so they can be fetched from any web origin. Check each envelope's `provisional` flag: provisional datasets are model estimates, not official data."
+  description: "Read-only static JSON/CSV files describing Taiwan antimicrobial resistance surveillance and antibiotic use (Taiwan CDC annual reports) plus provisional HAI and international comparison datasets. All endpoints are plain GET requests for static files on GitHub Pages, which serves `Access-Control-Allow-Origin: *`, so they can be fetched from any web origin. Check each envelope's `provisional` flag: provisional datasets are model estimates, not official data."
   license:
     name: "Data: see sources in each envelope; code: repository license"
 servers:
@@ -213,7 +213,7 @@ paths:
                 type: "string"
   "/antibiotic-use.json":
     get:
-      summary: "antibiotic_use dataset envelope (736 records). PROVISIONAL estimates."
+      summary: "antibiotic_use dataset envelope (5033 records)."
       operationId: "get_antibiotic_use_json"
       tags:
         - "antibiotic_use"
@@ -250,6 +250,8 @@ paths:
           schema:
             type: "integer"
             enum:
+              - 2015
+              - 2016
               - 2017
               - 2018
               - 2019
@@ -525,7 +527,7 @@ paths:
                 type: "string"
   "/kb.json":
     get:
-      summary: "kb dataset envelope (138 records)."
+      summary: "kb dataset envelope (141 records)."
       operationId: "get_kb_json"
       tags:
         - "kb"

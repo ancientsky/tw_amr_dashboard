@@ -10,7 +10,7 @@ The binding contract is `docs/ARCHITECTURE.md` §4. Machine-readable schemas liv
 |---|---|---|---|
 | `resistance.json` | **real** (`provisional:false`) | Taiwan CDC 臺灣抗生素抗藥性監視年報, 2022/2023/2024 editions (THAS AR module), files in `raw/` | per-record `precision` |
 | `isolates.json` | **real** (`provisional:false`) | same reports: 表 2-x (text layer) and 圖 4-x-y-1 (charts) | per-record `precision` |
-| `antibiotic_use.json` | **provisional estimate** | model shaped on published Taiwan CDC AMU trends (report not supplied) | model |
+| `antibiotic_use.json` | **real** (`provisional:false`) | Taiwan CDC 臺灣抗生素使用量監視年報 2024 edition (data 2015–2024), file in `raw/`; charts transcribed per `docs/TRANSCRIPTION_AMU.md` | per-record `precision` |
 | `hai.json`, `hai_pathogens.json` | **provisional estimate** | model shaped on published TNIS trends (report not supplied) | model |
 | `glass.json` | **provisional** | approximate curated values from WHO GLASS 2022 and national systems; **TWN rows computed from the real `resistance.json`** | approximate |
 | `links.json`, `glossary.json`, `kb.json` | content (passed through) | content agent (`data/curated/{links,glossary,kb}.json`) | — |
@@ -95,12 +95,23 @@ or `"S"` (susceptible) marks the split counts from the MDRO charts (by level × 
 `blood|urine|sputum|pus|stool` (specimen) or `co|ho` (setting). Organism codes `TOTAL` and `OTHER` are the printed
 總計/其他 rows. Ranks are as printed: ties exist, and one apparent source typo (2019 CO, rank 8 printed twice).
 
-### `antibiotic_use.json` — provisional
-`{year, level, setting:'inpatient', atc, className, aware, metric:'DID', value}`, in DDD per 1,000 patient-days. 22 classes
-plus `TOTAL` (J01, equal to the sum of the classes), for 4 levels × 2017–2024. `level:'all'` is the patient-day-weighted mean.
-The model includes the COVID-era pattern: respiratory-indication classes dip in 2020–21 and rebound in 2023, surgical
-prophylaxis dips in 2021, and broad-spectrum classes rise in 2021–22. `dims.classes[].meta.aware` gives the WHO AWaRe category.
-Sum classes by `aware` (excluding `TOTAL`) for AWaRe shares.
+### `antibiotic_use.json` — real (2024 antibiotic-use annual report)
+`{year, setting, geoType, geo, route, subjectKind, subject, unit, value, precision, figure, pdfPage, reportYear}`, 2015–2024.
+* `setting`: `all` (門住診) · `inpatient` · `outpatient` · `hospital_outpatient` · `clinic` · `dental_clinic`.
+* `geoType`/`geo`: `national/all`; `level` = inpatient hospital level (`medical_center`, `regional`, `district`); `tier` =
+  healthcare tier on a population denominator (adds `clinic`); `region` = NHI region (`taipei`, `north`, `central`, `south`,
+  `kaoping`, `east`).
+* `route`: `all`, `oral`, `parenteral`.
+* `subjectKind`/`subject`: `atc_group` (`ABX` = J01+A07AA+P01AB, `J01`, `J01A`…`J01X`, `A07AA`, `P01AB`, `J02`, `D01B`,
+  `ANTIFUNGAL`, `CARBAPENEMS`, `GLYCOPEPTIDES`), `aware` (`Access`, `Watch`, `Reserve`, `Other`, `Not recommended`, as % of
+  use) and `subclass` (penicillin `J01CA/CE/CF/CR` and cephalosporin `J01DB…J01DI` shares, %).
+* `unit`: `DDD_per_1000_patient_days` (inpatient density, report p.6), `DDD_per_1000_inhabitants_day` (population density),
+  `percent`.
+* `precision`: `text` (printed in the narrative, exact) or `chart_estimate` (read from the raster chart, ≈ ±1–2%).
+* `meta.correlations`: the report's use-vs-resistance scatter plots (圖 2-5-1…3: inpatient carbapenems vs CRAB/CRE,
+  glycopeptides vs VRE, 2016–2024) with the printed linear fits.
+* Never add `level`/`region` rows to get a national value: the national figure is printed separately. Never sum `aware` or
+  `subclass` rows with densities.
 
 ### `hai.json` — provisional
 `{year, level, icu_type, metric, value, unit}`. Densities are per 1,000 patient-days, device-associated rates per 1,000
@@ -146,7 +157,9 @@ patient-based counting, Taiwan's non-participation in GLASS).
 
 ## 5. Provisional policy (machine-enforced)
 * `resistance` and `isolates` are `provisional:false` when `map_amr.py` mapped at least one row (`_provenance.json` status `ingested`).
-* AMU, HAI and HAI pathogens stay `provisional:true` until a mapper (`map_amu.py` / `map_hai.py`) records
+* `antibiotic_use` is `provisional:false` once `map_amu.py` has mapped the transcription (`status:"ingested"`); it also
+  requires the four official 2024 inpatient J01 values (`data/source/transcribed/2024/amu_j01_inpatient.json`) to match exactly.
+* HAI and HAI pathogens stay `provisional:true` until a mapper (`map_hai.py`) records
   `status:"ingested"` **and** no `origin=model` rows remain in the curated CSV. A failed mapper records `failed` and
   leaves the provisional CSV untouched.
 * `glass` is always provisional, because its external values are approximate.
@@ -171,18 +184,12 @@ python3 scripts/build_data.py --check            # CI: fails if outputs are stal
 * The build is deterministic. `generatedAt` changes only when content changes (or set `SOURCE_DATE_EPOCH`), and any
   contract violation (unknown code, duplicate key, schema error, AMU total ≠ sum) exits 1.
 
-## 7. Official AMU snapshot (separate from the provisional dataset)
+## 7. Official AMU snapshot (cross-check)
 
-The Antibiotic Use page displays four exact 2024 inpatient J01 figures from the Taiwan CDC annual report
-(p. 47, PDF p. 57, narrative accompanying Figure 4-1-1A). These cover all administration routes and use
-DDD per 1,000 inpatient patient-days, defined on printed p. 6. The nationwide value is as printed, not an
-average or sum of hospital tiers. The source file preserves the PDF URL, fingerprint, page numbers and
-transcription precision. Intermediate years are not estimated from chart pixels.
-
-The snapshot is deliberately not fed to model charts, AWaRe calculations, filters, CSV exports or
-`public/api/v1`. The model data stay provisional. To reconcile all four values directly with the published
-PDF (requires Poppler):
+`data/source/transcribed/2024/amu_j01_inpatient.json` holds four exact 2024 inpatient J01 figures from the report
+(p. 47, PDF p. 57, narrative of Figure 4-1-1A). `map_amu.py` refuses to publish the dataset unless the transcription carries the
+same four values as `text`. To reconcile them directly with the published PDF (requires Poppler):
 
 ```bash
-python3 scripts/ingest/check_amu_j01_snapshot.py /path/to/report.pdf
+python3 scripts/ingest/check_amu_j01_snapshot.py "raw/臺灣抗生素使用量監視年報(2024年).pdf"
 ```

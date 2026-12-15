@@ -431,9 +431,9 @@
       },
       "abbr": "DID",
       "definition": {
-        "zh-TW": "醫院內抗生素使用密度指標：總 DDD 除以住院人日再乘以 1000。便於跨院與跨年比較，但受病人組合與劑量慣例影響。",
-        "en": "Hospital antibiotic use density: total DDD divided by patient-days times 1000. Allows comparison across hospitals and years but is influenced by case mix and dosing practice.",
-        "ja": "病院内の抗菌薬使用密度指標で、総 DDD を患者・日数で割り 1000 を掛けたもの。施設間・年次比較に便利ですが、患者構成や用量の慣行に影響されます。"
+        "zh-TW": "醫院內抗生素使用密度指標：總 DDD 除以住院人日再乘以 1000。便於跨院與跨年比較，但受病人組合與劑量慣例影響。人口層級則以每千人口每日 DDD（DDD／千人口人日）表示，兩種分母不可互相比較。",
+        "en": "Hospital antibiotic use density: total DDD divided by patient-days times 1000. Allows comparison across hospitals and years but is influenced by case mix and dosing practice. Population-level use is expressed as DDD per 1000 inhabitants per day instead; the two denominators are not comparable.",
+        "ja": "病院内の抗菌薬使用密度指標で、総 DDD を患者・日数で割り 1000 を掛けたもの。施設間・年次比較に便利ですが、患者構成や用量の慣行に影響されます。人口レベルでは人口 1000 人・1 日あたりの DDD を用い、両者の分母は比較できません。"
       },
       "related": [
         "DDD",

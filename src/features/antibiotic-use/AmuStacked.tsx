@@ -2,245 +2,230 @@ import type { EChartsOption } from 'echarts';
 import { useMemo, useRef } from 'react';
 import { ChartCard } from '../../components/chart/ChartCard';
 import { EChart, type EChartHandle } from '../../components/chart/EChart';
+import { MUTED } from '../../components/chart/palette';
 import { useChartTheme } from '../../components/chart/useChartTheme';
-import { dimNamer, fmtNumber, fmtPct } from '../../data/format';
-import { useDataset } from '../../data/load';
-import { buildSeries, filterYears, type YearRange } from '../../data/select';
-import type { Level } from '../../data/types';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
+import { Select } from '../../components/ui/Select';
+import { fmtPct } from '../../data/format';
+import { LEVELS, type Level } from '../../data/types';
 import type { ChartParams } from '../../embed/charts/common';
 import { useT } from '../../i18n';
 import { LegendSwatch } from '../international/kit/Kit';
-import { hashParam, tipRow, tipTitle, envSourceLine } from '../international/kit/util';
 import { useNarrow } from '../international/kit/hooks';
 import k from '../international/kit/kit.module.css';
-import { AWARE_COLORS, AWARE_ORDER, amuRows, awareOf, classColor, classOrder, TOTAL } from './amuModel';
+import { tipNote, tipRow, tipTitle } from '../international/kit/util';
+import {
+  OTHER_J01,
+  REGION_GEOS,
+  composition,
+  inpatientGeo,
+  populationGeo,
+  round1,
+  toShares,
+} from './amuData';
+import { fmt1, groupColor, param, useAmu } from './amuUi';
+import type { ThemeName } from '../../styles/tokens';
 
-export type AmuMetric = 'DID' | 'share';
+export type AmuMetric = 'abs' | 'share';
+export type AmuBasis = 'inpatient' | 'population';
+const AREAS = ['all', ...REGION_GEOS] as const;
 
-export interface AmuChartProps extends ChartParams {
+export interface AmuStackedProps extends ChartParams {
   metric?: AmuMetric;
-  /** selected class codes (empty/undefined = all) */
-  classes?: string[];
-  onClassesChange?: (v: string[]) => void;
+  basis?: AmuBasis;
+  /** population-basis geo: all | NHI region */
+  area?: string;
+  onChange?: (patch: { metric?: AmuMetric; basis?: AmuBasis; level?: Level; area?: string }) => void;
 }
 
-export function parseAmuExtras(p: AmuChartProps): {
-  level: Level;
-  metric: AmuMetric;
-  classes?: string[];
-  years?: YearRange;
-} {
-  const metric = (p.metric ?? (hashParam('metric') === 'share' ? 'share' : 'DID')) as AmuMetric;
-  const cls = p.classes ?? hashParam('classes')?.split(',').filter(Boolean);
-  return { level: p.level ?? 'all', metric, classes: cls && cls.length ? cls : undefined, years: p.years };
+/** Stack colour: fixed slot per ATC group (groupColor), derived "other" = muted grey. */
+export function partColor(key: string, theme: ThemeName): string {
+  return key === OTHER_J01 ? MUTED[theme] : groupColor(key, theme);
 }
 
-/** Stacked area of inpatient DID by antibiotic class over time (absolute or 100 % share), legend grouped by AWaRe. */
-export function AmuStacked(props: AmuChartProps) {
-  const { compact, link, fixtureFallback, onClassesChange } = props;
-  const { level, metric, classes, years } = parseAmuExtras(props);
+/**
+ * ATC-group composition over time: stacked area of the charted J01 sub-groups plus a derived
+ * "other J01" (= printed total − Σ charted groups), absolute or 100 % share.
+ * Inpatient basis: DDD/1000 patient-days (national or hospital level, total = J01).
+ * Population basis: all settings, DDD/1000 inhabitants/day (block B national/regional bars, total = ABX).
+ */
+export function AmuStacked(props: AmuStackedProps) {
+  const { compact, link, fixtureFallback, years, onChange } = props;
   const t = useT();
   const ct = useChartTheme();
   const narrow = useNarrow();
   const ref = useRef<EChartHandle>(null);
-  const { data: env, status } = useDataset('antibiotic_use', { fixtureFallback });
-  const dims = env?.dims?.classes;
-  const nameCls = dimNamer(dims, t.locale);
-  const order = useMemo(() => classOrder(dims), [dims]);
-  const selected = useMemo(
-    () => (classes ? order.filter((c) => classes.includes(c)) : order),
-    [classes, order],
+  const { env, status, short, geo, unit, unitShort, source } = useAmu(fixtureFallback);
+  const metric: AmuMetric = param<string>(props.metric, 'metric', ['share', 'abs', 'DID'], 'abs') === 'share' ? 'share' : 'abs';
+  const basis = param<AmuBasis>(props.basis, 'basis', ['inpatient', 'population'], 'inpatient');
+  const level: Level = param<Level>(props.level, 'level', LEVELS, 'all');
+  const area = param<string>(props.area, 'area', AREAS, 'all');
+  const inGeo = level !== 'all' ? level : area;
+  const ref0 = basis === 'population' ? populationGeo(area) : inpatientGeo(inGeo);
+
+  const model = useMemo(() => (env ? composition(env.records, ref0, years) : null), [env, ref0.setting, ref0.geo, ref0.geoType, years]); // eslint-disable-line react-hooks/exhaustive-deps
+  const shares = useMemo(
+    () => (model ? toShares(model.parts.map((p) => p.data), model.parts.some((p) => p.key === OTHER_J01) ? model.total : undefined) : []),
+    [model],
   );
-
-  const model = useMemo(() => {
-    if (!env) return null;
-    const rows = filterYears(amuRows(env.records, level), years).filter(
-      (r) => r.className !== TOTAL && selected.includes(r.className),
-    );
-    const set = buildSeries(
-      rows,
-      (r) => r.className,
-      (r) => r.value,
-      { keyOrder: order },
-    );
-    const sums = set.years.map((_, i) => set.series.reduce((a, s) => a + (s.data[i] ?? 0), 0));
-    return { set, sums };
-  }, [env, level, years, selected, order]);
-
-  const height = compact ? 300 : narrow ? 340 : 400;
+  const isShare = metric === 'share';
+  const height = compact ? 300 : narrow ? 330 : 380;
+  const geoName = basis === 'population' ? `${t('amu.setting.all')} · ${geo(area)}` : `${t('amu.setting.inpatient')} · ${geo(inGeo)}`;
+  const label = (key: string) => (key === OTHER_J01 ? t('amu.stacked.other') : short(key));
 
   const option = useMemo<EChartsOption>(() => {
-    if (!model) return {};
+    if (!model || !model.parts.length) return {};
     const tok = ct.tokens;
-    const { set, sums } = model;
-    const isShare = metric === 'share';
+    const ys = model.years;
     return {
-      grid: { left: 4, right: 16, top: 16, bottom: 4, containLabel: true },
+      grid: { left: 4, right: 12, top: 32, bottom: 4, containLabel: true },
       tooltip: {
         trigger: 'axis',
         confine: true,
         formatter: (ps: unknown) => {
-          const arr = ps as {
-            dataIndex: number;
-            seriesName: string;
-            value: number;
-            color: string;
-            seriesId: string;
-          }[];
-          if (!arr.length) return '';
-          const i = arr[0].dataIndex;
-          const rows = [...arr].sort((a, b) => (b.value ?? 0) - (a.value ?? 0)).slice(0, 12);
+          const arr = ps as { dataIndex: number }[];
+          const i = arr[0]?.dataIndex ?? -1;
+          if (i < 0) return '';
+          const rows = model.parts
+            .map((p, kx) => ({ p, v: p.data[i], sh: shares[kx]?.[i] }))
+            .filter((r) => r.v !== null)
+            .reverse();
           return (
-            tipTitle(`${set.years[i]} · ${t(`levels.${level}`)}`) +
-            tipRow(
-              undefined,
-              t('amu.stacked.sumSelected'),
-              `${fmtNumber(sums[i], t.locale, { digits: 1 })} DID`,
-              true,
-            ) +
+            tipTitle(`${ys[i]} · ${geoName}`) +
+            (model.total[i] !== null
+              ? tipRow(undefined, `${short(model.totalSubject)} ${t('amu.stacked.printed')}`, fmt1(model.total[i], t.locale), true)
+              : '') +
             rows
-              .map((p) =>
-                tipRow(
-                  p.color,
-                  p.seriesName,
-                  isShare ? fmtPct(p.value, t.locale) : fmtNumber(p.value, t.locale, { digits: 1 }),
-                ),
-              )
+              .map((r) => tipRow(partColor(r.p.key, ct.theme), label(r.p.key), `${fmt1(r.v, t.locale)} · ${fmtPct(r.sh ?? null, t.locale)}`))
               .join('') +
-            (arr.length > 12 ? tipRow(undefined, '…', '') : '')
+            tipNote(`${unit(ref0.unit)}${model.parts.some((p) => p.key === OTHER_J01) ? ` · ${t('amu.stacked.derivedNote', { total: model.totalSubject })}` : ''}`)
           );
         },
       },
-      xAxis: { type: 'category', data: set.years.map(String), boundaryGap: false },
+      xAxis: { type: 'category', data: ys.map(String), boundaryGap: false },
       yAxis: {
         type: 'value',
         max: isShare ? 100 : undefined,
         axisLabel: { formatter: isShare ? '{value}%' : '{value}' },
-        name: isShare ? undefined : 'DID',
+        name: isShare ? undefined : unitShort(ref0.unit),
         nameTextStyle: { align: 'left' },
       },
-      series: set.series.map((s) => {
-        const c = classColor(dims, s.key, ct.theme);
+      series: model.parts.map((p, kx) => {
+        const c = partColor(p.key, ct.theme);
         return {
-          id: s.key,
-          name: nameCls(s.key),
+          id: p.key,
+          name: label(p.key),
           type: 'line',
           stack: 'amu',
-          data: s.data.map((v, i) => (v === null ? null : isShare ? (sums[i] ? (v / sums[i]) * 100 : 0) : v)),
+          data: (isShare ? shares[kx] : p.data).map((v) => (v === null || v === undefined ? null : round1(v))),
           showSymbol: false,
           symbolSize: 6,
-          lineStyle: { width: 1, color: tok.surface },
+          lineStyle: { width: 1.5, color: tok.surface },
           itemStyle: { color: c },
-          areaStyle: { color: c, opacity: 0.95 },
+          areaStyle: { color: c, opacity: p.key === OTHER_J01 ? 0.75 : 0.92 },
           emphasis: { focus: 'series' },
         };
       }),
     } as EChartsOption;
-  }, [model, ct, metric, dims, nameCls, t, level]);
+  }, [model, shares, ct, isShare, t, short, unit, unitShort, geoName, ref0.unit]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const points = useMemo(() => (model ? [...model.parts.flatMap((p) => p.points), ...model.totalPoints] : []), [model]);
   const tableRows = useMemo(() => {
     if (!model) return undefined;
-    return model.set.years.map((y, i) => {
+    return model.years.map((y, i) => {
       const row: Record<string, string | number | null> = { [t('common.year')]: y };
-      for (const s of model.set.series) row[nameCls(s.key)] = s.data[i];
-      row[t('amu.stacked.sumSelected')] = Math.round(model.sums[i] * 10) / 10;
+      row[`${short(model.totalSubject)} ${t('amu.stacked.printed')}`] = model.total[i];
+      model.parts.forEach((p, kx) => {
+        row[label(p.key)] = isShare ? (shares[kx][i] === null ? null : round1(shares[kx][i] as number)) : p.data[i];
+      });
       return row;
     });
-  }, [model, nameCls, t]);
+  }, [model, shares, isShare, t, short]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const last = model?.set.years.length ? model.set.years.length - 1 : -1;
-  const title = metric === 'share' ? t('amu.stacked.titleShare') : t('amu.stacked.title');
-  const subtitle = t('amu.stacked.subtitle', {
-    level: t(`levels.${level}`),
-    n: selected.length,
-    total: order.length,
-  });
+  const last = model && model.years.length ? model.years.length - 1 : -1;
+  const lastTotal = last >= 0 ? model?.total[last] : null;
+  const title = isShare ? t('amu.stacked.titleShare') : t('amu.stacked.title');
+  const subtitle = t('amu.stacked.subtitle', { scope: geoName, unit: isShare ? '%' : unit(ref0.unit) });
+  const hasOther = model?.parts.some((p) => p.key === OTHER_J01);
 
-  const toggle = (code: string) => {
-    if (!onClassesChange) return;
-    const next = selected.includes(code)
-      ? selected.filter((c) => c !== code)
-      : order.filter((c) => selected.includes(c) || c === code);
-    onClassesChange(next.length === order.length ? [] : next);
-  };
-  const soloGroup = (aware: string) => {
-    if (!onClassesChange) return;
-    const fam = order.filter((c) => awareOf(dims, c) === aware);
-    const isSolo = selected.length === fam.length && fam.every((c) => selected.includes(c));
-    onClassesChange(isSolo ? [] : fam);
-  };
+  const scopeValue = basis === 'population' ? `population:${area}` : `inpatient:${inGeo}`;
+  const scopeOptions = [
+    ...[...LEVELS, ...REGION_GEOS].map((l) => ({ value: `inpatient:${l}`, label: `${t('amu.setting.inpatient')} · ${geo(l)}` })),
+    ...AREAS.map((a) => ({ value: `population:${a}`, label: `${t('amu.setting.all')} · ${geo(a)}` })),
+  ];
 
   return (
     <ChartCard
       id="amu-stacked"
       title={title}
       subtitle={subtitle}
-      source={envSourceLine(env, t.locale)}
+      source={source(points) + (basis === 'population' ? ` · ${t('amu.stacked.popSource')}` : '')}
       dataset="antibiotic_use"
-      status={status === 'ready' && model && model.set.series.length === 0 ? 'empty' : status}
+      precision={points}
+      status={status === 'ready' && model && !model.parts.length ? 'empty' : status}
       chartRef={ref}
       tableRows={tableRows}
-      fileName={`twamr-amu-classes-${level}-${metric}`}
+      fileName={`twamr-amu-composition-${basis}-${basis === 'population' ? area : inGeo}-${metric}`}
       link={link}
       embed={{
         chart: 'amu-stacked',
-        params: { level: level !== 'all' ? level : null, metric: metric !== 'DID' ? metric : null },
+        params: {
+          basis: basis !== 'inpatient' ? basis : null,
+          level: basis === 'inpatient' && level !== 'all' ? level : null,
+          area: area !== 'all' && (basis === 'population' || level === 'all') ? area : null,
+          metric: isShare ? 'share' : null,
+        },
       }}
       keyNumber={
-        model && last >= 0
-          ? {
-              value: `${fmtNumber(model.sums[last], t.locale, { digits: 0 })} DID`,
-              label: `${t(`levels.${level}`)} · ${model.set.years[last]}`,
-            }
+        lastTotal !== null && lastTotal !== undefined && model
+          ? { value: fmt1(lastTotal, t.locale), label: `${short(model.totalSubject)} · ${geoName} · ${model.years[last]}` }
           : undefined
       }
       compact={compact}
       height={height}
+      actions={
+        onChange ? (
+          <div className={k.actionsRow}>
+            <Select
+              label={t('amu.stacked.scopeLabel')}
+              value={scopeValue}
+              onChange={(v) => {
+                const [b, g] = v.split(':');
+                onChange(
+                  b === 'population'
+                    ? { basis: 'population', area: g, level: 'all' }
+                    : (LEVELS as readonly string[]).includes(g)
+                      ? { basis: 'inpatient', level: g as Level, area: 'all' }
+                      : { basis: 'inpatient', level: 'all', area: g },
+                );
+              }}
+              options={scopeOptions}
+              minWidth={200}
+            />
+            <SegmentedControl<AmuMetric>
+              size="sm"
+              label={t('amu.stacked.metricLabel')}
+              value={metric}
+              onChange={(m) => onChange({ metric: m })}
+              options={[
+                { value: 'abs', label: t('amu.stacked.abs') },
+                { value: 'share', label: t('amu.stacked.share') },
+              ]}
+            />
+          </div>
+        ) : undefined
+      }
     >
-      <EChart ref={ref} option={option} height={height} ariaLabel={`${title}. ${subtitle}`} />
-      {!compact && (
-        <div className={k.legendGroups}>
-          {AWARE_ORDER.map((aw) => {
-            const fam = order.filter((c) => awareOf(dims, c) === aw);
-            if (!fam.length) return null;
-            return (
-              <div key={aw}>
-                <div className={k.legendGroupTitle}>
-                  <span
-                    className={k.swatch}
-                    style={{ background: AWARE_COLORS[ct.theme][aw] }}
-                    aria-hidden="true"
-                  />
-                  {onClassesChange ? (
-                    <button
-                      type="button"
-                      className={k.legendItem}
-                      style={{ fontWeight: 650, color: 'var(--ink)' }}
-                      onClick={() => soloGroup(aw)}
-                      title={t('amu.stacked.soloHint')}
-                    >
-                      {t(`amu.aware.${aw}`)}
-                    </button>
-                  ) : (
-                    t(`amu.aware.${aw}`)
-                  )}
-                </div>
-                <div className={k.legendGroupItems}>
-                  {fam.map((c) => (
-                    <LegendSwatch
-                      key={c}
-                      color={classColor(dims, c, ct.theme)}
-                      label={nameCls(c)}
-                      muted={!selected.includes(c)}
-                      pressed={selected.includes(c)}
-                      onClick={onClassesChange ? () => toggle(c) : undefined}
-                    />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+      <EChart ref={ref} option={option} height={height} ariaLabel={`${title}. ${subtitle}`} notMerge />
+      {!compact && model && (
+        <div className={k.legend} style={{ padding: '8px 4px 0' }}>
+          {model.parts.map((p) => (
+            <LegendSwatch key={p.key} color={partColor(p.key, ct.theme)} label={label(p.key)} />
+          ))}
         </div>
+      )}
+      {!compact && hasOther && (
+        <p className={k.chartNote}>{t('amu.stacked.derivedNote', { total: model?.totalSubject ?? 'J01' })}</p>
       )}
     </ChartCard>
   );

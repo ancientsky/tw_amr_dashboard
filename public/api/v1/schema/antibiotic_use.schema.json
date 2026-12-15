@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ancientsky.github.io/tw_amr_dashboard/api/v1/schema/antibiotic_use.schema.json",
-  "title": "Antibiotic use (provisional)",
+  "title": "Antibiotic use (Taiwan CDC Antimicrobial Use Surveillance Annual Report)",
   "allOf": [
     {
       "$ref": "common.schema.json#/$defs/Envelope"
@@ -19,13 +19,18 @@
             "additionalProperties": false,
             "required": [
               "year",
-              "level",
               "setting",
-              "atc",
-              "className",
-              "aware",
-              "metric",
-              "value"
+              "geoType",
+              "geo",
+              "route",
+              "subjectKind",
+              "subject",
+              "unit",
+              "value",
+              "precision",
+              "figure",
+              "pdfPage",
+              "reportYear"
             ],
             "properties": {
               "year": {
@@ -33,48 +38,120 @@
                 "minimum": 2000,
                 "maximum": 2100
               },
-              "level": {
+              "setting": {
+                "enum": [
+                  "all",
+                  "inpatient",
+                  "outpatient",
+                  "hospital_outpatient",
+                  "clinic",
+                  "dental_clinic"
+                ]
+              },
+              "geoType": {
+                "enum": [
+                  "national",
+                  "level",
+                  "tier",
+                  "region"
+                ]
+              },
+              "geo": {
                 "enum": [
                   "all",
                   "medical_center",
                   "regional",
-                  "district"
+                  "district",
+                  "clinic",
+                  "taipei",
+                  "north",
+                  "central",
+                  "south",
+                  "kaoping",
+                  "east"
                 ]
               },
-              "setting": {
+              "route": {
                 "enum": [
-                  "inpatient",
-                  "outpatient",
-                  "all"
+                  "all",
+                  "oral",
+                  "parenteral",
+                  "other"
                 ]
               },
-              "atc": {
-                "type": "string",
-                "pattern": "^J01"
-              },
-              "className": {
-                "type": "string",
-                "pattern": "^[A-Z0-9][A-Za-z0-9_-]*$"
-              },
-              "aware": {
+              "subjectKind": {
                 "enum": [
+                  "atc_group",
+                  "aware",
+                  "subclass"
+                ]
+              },
+              "subject": {
+                "enum": [
+                  "ABX",
+                  "J01",
+                  "J01A",
+                  "J01B",
+                  "J01C",
+                  "J01D",
+                  "J01E",
+                  "J01F",
+                  "J01G",
+                  "J01M",
+                  "J01R",
+                  "J01X",
+                  "A07AA",
+                  "P01AB",
+                  "CARBAPENEMS",
+                  "GLYCOPEPTIDES",
+                  "ANTIFUNGAL",
+                  "J02",
+                  "D01B",
                   "Access",
                   "Watch",
                   "Reserve",
+                  "Other",
                   "Not recommended",
-                  "Unclassified"
+                  "J01CA",
+                  "J01CE",
+                  "J01CF",
+                  "J01CR",
+                  "J01DB",
+                  "J01DC",
+                  "J01DD",
+                  "J01DE",
+                  "J01DI"
                 ]
               },
-              "metric": {
+              "unit": {
                 "enum": [
-                  "DID",
+                  "DDD_per_1000_patient_days",
                   "DDD_per_1000_inhabitants_day",
-                  "DOT"
+                  "percent"
                 ]
               },
               "value": {
                 "type": "number",
                 "minimum": 0
+              },
+              "precision": {
+                "enum": [
+                  "text",
+                  "chart_estimate"
+                ]
+              },
+              "figure": {
+                "type": "string",
+                "pattern": "^[0-9]+(-[0-9]+)*[A-C]?$"
+              },
+              "pdfPage": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "reportYear": {
+                "type": "integer",
+                "minimum": 2000,
+                "maximum": 2100
               }
             }
           }

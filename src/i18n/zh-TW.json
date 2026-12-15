@@ -79,11 +79,11 @@
       "notReported": "未呈現（未檢測、n < 20 或非 CLSI 建議藥物）"
     },
     "provisional": {
-      "lead": "本頁抗藥性數據轉錄自官方年報。抗生素使用量、醫療照護相關感染與國際比較仍為暫定之整理估計："
+      "lead": "抗藥性與抗生素使用量數據轉錄自疾管署官方年報。以下區塊仍為暫定之整理估計："
     },
     "sources": {
       "title": "資料來源",
-      "body": "衛生福利部疾病管制署《臺灣抗生素抗藥性監視年報》（THAS 抗藥性模組）2022–2024 年版。數值由 PDF 轉錄，每筆皆標示精確度（表格、報告內文或由圖表判讀）。",
+      "body": "衛生福利部疾病管制署《臺灣抗生素抗藥性監視年報》（THAS 抗藥性模組）2022–2024 年版，以及《臺灣抗生素使用量監視年報》2024 年版（資料年 2015–2024）。數值由 PDF 轉錄，每筆皆標示精確度（表格、報告內文或由圖表判讀）。",
       "download": "下載資料",
       "api": "靜態 JSON API",
       "method": "方法學"
@@ -415,117 +415,252 @@
     }
   },
   "amu": {
+    "reportTitle": "臺灣抗生素使用量監視年報 2024",
+    "provenance": "資料來源：疾管署《{report}》，資料年 {span}。標示「引自年報正文」的數值直接引用年報內文；其餘數值由年報圖表判讀（約 ±1–2%）。",
     "filters": "抗生素使用量篩選",
-    "metricLabel": "量測方式",
-    "metric": {
-      "DID": "每千住院人日 DDD",
-      "share": "占比（%）"
+    "groupLabel": "ATC 藥物類別",
+    "routeLabel": "投藥途徑",
+    "source": "{report}，圖 {figs}",
+    "figSep": "、",
+    "figure": "圖 {fig}",
+    "estNote": "≈ 由年報圖表判讀（±1–2%）",
+    "sectionStewardship": "抗生素管理指標：AWaRe、排名與次分類",
+    "sectionResistance": "使用量與抗藥性",
+    "route": {
+      "all": "全部投藥途徑",
+      "oral": "口服劑型",
+      "parenteral": "注射劑型"
     },
-    "classesLabel": "抗生素類別",
-    "class": "類別",
-    "awareLabel": "AWaRe 分類",
+    "setting": {
+      "all": "門住診",
+      "inpatient": "住院",
+      "outpatient": "門診",
+      "hospital_outpatient": "醫院門診",
+      "clinic": "西醫診所",
+      "dental_clinic": "牙醫診所"
+    },
+    "geo": {
+      "all": "全國",
+      "medical_center": "醫學中心",
+      "regional": "區域醫院",
+      "district": "地區醫院",
+      "clinic": "診所",
+      "taipei": "臺北區",
+      "north": "北區",
+      "central": "中區",
+      "south": "南區",
+      "kaoping": "高屏區",
+      "east": "東區"
+    },
+    "unit": {
+      "DDD_per_1000_patient_days": "DDD／千住院人日",
+      "DDD_per_1000_inhabitants_day": "DDD／千人口人日",
+      "percent": "占 DDD 百分比"
+    },
+    "unitShort": {
+      "DDD_per_1000_patient_days": "DDD／千住院人日",
+      "DDD_per_1000_inhabitants_day": "DDD／千人口人日",
+      "percent": "%"
+    },
+    "short": {
+      "ABX": "抗生素（ABX）",
+      "J01": "全身性抗細菌藥物（J01）",
+      "J01A": "四環黴素類（J01A）",
+      "J01B": "氯黴素類（J01B）",
+      "J01C": "青黴素類（J01C）",
+      "J01D": "其他 β-內醯胺類（J01D）",
+      "J01E": "磺胺類／trimethoprim（J01E）",
+      "J01F": "巨環類及林可醯胺類（J01F）",
+      "J01G": "胺基醣苷類（J01G）",
+      "J01M": "喹諾酮類（J01M）",
+      "J01R": "複方抗細菌藥（J01R）",
+      "J01X": "其他抗細菌藥物（J01X）",
+      "A07AA": "腸道抗生素（A07AA）",
+      "P01AB": "硝基咪唑類（P01AB）",
+      "J02": "全身性抗黴菌藥（J02）",
+      "D01B": "全身性抗真菌藥（D01B）",
+      "ANTIFUNGAL": "抗真菌藥（J02 + D01B）",
+      "CARBAPENEMS": "碳青黴烯類",
+      "GLYCOPEPTIDES": "醣肽類",
+      "J01CA": "廣效型青黴素（J01CA）",
+      "J01CE": "對 β-內醯胺酶敏感之青黴素（J01CE）",
+      "J01CF": "抗 β-內醯胺酶青黴素（J01CF）",
+      "J01CR": "青黴素＋β-內醯胺酶抑制劑（J01CR）",
+      "J01DB": "第一代頭孢菌素（J01DB）",
+      "J01DC": "第二代頭孢菌素（J01DC）",
+      "J01DD": "第三代頭孢菌素（J01DD）",
+      "J01DE": "第四代頭孢菌素（J01DE）",
+      "J01DI": "其他頭孢菌素（J01DI）"
+    },
     "aware": {
       "Access": "可用類（Access）",
       "Watch": "管制類（Watch）",
       "Reserve": "保留類（Reserve）",
-      "Unclassified": "其他／未分類"
+      "NotRecommended": "不建議使用（Not recommended）",
+      "Other": "其他／未分類",
+      "title": "WHO AWaRe 分類占比趨勢",
+      "subtitle": "全國各 AWaRe 類別占 DDD 比率 · 虛線＝WHO 目標 Access ≥{target}%",
+      "target": "WHO 目標 Access {target}%"
     },
-    "notice": {
-      "title": "模型估計值，並非疾管署官方數據",
-      "body": "下方圖表及其下載資料仍為暫定模型估計，不可引用為實際使用量。上方獨立表格是已核對的疾管署數據。",
-      "cdcLink": "疾管署監測年報"
+    "col": {
+      "indicator": "指標",
+      "unit": "單位",
+      "firstYear": "起始年",
+      "firstValue": "起始年數值",
+      "change": "變化（% 或百分點）",
+      "precision": "精確度",
+      "figure": "圖號",
+      "geo": "區域",
+      "setting": "場域",
+      "family": "類別",
+      "group": "ATC 類別",
+      "code": "代碼"
     },
-    "official": {
-      "national": "全國",
-      "title": "{year} 年住院 {atc} 使用密度｜疾管署官方數據",
-      "scope": "涵蓋全身性抗細菌藥物（J01）的全部投藥途徑。全國值直接引自年報，不是三種醫院層級的平均。下方圖表與篩選器仍使用暫定模型。",
-      "unit": "每千住院人日 DDD",
-      "source": "資料來源：疾管署 {year} 年報，第 {page} 頁（圖 {figure} 所附正文）"
-    },
-    "sectionDeeper": "類別組成與使用量－抗藥性關係",
     "kpi": {
-      "title": "住院抗生素使用量概覽",
-      "subtitle": "{level} · {year} · 每千住院人日 DDD",
-      "metric": "指標",
-      "total": "總使用量（J01）",
-      "totalCaption": "全身性抗菌劑合計",
-      "accessShare": "可用類占比",
-      "watchShare": "管制類占比",
-      "reserveShare": "保留類占比",
-      "carb": "碳青黴烯類",
-      "targetCaption": "WHO 2030 目標 ≥ {target}%"
+      "title": "抗生素使用量概覽",
+      "subtitle": "年報最新年度 {year} · 不受下方篩選影響",
+      "inpatientNational": "全國住院",
+      "j01Caption": "J01 · {unit}",
+      "abx": "門住診（ABX）",
+      "abxCaption": "J01 + A07AA + P01AB · {unit}",
+      "access": "可用類（Access）占比",
+      "accessCaption": "門住診 · WHO 目標 ≥{target}%",
+      "carb": "住院碳青黴烯類",
+      "carbCaption": "{unit}（圖 2-5-1）",
+      "since": "自 {year} 年",
+      "sourceLink": "住院 J01 數值：年報第 {page} 頁，圖 {figure} 之說明文字",
+      "filterNote": "各醫院層級數值另行列出；全國數值並非各層級的平均。"
     },
-    "target": {
-      "title": "WHO 2030 目標：可用類 ≥70%",
-      "subtitle": "各醫院層級最新年度可用類占住院總使用量之比率（目標線 {target}%）",
-      "line": "目標 {target}%",
-      "short": "WHO 目標",
-      "gap": "與目標差距"
+    "levels": {
+      "title": "各醫院層級住院使用量：{group}",
+      "titleRoute": "住院口服與注射劑型使用量：{group}",
+      "subtitle": "{name} · {route} · DDD／千住院人日 · 長條＝全國，折線＝醫院層級",
+      "subtitleRoute": "{name} · DDD／千住院人日 · 依醫院層級堆疊口服＋注射",
+      "routeFallback": "此類別未公布{route}資料",
+      "viewLabel": "檢視",
+      "viewLevel": "依醫院層級",
+      "viewRoute": "口服 vs 注射",
+      "parenteralShare": "注射劑型占比",
+      "markerNote": "實心點＝年報正文明列之數值；空心點＝由圖表判讀。",
+      "emptyTitle": "年報未公布",
+      "emptyBody": "年報沒有 {group} 在所選投藥途徑下的住院醫院層級資料。",
+      "emptyRoute": "年報未將 {group} 區分為口服與注射劑型。",
+      "noRoute": "{group} 未公布投藥途徑分項"
     },
     "stacked": {
-      "title": "各類抗生素使用量趨勢",
-      "titleShare": "類別組成趨勢（100% 占比）",
-      "subtitle": "{level} · 已選 {n}／{total} 類 · 色系依 AWaRe 分類",
-      "sumSelected": "所選類別合計",
-      "soloHint": "僅顯示此 AWaRe 分類（再點一次還原）"
+      "title": "ATC 類別組成趨勢",
+      "titleShare": "ATC 類別組成趨勢（100% 占比）",
+      "subtitle": "{scope} · {unit}",
+      "other": "其他 J01（推算）",
+      "printed": "總量（年報數值）",
+      "derivedNote": "「其他 J01（推算）」＝年報 {total} 總量 − 圖中各類別加總（J01B、J01R、J01X 等）；由本站計算，非年報數值。",
+      "popSource": "門住診組成取自圖 3-1…3-11 的全國長條（排除圖 2-1-1）",
+      "scopeLabel": "場域與區域",
+      "metricLabel": "量度",
+      "abs": "使用密度",
+      "share": "% 占比"
     },
-    "awareBars": {
-      "title": "各醫院層級 AWaRe 組成",
-      "subtitle": "每年住院 DDD 之 AWaRe 分類占比；橫線為 WHO 可用類 70% 目標"
+    "nonJ01": {
+      "title": "J01 以外：腸道抗生素、硝基咪唑類與抗真菌藥",
+      "subtitle": "{scope} · {unit} · 單獨呈現，不屬於 J01"
     },
-    "slope": {
-      "title": "{group}占比：起訖年比較",
-      "subtitle": "{span} · 每條線代表一個醫院層級",
-      "groupLabel": "AWaRe 分類"
+    "regions": {
+      "title": "健保分區：{group}",
+      "subtitle": "{name} · {setting} · {route} · {unit} · 全國列為年報另列之數值，非各區加總",
+      "groupFallback": "{group} 在此場域沒有分區資料",
+      "settingLabel": "場域"
     },
-    "treemap": {
-      "title": "{year} 年類別組成",
-      "subtitle": "{level} · 面積＝DID（合計 {total}）· 顏色＝AWaRe 分類",
-      "share": "占總量比率",
-      "aria": "依使用量大小、以 AWaRe 分類著色的抗生素類別矩形樹狀圖"
+    "pop": {
+      "title": "人口使用量：{subject}",
+      "subtitle": "{name} · {unit}",
+      "bySetting": "門診＋住院",
+      "byTier": "依院所層級（長條＝全國）",
+      "byRoute": "口服＋注射",
+      "subjectLabel": "彙總類別"
     },
-    "scatter": {
-      "title": "使用量與抗藥性（探索性）",
-      "subtitle": "每點代表某醫院層級某一年；軌跡連接各年份",
-      "exploratory": "探索性分析",
-      "caveat": "生態相關不等於因果：使用量為暫定模型估計、抗藥性為 THAS 實際資料，兩者皆受病人組成、檢驗與通報涵蓋率影響。",
-      "pairLabel": "組合",
-      "pairs": {
-        "crkp": "碳青黴烯類 × CRKP",
-        "crab": "碳青黴烯類 × CRAB",
-        "fq": "氟喹諾酮類 × 大腸桿菌"
-      },
-      "x": {
-        "crkp": "碳青黴烯類使用量（DID）",
-        "crab": "碳青黴烯類使用量（DID）",
-        "fq": "氟喹諾酮類使用量（DID）"
-      },
-      "y": {
-        "crkp": "CRKP（抗藥比率 %）",
-        "crab": "CRAB（抗藥比率 %）",
-        "fq": "大腸桿菌對 ciprofloxacin 非敏感（%）"
-      }
+    "tier": {
+      "title": "各院所層級的可用類（Access）占比",
+      "subtitle": "門住診，WHO 可用類占 DDD 比率 · 虛線＝WHO 目標 ≥{target}%",
+      "note": "院所層級以人口為分母；診所為西醫診所。目標 ≥{target}%。"
+    },
+    "subclass": {
+      "title": "青黴素與頭孢菌素次分類",
+      "subtitle": "{setting} · 各次分類占該類 DDD 比率（100% 堆疊）",
+      "settingLabel": "場域",
+      "penicillin": "青黴素類（J01C）",
+      "cephalosporin": "頭孢菌素類（J01D）"
+    },
+    "top5": {
+      "title": "使用量前五名 ATC 類別",
+      "subtitle": "{setting} · 依{unit}排名",
+      "rank": "名次",
+      "settingLabel": "場域",
+      "note": "本站依年報各類別使用密度排名（排除彙總類別與抗真菌藥）；同值依轉錄數值排序。"
+    },
+    "corr": {
+      "title": "抗生素使用量與抗藥性",
+      "subtitle": "年報散布圖：每年住院使用量（x）對住院菌株抗藥率（y），2016–2024，並附年報之線性迴歸",
+      "panel": "{x} × {y}",
+      "computed": "本站計算",
+      "printed": "年報數值",
+      "figure": "圖 {fig}",
+      "yearInferred": "年份依排列推定",
+      "caveat": "此為以年為單位的生態相關：僅九個全國資料點，未校正病人組成、檢驗與感染管制，無法證明因果關係。",
+      "yearsNote": "年報未標示 2017–2023 年各點；其年份依排列順序推定（2016 與 2024 年見正文）。",
+      "resistanceLink": "在抗藥性探索頁查看 CRAB、CRE、VRE 趨勢",
+      "fitCol": "迴歸",
+      "olsCol": "最小平方法驗算"
+    },
+    "issue": {
+      "j01": "年報已知問題：兩個住院章節的全國 J01 數值在 {years} 不一致；本圖採醫院層級章節（圖 4-1-1A），詳見方法說明。",
+      "penicillin": "年報已知問題：住院 {years} 年的正文與圖表不一致，本圖採圖表數值（詳見方法說明）。"
     },
     "method": {
       "button": "方法說明",
       "title": "抗生素使用量如何計算",
-      "dddTitle": "DDD 與 DID",
-      "ddd": "每日定義劑量（Defined Daily Dose）：由 WHO 藥物統計方法學合作中心訂定，成人主要適應症之平均每日維持劑量。",
-      "did": "每千住院人日之 DDD 數：醫院（住院）使用密度的標準指標；全人口資料則使用每千人每日 DDD。",
-      "didFormula": "DID ＝（總使用公克數 ÷ 每 DDD 公克數）÷ 住院人日 × 1,000。DDD 讓不同藥物可以比較，但不等於實際處方劑量（如兒科或腎功能調整劑量）。",
+      "sourceTitle": "資料來源",
+      "source": "衛生福利部疾病管制署《臺灣抗生素使用量監視年報》2024 年版（2025 年 12 月出版，資料年 2015–2024）。本頁所有數值皆轉錄自該 PDF，每筆紀錄保留圖號與 PDF 頁碼。",
+      "precision": "共 {text} 筆引自年報正文、{chart} 筆由圖表判讀。",
+      "dddTitle": "DDD 與兩種分母",
+      "ddd": "限定日劑量（DDD）：成人於主要適應症下之假設平均每日維持劑量（WHO ATC/DDD 索引）。DDD 讓不同藥物可以比較，但不等於實際處方劑量。",
+      "patientDays": "住院使用密度：DDD ÷ 住院人日 × 1,000（年報第 6 頁）。用於醫院層級、住院章節的健保分區以及相關性散布圖。",
+      "inhabitants": "人口使用密度：DDD ÷（人口數 × 日數）× 1,000。用於門住診、門診、院所層級與分區人口圖。",
+      "noMix": "兩種密度不可互相比較或加總：住院人日分母遠小於人口分母。",
+      "atcTitle": "ATC 藥物類別",
+      "def": {
+        "ABX": "J01 + A07AA + P01AB，年報主要的抗生素彙總指標。",
+        "CARBAPENEMS": "J01DH02/03/04/51（meropenem、ertapenem、doripenem、imipenem–cilastatin）。",
+        "GLYCOPEPTIDES": "A07AA09、J01XA01、J01XA02（口服與注射 vancomycin、teicoplanin）。"
+      },
+      "otherJ01": "組成圖中的「其他 J01（推算）」為年報總量減去圖中各 J01 次類別，由本站計算，非年報數值。",
       "awareTitle": "WHO AWaRe 分類（2023）",
-      "aware": "WHO AWaRe 抗生素手冊依抗藥性風險將抗生素分組，以利抗生素管理：",
-      "awareAccess": "常見感染的第一或第二線用藥，抗藥性風險較低。",
-      "awareWatch": "抗藥性風險較高，為抗生素管理的優先標的。",
-      "awareReserve": "用於確診或疑似多重抗藥菌感染的最後防線藥物。",
-      "target": "聯合國大會（2024）與 WHO 第 13 期工作總規劃訂定目標：2030 年前，抗生素總使用量中至少 70% 應為可用類（Access）。",
-      "atcTitle": "本頁 ATC 類別",
-      "provTitle": "關於這些數字",
-      "prov": "官方表格僅收錄年報第 47 頁正文列出的已核對數值；其餘圖表仍為暫定模型估計，不與官方數值合併。",
+      "aware": "年報依 WHO 2023 年 AWaRe 清單（年報附錄）將抗生素依抗藥風險分類：",
+      "awareAccess": "常見感染的第一或第二線用藥，抗藥風險較低。",
+      "awareWatch": "抗藥風險較高，為抗生素管理的重點對象。",
+      "awareReserve": "確診或疑似多重抗藥性感染的最後手段。",
+      "awareNotRecommended": "WHO 不建議使用的固定劑量複方。",
+      "awareOther": "未列入 AWaRe 清單的藥品。",
+      "target": "聯合國大會（2024）政治宣言與 WHO 訂定目標：2030 年前，人類抗生素使用量至少 70% 應為可用類（Access）。",
+      "routesTitle": "投藥途徑",
+      "routes": "多數住院類別分別繪製口服與注射劑型；J01 與部分類別僅公布全部途徑。",
+      "geoTitle": "醫院層級、院所層級與分區",
+      "levels": "醫院層級（醫學中心、區域醫院、地區醫院）以住院人日描述住院使用量。全國數值為年報另列，並非各層級的加總或平均。",
+      "tiers": "院所層級另含診所，並以人口為分母涵蓋門診與住院。",
+      "regions": "六個健保分區為臺北區、北區、中區、南區、高屏區與東區。",
+      "precisionTitle": "精確度",
+      "precisionBody": "年報圖表為未附數據標籤的圖片。「引自年報正文」的數值為精確值；圖表判讀約有 ±1–2% 誤差，不宜用來判斷微小差異。",
+      "issuesTitle": "年報已知問題",
+      "issuesLead": "轉錄年報時發現的問題及本站的處理方式：",
+      "excludedTitle": "本站未採用的圖表",
+      "inconsistTitle": "章節之間或正文與圖表之間的不一致",
+      "published": "本站採用：{which}。",
+      "issuesLang": "問題細節由轉錄團隊以英文記錄。",
       "linksTitle": "參考資料",
+      "linkPdf": "儲存庫中的年報 PDF（raw/）",
+      "linkCdcPdf": "疾管署網站上的年報 PDF",
+      "linkCdc": "疾管署監測年報",
       "linkAware": "WHO AWaRe 分類 2023",
-      "linkAtc": "WHO ATC/DDD 索引",
-      "linkCdc": "疾管署監測年報"
+      "linkAtc": "WHO ATC/DDD 索引"
     }
   },
   "hai": {
@@ -729,7 +864,7 @@
   },
   "footer": {
     "sources": "資料來源",
-    "sourcesBody": "衛生福利部疾病管制署年度監視報告（台灣醫院感染管制與抗藥性監測管理系統 THAS）及世界衛生組織 GLASS。數值係由已出版報告轉錄，精確度說明請見「方法說明」。",
+    "sourcesBody": "衛生福利部疾病管制署年度監視報告（抗藥性監視年報，THAS；抗生素使用量監視年報）及世界衛生組織 GLASS。數值係由已出版報告轉錄，精確度說明請見「方法說明」。",
     "disclaimer": "免責聲明",
     "disclaimerBody": "TW-AMR Watch 為獨立的資料視覺化專案，並非疾病管制署或世界衛生組織之官方出版品，亦不構成醫療建議。引用數據前請務必查閱原始報告。",
     "explore": "探索",
@@ -746,7 +881,7 @@
     "title": "暫定估計值",
     "body": "在加入官方年報之前，本區使用依疾管署已發表趨勢建模之整理估計值，請勿作為官方數據引用。",
     "howTo": "如何加入年報",
-    "siteBody": "部分區塊（抗生素使用量、醫療照護相關感染、國際比較）仍為暫定估計值；抗藥性數據則轉錄自疾管署年報。",
+    "siteBody": "部分區塊（醫療照護相關感染、國際比較）仍為暫定估計值；抗藥性與抗生素使用量數據則轉錄自疾管署年報。",
     "dismiss": "關閉提示"
   },
   "precision": {
@@ -1098,7 +1233,7 @@
     "antibioticUse": {
       "eyebrow": "抗生素使用量",
       "title": "抗生素使用量",
-      "subtitle": "住院抗生素使用量，依藥物類別與 WHO AWaRe 分類，以每千住院人日 DDD 表示。"
+      "subtitle": "取自疾管署《臺灣抗生素使用量監視年報》的 2015–2024 年抗生素使用量：住院使用密度（依醫院層級與健保分區）、人口使用密度（依場域與院所層級）、WHO AWaRe 占比，以及使用量與抗藥性的關係。"
     },
     "hai": {
       "eyebrow": "TNIS・醫療照護相關感染",
@@ -1165,8 +1300,10 @@
       },
       "pdfs": {
         "title": "來源報告 PDF",
-        "body": "三份疾管署年報 PDF 原檔，位於儲存庫的 raw/ 資料夾，附 SHA-256 以供核對。",
-        "edition": "{year} 年版（PDF）"
+        "body": "疾管署年報 PDF 原檔（三份抗藥性年報與 2024 年抗生素使用量年報），位於儲存庫的 raw/ 資料夾，附 SHA-256 以供核對。",
+        "edition": "{year} 年版（PDF）",
+        "editionAmr": "抗藥性監視年報 {year} 年版（PDF）",
+        "editionAmu": "抗生素使用量監視年報 {year} 年版（PDF）"
       }
     },
     "ds": {
@@ -1184,7 +1321,7 @@
       },
       "antibiotic_use": {
         "name": "抗生素使用量",
-        "desc": "住院抗生素使用密度（每千住院人日 DDD），依藥物類別、院別與 WHO AWaRe 分類。暫定估計。"
+        "desc": "取自疾管署《臺灣抗生素使用量監視年報》2024 年版的 2015–2024 年資料：住院（DDD／千住院人日）與人口（DDD／千人口人日）使用密度，依 ATC 類別、場域、醫院層級、院所層級、健保分區與投藥途徑，並含 AWaRe 與次分類占比，每筆附精確度。"
       },
       "hai": {
         "name": "醫療照護相關感染",
@@ -1231,7 +1368,7 @@
         "meta": "站台中繼資料",
         "resistance": "抗藥性",
         "isolates": "菌株數",
-        "antibiotic_use": "抗生素使用量（暫定）",
+        "antibiotic_use": "抗生素使用量",
         "hai": "醫療照護相關感染（暫定）",
         "hai_pathogens": "HAI 致病菌（暫定）",
         "glass": "國際比較（暫定）",
@@ -1328,7 +1465,7 @@
       "tbc": "待確認",
       "licenceData": "原始報告內容 © 衛生福利部疾病管制署（Taiwan CDC）。本站轉錄的數值仍適用原始來源的使用條款，再利用時請標示出處。",
       "licenceCode": "儀表板原始碼採 MIT 授權（README 所述）。儲存庫尚未附上 LICENSE 檔，正式授權條文待確認。",
-      "licenceProv": "暫定資料集（抗生素使用量、HAI、國際比較）為模型估計，請勿當作官方數據引用。",
+      "licenceProv": "暫定資料集（HAI、國際比較）為模型估計，請勿當作官方數據引用。",
       "licenceNotOfficial": "TW-AMR Watch 為獨立專案，並非疾管署或 WHO 的官方出版品，也不構成醫療建議。"
     }
   },
@@ -1395,7 +1532,7 @@
     },
     "purpose": {
       "lead": "TW-AMR Watch 把疾管署公開的年度抗生素抗藥性監視報告，整理成可互動、可下載、可嵌入的儀表板，讓第一線人員不必翻 PDF 就能看到趨勢。",
-      "body": "本站同時提供與 WHO GLASS 的國際比較、抗生素使用量與醫療照護相關感染的版面、靜態資料 API，以及三語的 AMR 問答小幫手。每個數值都標示來源與精確度，以便判讀與引用。",
+      "body": "本站也收錄疾管署抗生素使用量年報的使用量數據，並提供與 WHO GLASS 的國際比較、醫療照護相關感染的暫定版面、靜態資料 API，以及三語的 AMR 問答小幫手。每個數值都標示來源與精確度，以便判讀與引用。",
       "audienceTitle": "主要使用者",
       "audience": {
         "ic": {
@@ -1418,7 +1555,7 @@
       "notice": "本站為獨立專案，並非疾管署或 WHO 的官方出版品，也不構成醫療建議。引用數值前請查閱原始報告。"
     },
     "sources": {
-      "lead": "抗藥性與菌株數資料轉錄自三份《臺灣抗生素抗藥性監視年報》（臺灣醫療照護相關感染與抗藥性監視系統 THAS 之抗藥性模組），涵蓋資料年 2017–2024。下列 SHA-256 可用來核對手上的 PDF 是否為同一版本。",
+      "lead": "抗藥性與菌株數資料轉錄自三份《臺灣抗生素抗藥性監視年報》（臺灣醫療照護相關感染與抗藥性監視系統 THAS 之抗藥性模組），涵蓋資料年 2017–2024；抗生素使用量資料取自《臺灣抗生素使用量監視年報》2024 年版（資料年 2015–2024）。下列 SHA-256 可用來核對手上的 PDF 是否為同一版本。",
       "hospitals": "通報醫院數",
       "hospitalsNote": "{from} 年至 {to} 年，依年報所載；2022 年版記載 2022 年為 210 家。",
       "dataYears": "資料年",
@@ -1488,12 +1625,12 @@
       }
     },
     "prov": {
-      "lead": "抗生素使用量的官方數值另列於使用量頁面的獨立表格。以下資料集仍是暫定估計，並非官方數據。",
+      "lead": "抗藥性、菌株數與抗生素使用量資料轉錄自疾管署年報。以下資料集仍是暫定估計，並非官方數據。",
       "why": "這些區塊會顯示「暫定」標籤與提示；國際比較中的外部國家數值為近似值，臺灣數值則由真實的抗藥性資料計算。官方報告匯入後，標籤會自動消失。",
-      "howTitle": "如何加入 AMU／HAI 年報 PDF",
-      "s1": "將 PDF 放入儲存庫的 raw/ 資料夾，檔名需含西元年與「使用量」或「感染」，例如 臺灣抗生素使用量監視年報(2024年).pdf。",
+      "howTitle": "如何加入 HAI 年報 PDF",
+      "s1": "將 PDF 放入儲存庫的 raw/ 資料夾，檔名需含西元年與「感染」。",
       "s2": "推送到 GitHub；ingest 工作流程會重新產生 public/data 與 public/api/v1（本機可執行 scripts/ingest/run_all.sh）。",
-      "s3": "匯入程式 map_amu.py／map_hai.py 目前是骨架，需依實際表格版面調整；完成後資料集的 provisional 旗標轉為 false。",
+      "s3": "HAI 匯入程式 map_hai.py 目前是骨架，需依實際表格版面調整；完成後資料集的 provisional 旗標轉為 false（抗生素使用量的 map_amu.py 已完成）。",
       "readme": "README：如何加入年報"
     },
     "glossary": {
@@ -1513,11 +1650,16 @@
         "c4": "60 項國際與臺灣的 AMR 資源目錄、70 則名詞解釋。",
         "c5": "抗生素使用量、HAI 與國際比較採暫定估計，並明確標示。",
         "c6": "繁體中文、English、日本語三語介面，淺色與「黑綠」深色主題。"
+      },
+      "next": "尚未發布",
+      "v02": {
+        "c1": "抗生素使用量改採疾管署《臺灣抗生素使用量監視年報》2024 年版（資料年 2015–2024），移除暫定模型。",
+        "c2": "新增使用量檢視：醫院層級、健保分區、院所層級、投藥途徑、AWaRe 與次分類占比、前五名類別，以及年報的使用量與抗藥性散布圖。"
       }
     },
     "credits": {
       "body": "TW-AMR Watch 是以開放資料與開源工具完成的獨立專案。",
-      "data": "資料：衛生福利部疾病管制署（Taiwan CDC）《臺灣抗生素抗藥性監視年報》2022–2024；THAS 監視系統與參與通報的醫院與檢驗室。",
+      "data": "資料：衛生福利部疾病管制署（Taiwan CDC）《臺灣抗生素抗藥性監視年報》2022–2024 與《臺灣抗生素使用量監視年報》2024；THAS 監視系統與參與通報的醫院與檢驗室。",
       "who": "國際比較參考 WHO GLASS 及各國監測系統的公開報告；名詞與分類參考 WHO AWaRe、CLSI 與 EUCAST。",
       "oss": "開源工具：React、Vite、Apache ECharts、Framer Motion、html-to-image、world-atlas 與 topojson-client。",
       "contactTitle": "聯絡方式",

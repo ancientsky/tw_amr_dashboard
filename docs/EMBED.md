@@ -27,7 +27,7 @@ Every chart card on the site also has **Share → Copy embed code**, which produ
 | `data-chart` | any id from [Charts](#charts) below | — (required) | unknown ids render a friendly "unknown chart" card |
 | `data-pathogen` | pathogen code, e.g. `SAU` `EFM` `ECO` `KPN` `PAE` `ABA` | `KPN` | `resistance-trend` |
 | `data-antibiotic` | antibiotic code, e.g. `OXA` `VAN` `CRO` `MEM` `CIP` | `MEM` | `resistance-trend` |
-| `data-level` | `all` · `medical_center` · `regional` · `district` | `all` | trend: highlights that hospital level |
+| `data-level` | `all` · `medical_center` · `regional` · `district` | `all` | trend: highlights that hospital level; `amu-stacked`: inpatient hospital level |
 | `data-ward` | `all` · `icu` · `non_icu` | `all` | where the data has ward strata |
 | `data-setting` | `all` · `co` (community-onset) · `ho` (hospital-onset) | `all` | |
 | `data-years` | `2018-2024` | all years | trend charts; `resistance-pathogen-bars` / `resistance-co-ho` use the end year as data year |
@@ -35,8 +35,12 @@ Every chart card on the site also has **Share → Copy embed code**, which produ
 | `data-indicator` | GLASS indicator, e.g. `MRSA_BLOOD` `CR_KPN_BLOOD` `CR_ABA_BLOOD` | `CR_KPN_BLOOD` | `glass-map`, `glass-bars` |
 | `data-region` | `all` · WHO region code (`AFR` `AMR` `SEAR` `EUR` `EMR` `WPR`) | `all` | `glass-map`, `glass-bars` |
 | `data-bars` | `countries` · `regions` | `countries` | `glass-bars` |
-| `data-metric` | AMU: `DID` · `share`; HAI: `clabsi` · `cauti` · `vap` · `hai_density` … | `DID` / `clabsi` | `amu-stacked`, `hai-trend` |
-| `data-classes` | comma-separated AMU class codes | all | `amu-stacked` |
+| `data-metric` | AMU: `abs` (density; legacy `DID` also accepted) · `share` (100 %); HAI: `clabsi` · `cauti` · `vap` · `hai_density` … | `abs` / `clabsi` | `amu-stacked`, `hai-trend` |
+| `data-group` | inpatient ATC group: `J01` `J01A` `J01C` `J01D` `J01E` `J01F` `J01G` `J01M` `A07AA` `P01AB` `J02` `D01B` | `J01` | `amu-levels` |
+| `data-route` | `all` · `oral` · `parenteral` (falls back to `all` when the report has no split for the group) | `all` | `amu-levels` |
+| `data-view` | `level` (lines per hospital level + nationwide bar) · `route` (oral vs parenteral small multiples) | `level` | `amu-levels` |
+| `data-basis` | `inpatient` (DDD/1,000 patient-days) · `population` (all settings, DDD/1,000 inhabitants/day) | `inpatient` | `amu-stacked` |
+| `data-area` | `all` · NHI region `taipei` `north` `central` `south` `kaoping` `east` | `all` | `amu-stacked` (population basis, or inpatient when `level` is `all`) |
 | `data-icu` | `all` · `medical` · `surgical` · `mixed` · `cardiac` · `neuro` · `pediatric` · `neonatal` · `burn` | `all` | `hai-trend` |
 | `data-site` | `bsi` · `uti` · `pneu` · `all` | `bsi` | `hai-bump` |
 | `data-lang` | `zh-TW` · `en` · `ja` | browser language → `zh-TW` | |
@@ -57,8 +61,9 @@ Every chart card on the site also has **Share → Copy embed code**, which produ
 | `resistance-pathogen-bars` | % non-susceptible per antibiotic by onset (all / CO / HO) for one pathogen | pathogen, years |
 | `glass-map` | world map of one GLASS indicator with Taiwan outlined *(provisional curated data)* | indicator, region, year |
 | `glass-bars` | Taiwan vs countries (or WHO-region medians) for one indicator *(provisional)* | indicator, region, year, bars |
-| `amu-stacked` | inpatient antibiotic use by class over time *(provisional model)* | level, metric, classes, years |
-| `amu-aware` | WHO AWaRe mix by hospital level with the 70 % Access target *(provisional model)* | level, years |
+| `amu-levels` | inpatient antibiotic use density by hospital level (lines) + nationwide bar for one ATC group, or oral vs parenteral small multiples (Taiwan CDC antibiotic-use report 2024) | group, route, view, years |
+| `amu-stacked` | ATC-group composition over time (stacked area, density or 100 % share) incl. a derived "other J01"; inpatient by level/region or all settings by region | basis, level, area, metric, years |
+| `amu-aware` | WHO AWaRe shares over time for all settings, inpatient and outpatient, with the WHO ≥70 % Access target | years |
 | `hai-trend` | device-associated infection density small multiples by ICU type *(provisional model)* | level, icu, metric, years |
 | `hai-bump` | top-10 HAI pathogen ranking over time *(provisional model)* | level, site, years |
 
@@ -95,7 +100,7 @@ Charts live in `src/embed/registry.ts` (append-only). A chart is any component t
 
 ```ts
 import { registerEmbedChart } from '../embed/registry';
-registerEmbedChart({ id: 'amu-aware', route: '/antibiotic-use', params: ['level'], Component: AmuAwareChart });
+registerEmbedChart({ id: 'amu-aware', route: '/antibiotic-use', params: ['years'], Component: AmuAware });
 ```
 
 …or add an entry to `EMBED_REGISTRY` directly. Pass `embed={{ chart: 'amu-aware', params }}` to the card so
